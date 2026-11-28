@@ -11,6 +11,7 @@ jobs:
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
       SITE_BROWSER: chromium
+      SITE_ANALYTICS: 'true'
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

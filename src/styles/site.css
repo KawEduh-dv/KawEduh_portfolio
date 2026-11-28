@@ -181,3 +181,10 @@ textarea{font: .88rem/1.5 var(--mono);resize:vertical}
 .ad-slot:not(.ad-visible){visibility:hidden}
 .consent-bar{background:var(--panel);border-top:1px solid var(--border);padding:12px 0}
 .consent-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:370px){
+ .top-inner{grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px}
+ .top-inner .brand{font-size:19px;gap:5px}
+ .top-inner .brand svg{width:28px;height:28px}
+ .top-actions{gap:3px}
+ .top-actions .icon-button,.menu-toggle{padding-inline:6px;gap:5px}
+}
