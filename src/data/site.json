@@ -2,7 +2,7 @@
   "github": "https://github.com/KawEduh-dv",
   "curseforge": "https://www.curseforge.com/members/kaweduh/projects",
   "contact": "https://github.com/KawEduh-dv/KawEduh_portfolio/issues/new",
-  "supportLinks": [],
+  "supportLinks": [{ "label": "Buy Me a Coffee", "url": "https://buymeacoffee.com/kawaeduardy" }],
   "ads": {
     "enabled": false,
     "approved": false,
