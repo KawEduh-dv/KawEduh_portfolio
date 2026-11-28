@@ -188,3 +188,6 @@ textarea{font: .88rem/1.5 var(--mono);resize:vertical}
  .top-actions{gap:3px}
  .top-actions .icon-button,.menu-toggle{padding-inline:6px;gap:5px}
 }
+.band-grid>*{min-width:0;overflow-wrap:anywhere}
+.band-grid>:last-child{display:block;align-content:center}
+.band-grid>:last-child span{margin-inline-start:.2em}

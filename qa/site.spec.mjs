@@ -17,7 +17,7 @@ for(const [route,locale] of languages)for(const theme of themes)test('reflow '+l
   await page.goto(route);
   await expect(page.locator('h1')).toHaveCount(1);
   const measured=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,screen:innerWidth,broken:[...document.images].filter(i=>i.hasAttribute('src')&&i.complete&&!i.naturalWidth).map(i=>i.src)}));
-  const overflow=measured.scroll>measured.screen?await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>e.tagName+'.'+e.className)):[];
+  const overflow=measured.scroll>measured.screen?await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className,e.parentElement.className,e.getBoundingClientRect().right,e.textContent.trim().slice(0,45)].join(':'))):[];
   expect(measured.scroll,route+' '+width+' '+overflow.join(', ')).toBeLessThanOrEqual(measured.screen);
   expect(measured.broken).toEqual([]);
  }

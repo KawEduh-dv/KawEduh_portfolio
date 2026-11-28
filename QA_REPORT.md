@@ -11,3 +11,9 @@
 ## Launch boundaries
 
 No public Windows artifact is in this build. An anonymous download, signature, hash, installation and rollback can be tested once the authorized artifact is published. Ads are disabled while approval and publisher configuration are pending. The site therefore has no measured live ad CLS or production ad traffic. The payment/support link awaits the owner's Buy Me a Coffee page. Real-user Core Web Vitals, international legal review and the certified consent platform's production configuration remain independent launch checks for monetization.
+
+## Production verification
+
+The public site answered all 72 sitemap URLs and returned the branded 404 for an unknown route. The Cloudflare Pages response included CSP. The default ads.txt listed no seller, and the pages made no ad requests. In a fresh browser session, visit and page events returned HTTP 204 only after opt-in. After withdrawal, navigation generated no further metrics. The D1 report query ran successfully.
+
+A three-run Edge mobile lab check used a 390 × 844 viewport, 150 ms artificial latency and 4× CPU throttling. LCP was 1.23–1.55 seconds and CLS was 0 in those runs. These are local lab observations, not field percentiles or an INP measurement.
