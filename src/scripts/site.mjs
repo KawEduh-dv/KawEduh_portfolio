@@ -28,7 +28,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 if(!motion.matches&&'IntersectionObserver' in window){
  const reveal=new IntersectionObserver((entries,observer)=>{
   for(const entry of entries){
-   if(!entry.isIntersecting)continue;
+   if(!entry.isIntersecting||entry.intersectionRatio<0.12)continue;
    entry.target.classList.add('entered');
    observer.unobserve(entry.target);
   }

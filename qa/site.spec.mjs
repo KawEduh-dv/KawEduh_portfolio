@@ -113,9 +113,23 @@ test('homepage follows browser languages and remembers a manual selection',async
  }finally{await context.close();}
 });
 
-test('homepage reveals content while reduced motion keeps it static',async({page})=>{
+test('homepage reveals content from both sides while reduced motion keeps it static',async({page})=>{
+ await page.setViewportSize({width:1440,height:800});
  await page.goto('/');
- await expect(page.locator('.hero-copy')).toHaveClass(/entered/);
+ const left=page.locator('.hero-copy'), right=page.locator('.hero-frame');
+ await expect(left).toHaveClass(/entered/);
+ await expect(right).toHaveClass(/entered/);
+ const movement=await page.evaluate(()=>{
+  return ['.hero-copy','.hero-frame'].map(selector=>{
+   const element=document.querySelector(selector),animation=element.getAnimations()[0];
+   animation.pause();
+   animation.currentTime=0;
+   return new DOMMatrix(getComputedStyle(element).transform).m41;
+  });
+ });
+ expect(movement[0]).toBeLessThan(-60);
+ expect(movement[1]).toBeGreaterThan(60);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(1440);
  const projects=page.locator('.project-card[data-reveal]').first();
  await projects.scrollIntoViewIfNeeded();
  await expect(projects).toHaveClass(/entered/);
@@ -123,6 +137,12 @@ test('homepage reveals content while reduced motion keeps it static',async({page
  await page.reload();
  await expect(page.locator('.hero-copy')).not.toHaveClass(/entered/);
  await expect(page.locator('.hero-copy')).toHaveCSS('animation-name','none');
+ await page.setViewportSize({width:390,height:844});
+ await page.evaluate(()=>window.scrollTo(0,0));
+ const support=page.getByRole('region',{name:'Apoiar os projetos'});
+ await expect(support.getByRole('link',{name:'LivePix',exact:true})).toBeInViewport();
+ await expect(support.getByRole('link',{name:'Buy Me a Coffee',exact:true})).toBeInViewport();
+ await expect(page.locator('.hero-frame img')).toHaveAttribute('alt',/Trail Atlas/);
 });
 
 test('CameraPlus uses the MCPEDL cover and contact lists social links',async({page})=>{

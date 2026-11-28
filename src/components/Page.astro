@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import Tools from './Tools.astro';
+import SupportLinks from './SupportLinks.astro';
 import Info from './Info.astro';
 import AdSlot from './AdSlot.astro';
 import projects from '../data/projects.json' with { type: 'json' };
@@ -16,7 +17,7 @@ const releases=publicReleases(), release=releases.find(item=>item.version===slug
 const date=new Intl.DateTimeFormat(languageTags[indexOf(locale)],{dateStyle:'long',timeZone:'UTC'});
 const launchDate=date.format(new Date(manifest.publicFrom+'T12:00:00Z'));
 const isBeforeLaunch=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())<manifest.publicFrom;
-const media={editor:[1440,910],split:[1440,910],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
+const media={editor:[1439,910],split:[1439,910],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
 const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
 const headings={
@@ -48,7 +49,7 @@ const unavailable=t('O arquivo público ainda não está disponível.','The publ
 const stable=t('Estável','Stable','Estable');
 const downloadLabel=t('Baixar para Windows','Download for Windows','Descargar para Windows');
 const imageLabel=t('Ampliar captura','Enlarge screenshot','Ampliar captura');
-const captions=[t('Editor visual com um projeto de demonstração.','Visual editor with an example project.','Editor visual con un proyecto de demostración.'),t('Vista dividida com prévia e JSON do mesmo controle.','Split view with the preview and JSON for the same control.','Vista dividida con vista previa y JSON del mismo control.')];
+const captions=[t('Editor visual com o projeto de demonstração Trail Atlas.','Visual editor with the Trail Atlas example project.','Editor visual con el proyecto de demostración Trail Atlas.'),t('Vista dividida com prévia e JSON do mesmo controle.','Split view with the preview and JSON for the same control.','Vista dividida con vista previa y JSON del mismo control.')];
 const format=(bytes)=>new Intl.NumberFormat(languageTags[indexOf(locale)],{style:'unit',unit:'megabyte',maximumFractionDigits:1}).format(bytes/1e6);
 const typeLabels={installer:t('Instalador','Installer','Instalador'),portable:t('Portátil','Portable','Portátil'),bundle:t('Pacote','Bundle','Paquete')};
 const labels={none:t('Nenhum resultado. Ajuste a busca ou limpe os filtros.','No matches. Change the search or clear the filters.','Sin resultados. Cambia la búsqueda o limpia los filtros.'),clear:t('Limpar','Clear','Limpiar'),close:t('Fechar','Close','Cerrar')};
@@ -63,25 +64,26 @@ const helpLinks=[
 <Layout {locale} {pageKey} {slug} {title} {description}>
 {pageKey==='home' ? <>
  <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy" data-reveal="rise"><p class="eyebrow"><span class="square"></span>{productLabel} <span class="tiny-rule"></span> Minecraft Bedrock</p>
+  <div class="hero-copy" data-reveal="left"><p class="eyebrow"><span class="square"></span>{productLabel} <span class="tiny-rule"></span> Minecraft Bedrock</p>
    <h1>Bedrock UI<br/><em>Manager</em></h1>
    <p class="lead">{productCopy}</p>
    <div class="actions"><a class="button primary" href={link(releases.length?'download':'product')}>{releases.length?downloadLabel:t('Conhecer o projeto','Explore the project','Conocer el proyecto')} <span aria-hidden="true">→</span></a><a class="button" href={link('docs')}>{t('Ler documentação','Read the docs','Leer documentación')}</a></div>
    <p class="hero-status"><span class="square"></span>{releases.length?t('Download gratuito disponível','Free download available','Descarga gratuita disponible'):(isBeforeLaunch?before:unavailable)}</p>
+   <SupportLinks {locale} compact />
   </div>
-  <figure class="frame hero-frame" data-reveal="slide"><div class="frame-bar"><span class="frame-mark" aria-hidden="true">▧</span> Bedrock UI Manager <span class="frame-right">JSON UI</span></div>
-   <a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} alt={captions[0]} width="1440" height="910" fetchpriority="high" /></a>
+  <figure class="frame hero-frame" data-reveal="right"><div class="frame-bar"><span class="frame-mark" aria-hidden="true">▧</span> Bedrock UI Manager <span class="frame-right">JSON UI</span></div>
+   <a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} alt={captions[0]} width={media.editor[0]} height={media.editor[1]} fetchpriority="high" /></a>
    <figcaption><span>{t('Captura do aplicativo','Application screenshot','Captura de la aplicación')}</span><span>{t('Projeto de exemplo','Example project','Proyecto de ejemplo')}</span></figcaption>
   </figure>
  </div></section>
  <div class="release-band"><div class="wrap band-grid"><p><span class="square"></span><strong>{t('Distribuição','Distribution','Distribución')}</strong></p><p>{releases.length?releases[0].version:isBeforeLaunch?t('Pré-lançamento','Pre-release','Prelanzamiento'):t('Aguardando arquivo público','Awaiting public file','En espera del archivo público')}</p><p class="platform">Windows x64</p><a href={link('download')}>{t('Ver disponibilidade','Check availability','Ver disponibilidad')} <span aria-hidden="true">→</span></a></div></div>
- <section class="wrap section"><div class="section-heading" data-reveal="rise"><div><p class="eyebrow"><span class="square"></span>{t('Trabalho de KawEduh','Work by KawEduh','Trabajo de KawEduh')}</p><h2>{headings.projects[0]}</h2></div><a class="arrow-link" href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a></div>
- <div class="project-grid">{[projects[0],projects[2],projects[1]].map((item,i)=><article class:list={['project-card',i===0&&'project-featured']} data-reveal="rise">
+ <section class="wrap section"><div class="section-heading" data-reveal="left"><div><p class="eyebrow"><span class="square"></span>{t('Trabalho de KawEduh','Work by KawEduh','Trabajo de KawEduh')}</p><h2>{headings.projects[0]}</h2></div><a class="arrow-link" href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a></div>
+ <div class="project-grid">{[projects[0],projects[2],projects[1]].map((item,i)=><article class:list={['project-card',i===0&&'project-featured']} data-reveal={i%2?'right':'left'}>
   <a class="project-image" tabindex="-1" aria-hidden="true" href={link('project',item.slug)}><img src={shot(item.media)} width={media[item.media][0]} height={media[item.media][1]} alt="" loading="lazy" /></a>
   <div class="project-copy"><p class="eyebrow">{get(categories[item.cats[0]])}</p><h3><a href={link('project',item.slug)}>{item.name} <span aria-hidden="true">↗</span></a></h3><p>{get(item.descr)}</p></div>
  </article>)}</div></section>
- <section class="method"><div class="wrap method-grid" data-reveal="rise"><div><p class="eyebrow"><span class="square"></span>{t('Método de trabalho','How I work','Método de trabajo')}</p><h2>{t('Da interface ao teste no jogo','From interface to in-game testing','De la interfaz a la prueba en el juego')}</h2><p>{t('Trabalho com interfaces e automação para encurtar o caminho entre experimentar uma ideia e validá-la em um pack.','I build interfaces and automation to shorten the path from trying an idea to validating it in a pack.','Creo interfaces y automatización para acortar el camino entre probar una idea y validarla en un paquete.')}</p><a class="arrow-link" href={link('about')}>{t('Sobre KawEduh','About KawEduh','Sobre KawEduh')} →</a></div><div class="method-links">{helpLinks.map(([key,label])=><a href={link('article',key)}>{label} <span aria-hidden="true">→</span></a>)}</div></div></section>
- <section class="wrap section contact-strip" data-reveal="rise"><div><h2>{t('Tem um projeto Bedrock?','Working on a Bedrock project?','¿Tienes un proyecto Bedrock?')}</h2><p>{t('Converse comigo sobre JSON UI, scripting e ferramentas para criadores.','Talk to me about JSON UI, scripting and tools for creators.','Hablemos de JSON UI, scripting y herramientas para creadores.')}</p></div><a class="button primary" href={link('contact')}>{t('Entrar em contato','Get in touch','Ponte en contacto')} →</a></section>
+ <section class="method"><div class="wrap method-grid"><div data-reveal="left"><p class="eyebrow"><span class="square"></span>{t('Método de trabalho','How I work','Método de trabajo')}</p><h2>{t('Da interface ao teste no jogo','From interface to in-game testing','De la interfaz a la prueba en el juego')}</h2><p>{t('Trabalho com interfaces e automação para encurtar o caminho entre experimentar uma ideia e validá-la em um pack.','I build interfaces and automation to shorten the path from trying an idea to validating it in a pack.','Creo interfaces y automatización para acortar el camino entre probar una idea y validarla en un paquete.')}</p><a class="arrow-link" href={link('about')}>{t('Sobre KawEduh','About KawEduh','Sobre KawEduh')} →</a></div><div class="method-links" data-reveal="right">{helpLinks.map(([key,label])=><a href={link('article',key)}>{label} <span aria-hidden="true">→</span></a>)}</div></div></section>
+ <section class="wrap section contact-strip"><div data-reveal="left"><h2>{t('Tem um projeto Bedrock?','Working on a Bedrock project?','¿Tienes un proyecto Bedrock?')}</h2><p>{t('Converse comigo sobre JSON UI, scripting e ferramentas para criadores.','Talk to me about JSON UI, scripting and tools for creators.','Hablemos de JSON UI, scripting y herramientas para creadores.')}</p></div><a class="button primary" data-reveal="right" href={link('contact')}>{t('Entrar em contato','Get in touch','Ponte en contacto')} →</a></section>
 </> : <>
  <section class="inner-head"><div class="wrap">
   {['project','article','download','releases','release'].includes(pageKey)&&<nav class="crumb" aria-label={t('Caminho','Breadcrumb','Ruta')}><a href={link(pageKey==='project'?'projects':pageKey==='article'?'docs':pageKey==='release'?'releases':'product')}>{pageKey==='project'?headings.projects[0]:pageKey==='article'?'Docs':pageKey==='release'?headings.releases[0]:'Bedrock UI Manager'}</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>}
@@ -99,10 +101,10 @@ const helpLinks=[
   <div class="reading"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div><AdSlot {locale} position="case"/>
  </>}
  {pageKey==='product'&&<>
-  <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} width="1440" height="910" alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
+  <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} width={media.editor[0]} height={media.editor[1]} alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
   <aside class="fact-panel"><h2>{t('Edição Windows','Windows edition','Edición para Windows')}</h2><p>{releases.length?releases[0].version:isBeforeLaunch?before:unavailable}</p><p>Windows x64 · Microsoft Edge WebView2</p><div class="actions"><a class="button primary" href={link('download')}>{t('Disponibilidade','Availability','Disponibilidad')} →</a><a class="button" href={link('releases')}>{headings.releases[0]}</a></div></aside></div>
   <section class="product-work"><h2>{t('Fluxos em desenvolvimento','Workflows in development','Flujos en desarrollo')}</h2><div class="feature-list">{features.map(item=><div><h3>{get(item.title)}</h3><p>{get(item.body)}</p></div>)}</div></section>
-  <figure class="frame secondary-frame"><a href={shot('split')} data-gallery data-caption={captions[1]} aria-label={imageLabel}><img src={shot('split')} width="1440" height="910" alt={captions[1]} loading="lazy" /></a><figcaption>{captions[1]}</figcaption></figure>
+  <figure class="frame secondary-frame"><a href={shot('split')} data-gallery data-caption={captions[1]} aria-label={imageLabel}><img src={shot('split')} width={media.split[0]} height={media.split[1]} alt={captions[1]} loading="lazy" /></a><figcaption>{captions[1]}</figcaption></figure>
   <div class="reading"><h2>{t('Compatibilidade e limites','Compatibility and limitations','Compatibilidad y límites')}</h2><p>{t('A prévia é uma aproximação de JSON UI. Compare cada tela no jogo, especialmente fontes, bindings, layouts nativos e Ore UI. Alguns fluxos exigem packs de desenvolvimento instrumentados.','The preview approximates JSON UI. Compare each screen in-game, especially fonts, bindings, native layouts and Ore UI. Some workflows require instrumented development packs.','La vista previa aproxima JSON UI. Compara cada pantalla en el juego, en particular fuentes, bindings, diseños nativos y Ore UI. Algunos flujos requieren paquetes de desarrollo instrumentados.')}</p><a href={link('docs')}>{headings.docs[0]} →</a></div>
  </>}
  {(pageKey==='download'||pageKey==='releases'||pageKey==='release')&&<>

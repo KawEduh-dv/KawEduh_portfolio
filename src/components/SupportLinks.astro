@@ -1,0 +1,18 @@
+---
+import {site} from '../data/config.mjs';
+import {tr} from '../data/i18n.mjs';
+const {locale,compact=false}=Astro.props;
+const t=tr(locale);
+const title=compact?t('Apoiar os projetos','Support the projects','Apoyar los proyectos'):t('Apoio voluntário','Voluntary support','Apoyo voluntario');
+---
+{site.supportLinks.length>0&&<section class:list={['support-links',compact&&'support-compact']} aria-label={title}>
+ {compact?<p class="support-label">{title}</p>:<>
+  <h2>{title}</h2>
+  <p>{t('O apoio é opcional e não altera o acesso aos downloads.','Support is optional and does not affect download access.','El apoyo es opcional y no cambia el acceso a las descargas.')}</p>
+ </>}
+ <div class="actions">{site.supportLinks.map(item=><a class="button" href={item.url} rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+   {item.icon==='coffee'?<path d="M4 7h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 2h2a2.5 2.5 0 1 1 0 5h-2M3 21h17"/>:<path d="M12 20 4.8 13a4.5 4.5 0 1 1 6.4-6.4l.8.8.8-.8a4.5 4.5 0 1 1 6.4 6.4Z"/>}
+  </svg>{item.label}<span aria-hidden="true">↗</span>
+ </a>)}</div>
+</section>}
