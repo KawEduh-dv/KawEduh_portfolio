@@ -96,3 +96,47 @@ test('200% effective reflow and error recovery',async({page})=>{
  expect(response.status()).toBe(404);
  await expect(page.getByRole('link',{name:'Voltar ao início'})).toBeVisible();
 });
+test('homepage follows browser languages and remembers a manual selection',async({browser})=>{
+ const context=await browser.newContext({locale:'es-MX'});
+ const page=await context.newPage();
+ try{
+  await page.goto('http://127.0.0.1:4321/?campaign=qa#main');
+  await expect(page).toHaveURL(/\/es\/\?campaign=qa#main$/);
+  await expect(page.locator('html')).toHaveAttribute('lang','es');
+  await page.locator('.languages summary').click();
+  await page.getByRole('link',{name:'Português (Brasil)'}).click();
+  await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
+  await page.reload();
+  await expect(page).toHaveURL('http://127.0.0.1:4321/');
+  await page.goto('http://127.0.0.1:4321/en/contact/');
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+ }finally{await context.close();}
+});
+
+test('homepage reveals content while reduced motion keeps it static',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('.hero-copy')).toHaveClass(/entered/);
+ const projects=page.locator('.project-card[data-reveal]').first();
+ await projects.scrollIntoViewIfNeeded();
+ await expect(projects).toHaveClass(/entered/);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.reload();
+ await expect(page.locator('.hero-copy')).not.toHaveClass(/entered/);
+ await expect(page.locator('.hero-copy')).toHaveCSS('animation-name','none');
+});
+
+test('CameraPlus uses the MCPEDL cover and contact lists social links',async({page})=>{
+ await page.goto('/projetos/camera-plus/');
+ const cover=page.locator('img[src$="/camera-plus.webp"]');
+ await expect(cover).toHaveAttribute('width','520');
+ await expect(page.locator('figcaption').first()).toContainText('MCPEDL');
+ await page.goto('/contato/');
+ const profiles=page.locator('main nav.profiles');
+ for(const label of ['GitHub','Instagram','YouTube','TikTok','X','Discord','MCPEDL','CurseForge']){
+  await expect(profiles.getByRole('link',{name:label})).toBeVisible();
+  await expect(profiles.getByRole('link',{name:label}).locator('svg')).toHaveCount(1);
+ }
+ await expect(profiles.getByRole('link',{name:'Discord'})).toHaveAttribute('href','https://discord.com/users/1470777757406466092');
+ await expect(profiles.getByRole('link',{name:'MCPEDL'})).toHaveAttribute('href','https://mcpedl.com/user/kaweduh/');
+ await expect(page.getByRole('link',{name:/Buy Me a Coffee/})).toHaveAttribute('href','https://buymeacoffee.com/kawaeduardy');
+});

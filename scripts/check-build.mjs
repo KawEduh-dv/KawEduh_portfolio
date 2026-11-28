@@ -30,7 +30,7 @@ for(const release of manifest.releases){
  assert(!seen.has(release.version),'Duplicate release '+release.version);
  seen.add(release.version);
 }
-for(const url of [site.github,site.curseforge,site.contact,...site.supportLinks.map(item=>item.url)]){
+for(const url of [site.github,site.curseforge,site.contact,...Object.values(site.socials),...site.supportLinks.map(item=>item.url)]){
  const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'Invalid public link');
 }
 assert(read('_headers').includes('Content-Security-Policy:'));

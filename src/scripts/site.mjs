@@ -18,6 +18,23 @@ mobile?.addEventListener('click',()=>{
  mobile.setAttribute('aria-expanded',String(opened));
 });
 const lang=document.querySelector('.languages');
+lang?.addEventListener('click',event=>{
+ const selected=event.target.closest('[data-language]');
+ if(selected&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.shiftKey){
+  write('kaweduh-language',selected.dataset.language.toLowerCase().split('-')[0]);
+ }
+});
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+if(!motion.matches&&'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver((entries,observer)=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   entry.target.classList.add('entered');
+   observer.unobserve(entry.target);
+  }
+ },{threshold:0.12});
+ document.querySelectorAll('[data-reveal]').forEach(element=>reveal.observe(element));
+}
 document.addEventListener('keydown',event=>{
  if(event.key!=='Escape'||event.defaultPrevented)return;
  if(lang?.open){lang.open=false;lang.querySelector('summary').focus();}

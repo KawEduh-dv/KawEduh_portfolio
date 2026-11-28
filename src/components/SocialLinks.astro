@@ -1,0 +1,30 @@
+---
+import {site} from '../data/config.mjs';
+import {tr} from '../data/i18n.mjs';
+const {locale}=Astro.props;
+const t=tr(locale);
+const links=[
+ ['github','GitHub',site.github],
+ ['instagram','Instagram',site.socials.instagram],
+ ['youtube','YouTube',site.socials.youtube],
+ ['tiktok','TikTok',site.socials.tiktok],
+ ['x','X',site.socials.x],
+ ['discord','Discord',site.socials.discord],
+ ['mcpedl','MCPEDL',site.socials.mcpedl],
+ ['curseforge','CurseForge',site.curseforge],
+].filter(([, ,url])=>url);
+---
+<nav class="profiles" aria-label={t('Redes e comunidades','Social profiles and communities','Redes y comunidades')}>
+ {links.map(([key,label,url])=><a href={url}>
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   {key==='github'&&<path d="M9 19c-4 1-4-2-6-2m12 4v-3.5c0-1 .3-1.7.7-2.1 2.5-.3 5.3-1.2 5.3-5.5 0-1.3-.5-2.3-1.2-3.1.1-.3.5-1.5-.1-3.1 0 0-1-.3-3.4 1.2a11 11 0 0 0-6.4 0C7.5 3.4 6.5 3.7 6.5 3.7c-.6 1.6-.2 2.8-.1 3.1A4.6 4.6 0 0 0 5 9.9c0 4.3 2.8 5.2 5.3 5.5.4.4.7 1.1.7 2.1V21"/>}
+   {key==='instagram'&&<><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.7" r=".7" fill="currentColor"/></>}
+   {key==='youtube'&&<><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></>}
+   {key==='discord'&&<><path d="m9 5-3.5 1C3.7 8.7 3 12 3 15l4.3 2.2 1.6-2m6.1-10.2 3.5 1C20.3 8.7 21 12 21 15l-4.3 2.2-1.6-2M7 14.2c3 1.5 7 1.5 10 0"/><circle cx="9" cy="11.5" r=".95" fill="currentColor"/><circle cx="15" cy="11.5" r=".95" fill="currentColor"/></>}
+   {key==='tiktok'&&<path d="M15 3v11.7a4.7 4.7 0 1 1-4.7-4.7m4.7-7c.5 3.2 2.7 5.1 5.5 5.1"/>}
+   {key==='x'&&<path d="m4 4 6 0 10 16h-6zM20 4l-6 7m-4 3-6 6"/>}
+   {key==='mcpedl'&&<path d="m12 2.5 9 5v9l-9 5-9-5v-9zm0 10 9-5m-9 5-9-5m9 5v9m-4-12.8 9-5"/>}
+   {key==='curseforge'&&<path d="M3 6h18l-1 3-4.5 2.4-2 2.6H17l2 2v2H5v-2l3-2h2v-2L5 10 3 8z"/>}
+  </svg>
+  <span>{label}</span></a>)}
+</nav>

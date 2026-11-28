@@ -100,7 +100,7 @@ button{cursor:pointer}
 .method-links{border-top:1px solid var(--border)}
 .method-links a{display:flex;justify-content:space-between;padding:13px 2px;min-height:44px;border-bottom:1px solid var(--border);text-decoration:none;font-weight:700}
 .footer{background:var(--top);border-top:1px solid var(--border);padding:32px 0}
-.footer-grid{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:30px}
+.footer-grid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,285px);align-items:start;gap:30px}
 .footer nav,.profiles{display:flex;flex-wrap:wrap;gap:4px 15px}
 .footer nav a,.profiles a,.text-button{display:inline-flex;min-height:44px;align-items:center;color:var(--muted);text-decoration:none;padding:0 3px}
 .footer nav a:hover,.profiles a:hover,.text-button:hover{color:var(--accent);text-decoration:underline}
@@ -192,3 +192,16 @@ textarea{font: .88rem/1.5 var(--mono);resize:vertical}
 .band-grid>*{min-width:0;overflow-wrap:anywhere}
 .band-grid>:last-child{display:block;align-content:center}
 .band-grid>:last-child span{margin-inline-start:.2em}
+
+.profiles a{gap:6px}
+.profiles svg{flex:none;color:var(--accent)}
+.reading .profiles{margin-top:18px}
+.project-image:has(img[src$="/camera-plus.webp"]) img{object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ [data-reveal="rise"].entered{animation:enter-rise 430ms ease-out both}
+ [data-reveal="slide"].entered{animation:enter-slide 490ms ease-out both}
+ .project-card[data-reveal]:nth-child(2){animation-delay:55ms}
+ .project-card[data-reveal]:nth-child(3){animation-delay:105ms}
+ @keyframes enter-rise{from{opacity:.88;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes enter-slide{from{opacity:.88;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+}

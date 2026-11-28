@@ -14,4 +14,4 @@ The reference captures are local QA material. They are neither embedded nor repu
 
 ## Interactions
 
-Dark and light themes, minimum 44px primary controls, a flow-based mobile menu with Escape and focus restoration, route-preserving locale switching, and a named native gallery dialog. Ads are absent from normal production until enabled and approved. Eligible placements use one reserved slot at the end of selected guides and case studies. Download pages and utility controls have no ad placement.
+Dark and light themes, minimum 44px primary controls, a flow-based mobile menu with Escape and focus restoration, route-preserving locale switching, and a named native gallery dialog. The homepage matches browser language preferences unless overridden from the language selector. Homepage content animates once as it enters view; reduced motion leaves it static. Ads are absent from normal production until enabled and approved. Eligible placements use one reserved slot at the end of selected guides and case studies. Download pages and utility controls have no ad placement.

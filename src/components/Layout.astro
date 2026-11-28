@@ -1,5 +1,6 @@
 ---
 import Brand from './Brand.astro';
+import SocialLinks from './SocialLinks.astro';
 import {href,locales,languageNames,languageTags,indexOf,tr} from '../data/i18n.mjs';
 import {site,adsEnabled,publicReleases} from '../data/config.mjs';
 import '../styles/site.css';
@@ -56,7 +57,7 @@ const cta=publicReleases().length>0?t('Baixar para Windows','Download for Window
   </nav>
   <div class="top-actions">
    <details class="languages"><summary class="icon-button" aria-label={languageCode + ' · ' + t('Escolher idioma','Choose language','Elegir idioma')}>{languageCode} <span aria-hidden="true">⌄</span></summary>
-    <ul>{locales.map((code,i)=><li><a lang={languageTags[i]} hreflang={languageTags[i]} aria-current={locale===code?'true':undefined} href={href(code,is404?'home':pageKey,slug)}>{languageNames[i]}</a></li>)}</ul>
+    <ul>{locales.map((code,i)=><li><a lang={languageTags[i]} hreflang={languageTags[i]} data-language={languageTags[i]} aria-current={locale===code?'true':undefined} href={href(code,is404?'home':pageKey,slug)}>{languageNames[i]}</a></li>)}</ul>
    </details>
    <button type="button" class="icon-button theme" data-theme aria-label={t('Tema claro','Light theme','Tema claro')} aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg></button>
    <a class="button primary top-cta" href={href(locale,'download')}>{cta} <span aria-hidden="true">↗</span></a>
@@ -69,7 +70,7 @@ const cta=publicReleases().length>0?t('Baixar para Windows','Download for Window
    <nav aria-label={t('Rodapé','Footer','Pie de página')}>{footer.map(([key,label])=><a href={href(locale,key)}>{label}</a>)}
     {(analytics||adActive)&&<button type="button" class="text-button" data-privacy-open>{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</button>}
    </nav>
-   <div class="profiles"><a href={site.github}>GitHub ↗</a><a href={site.curseforge}>CurseForge ↗</a></div>
+   <SocialLinks {locale} />
   </div>
   <p>{t('Projeto independente. Sem afiliação com Mojang Studios ou Microsoft.','Independent project. Unaffiliated with Mojang Studios or Microsoft.','Proyecto independiente. Sin afiliación con Mojang Studios ni Microsoft.')}</p>
  </div></footer>

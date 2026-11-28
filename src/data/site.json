@@ -3,6 +3,14 @@
   "curseforge": "https://www.curseforge.com/members/kaweduh/projects",
   "contact": "https://github.com/KawEduh-dv/KawEduh_portfolio/issues/new",
   "supportLinks": [{ "label": "Buy Me a Coffee", "url": "https://buymeacoffee.com/kawaeduardy" }],
+  "socials": {
+    "instagram": "https://www.instagram.com/_kaweduh/",
+    "youtube": "https://www.youtube.com/@kaweduh",
+    "discord": "https://discord.com/users/1470777757406466092",
+    "tiktok": "https://www.tiktok.com/@kaweduh",
+    "x": "https://x.com/Kawedu_mdl",
+    "mcpedl": "https://mcpedl.com/user/kaweduh/"
+  },
   "ads": {
     "enabled": false,
     "approved": false,
