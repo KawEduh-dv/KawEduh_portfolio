@@ -139,4 +139,7 @@ test('CameraPlus uses the MCPEDL cover and contact lists social links',async({pa
  await expect(profiles.getByRole('link',{name:'Discord'})).toHaveAttribute('href','https://discord.com/users/1470777757406466092');
  await expect(profiles.getByRole('link',{name:'MCPEDL'})).toHaveAttribute('href','https://mcpedl.com/user/kaweduh/');
  await expect(page.getByRole('link',{name:/Buy Me a Coffee/})).toHaveAttribute('href','https://buymeacoffee.com/kawaeduardy');
+ const livePix=page.getByRole('link',{name:'LivePix',exact:true});
+ await expect(livePix).toHaveAttribute('href','https://livepix.gg/kaweduh');
+ await expect(livePix.locator('svg')).toHaveCount(1);
 });

@@ -2,7 +2,10 @@
   "github": "https://github.com/KawEduh-dv",
   "curseforge": "https://www.curseforge.com/members/kaweduh/projects",
   "contact": "https://github.com/KawEduh-dv/KawEduh_portfolio/issues/new",
-  "supportLinks": [{ "label": "Buy Me a Coffee", "url": "https://buymeacoffee.com/kawaeduardy" }],
+  "supportLinks": [
+    { "label": "Buy Me a Coffee", "url": "https://buymeacoffee.com/kawaeduardy", "icon": "coffee" },
+    { "label": "LivePix", "url": "https://livepix.gg/kaweduh", "icon": "heart" }
+  ],
   "socials": {
     "instagram": "https://www.instagram.com/_kaweduh/",
     "youtube": "https://www.youtube.com/@kaweduh",

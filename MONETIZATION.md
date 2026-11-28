@@ -30,4 +30,4 @@ Run `npx wrangler d1 execute DATABASE --remote --file db/report.sql` as a mainta
 
 ## Voluntary support
 
-Add verified HTTPS destinations for the owner's platform accounts in `supportLinks` with a short platform label. Buy Me a Coffee is the current support destination, using the URL provided by the owner. These links appear on the contact page. A contribution may not change access to the site, tools or downloads.
+Add verified HTTPS destinations for the owner's platform accounts in `supportLinks` with a short platform label. Buy Me a Coffee and LivePix use public URLs provided by the owner. These links appear on the contact page. A contribution may not change access to the site, tools or downloads.
