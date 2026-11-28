@@ -1,0 +1,197 @@
+[
+  {
+    "slug": "quick-start",
+    "title": [
+      "Primeiros passos",
+      "Quick start",
+      "Primeros pasos"
+    ],
+    "desc": [
+      "Abra uma cópia do seu primeiro projeto JSON UI.",
+      "Open a copy of your first JSON UI project.",
+      "Abre una copia de tu primer proyecto JSON UI."
+    ],
+    "sections": [
+      [
+        [
+          "Prepare uma cópia",
+          "Prepare a copy",
+          "Prepara una copia"
+        ],
+        [
+          "Duplique o Resource Pack e mantenha unidos manifest.json, ui e textures. Use a cópia em um mundo de teste. Guarde uma versão funcional antes de editar.",
+          "Duplicate the resource pack and keep manifest.json, ui and textures together. Use the copy in a test world. Keep a working version before editing.",
+          "Duplica el paquete de recursos y mantén juntos manifest.json, ui y textures. Usa la copia en un mundo de prueba. Conserva una versión funcional antes de editar."
+        ]
+      ],
+      [
+        [
+          "Abra e confira o controle",
+          "Open and inspect the control",
+          "Abre e inspecciona el control"
+        ],
+        [
+          "Abra o arquivo de interface, escolha o controle raiz e consulte hierarquia e Inspector. Faça uma mudança pequena, como o texto de um label, e confira o JSON antes de salvar.",
+          "Open the interface file, select its root control and inspect the hierarchy and Inspector. Make a small change such as label text, then review the JSON before saving.",
+          "Abre el archivo de interfaz, elige el control raíz y revisa la jerarquía y el Inspector. Haz un cambio pequeño, como el texto de una etiqueta, y revisa el JSON antes de guardar."
+        ]
+      ]
+    ]
+  },
+  {
+    "slug": "windows",
+    "title": [
+      "Windows e instalação",
+      "Windows and installation",
+      "Windows e instalación"
+    ],
+    "desc": [
+      "Requisitos da versão em desenvolvimento e verificação de arquivos.",
+      "Requirements for the development build and file verification.",
+      "Requisitos de la versión en desarrollo y verificación de archivos."
+    ],
+    "sections": [
+      [
+        [
+          "Requisitos verificados",
+          "Verified requirements",
+          "Requisitos verificados"
+        ],
+        [
+          "A edição desktop validada localmente usa Windows x64 e Microsoft Edge WebView2. Confirme arquitetura e formato na página da versão pública. macOS, Linux e ARM64 ficam fora da compatibilidade verificada nesta edição.",
+          "The locally validated desktop edition uses Windows x64 and Microsoft Edge WebView2. Check architecture and package format on the public release page. macOS, Linux and ARM64 are outside this edition’s verified compatibility.",
+          "La edición de escritorio validada localmente usa Windows x64 y Microsoft Edge WebView2. Comprueba la arquitectura y el formato en la versión pública. macOS, Linux y ARM64 quedan fuera de la compatibilidad verificada de esta edición."
+        ]
+      ],
+      [
+        [
+          "Verifique o SHA-256",
+          "Verify SHA-256",
+          "Verifica SHA-256"
+        ],
+        [
+          "Compare o resultado de Get-FileHash -Algorithm SHA256 com o hash da página da versão. Se a versão for um ZIP, preserve os arquivos ao extrair. Para remover um ZIP extraído, feche o app, salve backups dos seus projetos e apague somente a pasta de distribuição que você extraiu.",
+          "Compare the result of Get-FileHash -Algorithm SHA256 with the release page. If the release is a ZIP, keep its files together after extraction. To remove an extracted ZIP, close the app, back up your projects and delete only the distribution folder you extracted.",
+          "Compara el resultado de Get-FileHash -Algorithm SHA256 con el de la versión. Si es un ZIP, conserva sus archivos juntos al extraerlo. Para quitar un ZIP extraído, cierra la aplicación, respalda tus proyectos y elimina solo la carpeta de distribución que extrajiste."
+        ]
+      ]
+    ]
+  },
+  {
+    "slug": "preview",
+    "title": [
+      "Prévia, bindings e exportação",
+      "Preview, bindings and export",
+      "Vista previa, bindings y exportación"
+    ],
+    "desc": [
+      "Confira alterações na interface e valide o resultado no jogo.",
+      "Review interface changes and validate the result in-game.",
+      "Revisa los cambios de interfaz y valida el resultado en el juego."
+    ],
+    "sections": [
+      [
+        [
+          "Compare o mesmo cenário",
+          "Compare the same scenario",
+          "Compara el mismo escenario"
+        ],
+        [
+          "Escolha o controle raiz, ajuste o viewport e registre a escala, o idioma e o estado dos dados. No jogo, use o mesmo pack e repita o teste. Revise anchors, offsets e recorte em cada resolução.",
+          "Choose the root control, set the viewport and record scale, language and data state. In-game, use the same pack and repeat the test. Review anchors, offsets and clipping at each resolution.",
+          "Elige el control raíz, ajusta el viewport y registra la escala, el idioma y el estado de los datos. En el juego usa el mismo paquete y repite la prueba. Revisa anclajes, offsets y recorte en cada resolución."
+        ]
+      ],
+      [
+        [
+          "Trate simulação e exportação como etapas de verificação",
+          "Verify simulation and export separately",
+          "Verifica por separado la simulación y la exportación"
+        ],
+        [
+          "Altere os valores no simulador para testar estados vazios e preenchidos. Dados do jogo podem exigir instrumentação de um addon de desenvolvimento. Ao exportar, confira quais arquivos e dependências foram incluídos e importe uma cópia em um mundo de teste.",
+          "Change simulator values to check empty and populated states. Game data can require instrumenting a development add-on. When exporting, check which files and dependencies were included, then import a copy into a test world.",
+          "Cambia valores del simulador para probar estados vacíos y poblados. Los datos del juego pueden requerir instrumentar un complemento de desarrollo. Al exportar, comprueba los archivos y dependencias incluidos e importa una copia en un mundo de prueba."
+        ]
+      ]
+    ]
+  },
+  {
+    "slug": "json-ui-layout",
+    "title": [
+      "Anchors e offsets no JSON UI",
+      "JSON UI anchors and offsets",
+      "Anclajes y offsets en JSON UI"
+    ],
+    "desc": [
+      "Exercício para conferir posicionamento e evitar comparações enganosas.",
+      "An exercise to check positioning and avoid misleading comparisons.",
+      "Un ejercicio para comprobar posiciones y evitar comparaciones engañosas."
+    ],
+    "sections": [
+      [
+        [
+          "Defina a relação com o contêiner",
+          "Define the container relationship",
+          "Define la relación con el contenedor"
+        ],
+        [
+          "anchor_from define a referência de posicionamento no contêiner. anchor_to define o ponto do controle alinhado a ela. Comece com top_left nos dois e offset [8, 12]. Teste em um panel simples antes de mover o mesmo controle para um contêiner gerenciado.",
+          "anchor_from defines the positioning reference in the container. anchor_to defines the point on the control aligned to it. Start with top_left for both and offset [8, 12]. Test in a simple panel before moving the same control into a managed container.",
+          "anchor_from define la referencia de posición en el contenedor. anchor_to define el punto del control alineado con ella. Empieza con top_left en ambos y offset [8, 12]. Prueba en un panel simple antes de moverlo a un contenedor gestionado."
+        ]
+      ],
+      [
+        [
+          "Mude uma variável por vez",
+          "Change one variable at a time",
+          "Cambia una variable cada vez"
+        ],
+        [
+          "Repita com bottom_right, depois varie apenas o viewport e anote onde o elemento termina. Contêineres como stack_panel podem determinar a posição do filho. A calculadora deste site mostra a geometria simplificada de um panel comum.",
+          "Repeat with bottom_right, then change only the viewport and record where the element lands. Containers such as stack_panel can determine the child position. This site's calculator shows simplified geometry for a regular panel.",
+          "Repite con bottom_right, después modifica solo el viewport y anota dónde queda el elemento. Contenedores como stack_panel pueden determinar la posición del hijo. La calculadora del sitio muestra la geometría simplificada de un panel común."
+        ]
+      ]
+    ]
+  },
+  {
+    "slug": "troubleshooting",
+    "title": [
+      "Diagnóstico e suporte",
+      "Troubleshooting and support",
+      "Diagnóstico y soporte"
+    ],
+    "desc": [
+      "Identifique dependências ausentes e prepare um relato reproduzível.",
+      "Identify missing dependencies and prepare a reproducible report.",
+      "Identifica dependencias ausentes y prepara un informe reproducible."
+    ],
+    "sections": [
+      [
+        [
+          "Isole o problema",
+          "Isolate the problem",
+          "Aísla el problema"
+        ],
+        [
+          "Em uma cópia, confirme ui_defs, namespace, referência de controle e caminhos de textura. Compare com um arquivo que funciona. Se puder, ative o Content Log no jogo e procure a primeira mensagem ligada ao arquivo.",
+          "On a copy, check ui_defs, namespace, control reference and texture paths. Compare with a working file. If possible, enable the in-game Content Log and look for the first message tied to the file.",
+          "En una copia, comprueba ui_defs, namespace, referencia del control y rutas de texturas. Compara con un archivo que funcione. Si puedes, activa Content Log y busca el primer mensaje vinculado al archivo."
+        ]
+      ],
+      [
+        [
+          "Envie um exemplo pequeno",
+          "Share a small example",
+          "Comparte un ejemplo pequeño"
+        ],
+        [
+          "Inclua versão do aplicativo e do Minecraft, sistema, passos, resultado esperado e observado. Remova caminhos pessoais, nomes de usuários, IDs de serviço, tokens e arquivos privados. Anexe um pack mínimo só se puder compartilhá-lo.",
+          "Include app and Minecraft versions, operating system, steps, expected and observed results. Remove personal paths, usernames, service IDs, tokens and private files. Attach a minimal pack only if you can share it.",
+          "Incluye versiones de la aplicación y Minecraft, sistema, pasos, resultado esperado y observado. Elimina rutas personales, usuarios, IDs de servicio, tokens y archivos privados. Adjunta un paquete mínimo solo si puedes compartirlo."
+        ]
+      ]
+    ]
+  }
+]

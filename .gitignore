@@ -1,0 +1,12 @@
+node_modules/
+dist/
+qa/evidence/
+*.zip
+
+.astro/
+.env
+.dev.vars*
+.wrangler/
+test-results/
+playwright-report/
+wrangler.local.jsonc

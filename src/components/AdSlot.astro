@@ -1,0 +1,12 @@
+---
+import {adsEnabled,site} from '../data/config.mjs';
+import {tr} from '../data/i18n.mjs';
+const {position,locale}=Astro.props;
+const data=site.ads.slots[position];
+const slot=typeof data==='string'&&/^\d{5,20}$/.test(data)?data:'';
+const t=tr(locale);
+---
+{adsEnabled()&&slot&&<aside class="ad-slot" aria-label={t('Publicidade','Advertisement','Publicidad')} data-ad-unit={slot}>
+ <span>{t('Publicidade','Advertisement','Publicidad')}</span>
+ <ins class="adsbygoogle"></ins>
+</aside>}

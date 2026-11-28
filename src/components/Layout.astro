@@ -1,0 +1,87 @@
+---
+import Brand from './Brand.astro';
+import {href,locales,languageNames,languageTags,indexOf,tr} from '../data/i18n.mjs';
+import {site,adsEnabled,publicReleases} from '../data/config.mjs';
+import '../styles/site.css';
+const {locale,pageKey,slug='',title,description}=Astro.props;
+const t=tr(locale);
+const language=languageTags[indexOf(locale)];
+const is404=pageKey==='404';
+const product=pageKey==='product'||pageKey==='download'||pageKey==='releases'||pageKey==='release';
+const nav=[
+ ['projects',t('Projetos','Projects','Proyectos')],['product','Bedrock UI Manager'],['docs','Docs'],
+ ['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
+];
+const footer=[
+ ['contact',t('Contato','Contact','Contacto')],['services',t('Serviços','Services','Servicios')],['support',t('Suporte','Support','Soporte')],
+ ['privacy',t('Privacidade','Privacy','Privacidad')],['terms',t('Termos','Terms','Términos')],['licenses',t('Licenças','Licenses','Licencias')]
+];
+const absolute=(path)=>new URL(path,Astro.site).href;
+const canonical=absolute(href(locale,pageKey,slug));
+const person={'@context':'https://schema.org','@type':'Person',name:'KawEduh',url:absolute(href(locale)),sameAs:[site.github,site.curseforge]};
+const structured=product?{'@context':'https://schema.org','@type':'SoftwareApplication',name:'Bedrock UI Manager',operatingSystem:'Windows',applicationCategory:'DeveloperApplication',url:absolute(href(locale,'product')),author:{'@type':'Person',name:'KawEduh'}}:person;
+const analytics=process.env.SITE_ANALYTICS==='true'&&!is404;
+const adActive=adsEnabled();
+const languageCode=locale==='pt-br'?'PT':locale.toUpperCase();
+const cta=publicReleases().length>0?t('Baixar para Windows','Download for Windows','Descargar para Windows'):t('Lançamento','Release','Lanzamiento');
+---
+<!doctype html>
+<html lang={language} data-analytics={analytics?'on':undefined} data-metrics-page={analytics?href(locale,pageKey,slug):undefined} data-ads={adActive?site.ads.publisher:undefined}>
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#191c1b" />
+  <title>{title} | KawEduh</title>
+  {is404?<meta name="robots" content="noindex" />:<><link rel="canonical" href={canonical} />{locales.map((code,i)=><link rel="alternate" hreflang={languageTags[i]} href={absolute(href(code,pageKey,slug))} />)}<link rel="alternate" hreflang="x-default" href={absolute(href('pt-br',pageKey,slug))} /></>}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title+' | KawEduh'} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={absolute('/media/editor.webp')} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline src="/theme.js"></script>
+  <link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin />
+  {adActive&&<script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={site.ads.cmpId} data-framework="TCF" data-culture={locale.slice(0,2)} async></script>}
+  {!is404&&<script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')}></script>}
+ </head>
+ <body>
+ <a class="skip" href="#main">{t('Ir para o conteúdo','Skip to content','Ir al contenido')}</a>
+ <header class="top"><div class="wrap top-inner">
+  <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span><small>{t('Portfólio e ferramentas','Portfolio and tools','Portafolio y herramientas')}</small></span></a>
+  <button type="button" class="icon-button menu-toggle" aria-controls="site-nav" aria-expanded="false" data-menu>{t('Menu','Menu','Menú')}<span aria-hidden="true">☰</span></button>
+  <nav id="site-nav" class="top-nav" aria-label={t('Navegação principal','Main navigation','Navegación principal')}>
+   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
+  </nav>
+  <div class="top-actions">
+   <details class="languages"><summary class="icon-button" aria-label={languageCode + ' · ' + t('Escolher idioma','Choose language','Elegir idioma')}>{languageCode} <span aria-hidden="true">⌄</span></summary>
+    <ul>{locales.map((code,i)=><li><a lang={languageTags[i]} hreflang={languageTags[i]} aria-current={locale===code?'true':undefined} href={href(code,is404?'home':pageKey,slug)}>{languageNames[i]}</a></li>)}</ul>
+   </details>
+   <button type="button" class="icon-button theme" data-theme aria-label={t('Tema claro','Light theme','Tema claro')} aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg></button>
+   <a class="button primary top-cta" href={href(locale,'download')}>{cta} <span aria-hidden="true">↗</span></a>
+  </div>
+ </div></header>
+ <main id="main" tabindex="-1"><slot /></main>
+ <footer class="footer"><div class="wrap">
+  <div class="footer-grid">
+   <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span></span></a>
+   <nav aria-label={t('Rodapé','Footer','Pie de página')}>{footer.map(([key,label])=><a href={href(locale,key)}>{label}</a>)}
+    {(analytics||adActive)&&<button type="button" class="text-button" data-privacy-open>{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</button>}
+   </nav>
+   <div class="profiles"><a href={site.github}>GitHub ↗</a><a href={site.curseforge}>CurseForge ↗</a></div>
+  </div>
+  <p>{t('Projeto independente. Sem afiliação com Mojang Studios ou Microsoft.','Independent project. Unaffiliated with Mojang Studios or Microsoft.','Proyecto independiente. Sin afiliación con Mojang Studios ni Microsoft.')}</p>
+ </div></footer>
+ {(analytics||adActive)&&<dialog class="dialog" data-privacy aria-labelledby="privacy-heading">
+  <h2 id="privacy-heading">{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</h2>
+  {analytics&&<><p>{t('A medição opcional registra páginas e cliques em arquivos. Você pode alterar a escolha a qualquer momento.','Optional analytics counts pages and file clicks. You can change your choice at any time.','La medición opcional registra páginas y clics en archivos. Puedes cambiar tu elección en cualquier momento.')}</p>
+  <div class="actions"><button type="button" class="button" data-measure="no">{t('Recusar medição','Decline analytics','Rechazar medición')}</button><button type="button" class="button" data-measure="yes">{t('Permitir medição','Allow analytics','Permitir medición')}</button></div></>}
+  {adActive&&<button type="button" class="button" data-cmp-open>{t('Preferências de anúncios','Ad preferences','Preferencias publicitarias')}</button>}
+  <p><a href={href(locale,'privacy')}>{t('Política de privacidade','Privacy notice','Aviso de privacidad')}</a></p>
+  <form method="dialog"><button class="button">{t('Fechar','Close','Cerrar')}</button></form>
+ </dialog>}
+ {analytics&&<div class="consent-bar" data-consent-bar hidden><div class="wrap consent-inner"><p>{t('Medição opcional de audiência','Optional audience measurement','Medición opcional de audiencia')}</p><button type="button" class="button" data-consent-manage>{t('Fazer escolha','Choose preferences','Elegir preferencias')}</button></div></div>}
+ <script>import '../scripts/site.mjs';</script>
+ </body>
+</html>

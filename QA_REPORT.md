@@ -1,0 +1,13 @@
+# Quality assurance
+
+## Evidence
+
+- Build audit checks all 72 localized routes for one main heading, valid internal links and assets, canonical and alternate language metadata, sitemap coverage, no ads in the default build and no CSS or SVG gradients.
+- Node tests cover JSON formatting, anchors, launch-date gating in São Paulo, verified release records, advertising consent and aggregates API validation.
+- Microsoft Edge tests cover eight viewport widths (320–1920 CSS px), three languages and both themes. The browser checks also exercise keyboard focus, the gallery, live searches, route-preserving language selection, 404 recovery, a 320 CSS px reflow at device scale 2, analytics consent and withdrawal, and both utilities.
+- Axe checks run on seven representative routes in both themes at 390 and 1440 CSS px. The resulting 28 screenshots are in the ignored local directory `qa/evidence/site`. Automated checks provide evidence for the tested rules. Screen-reader testing and a full WCAG conformance audit are pending.
+- The source research has 17 desktop/mobile screenshot pairs. The research notes identify text-only sources and inaccessible references.
+
+## Launch boundaries
+
+No public Windows artifact is in this build. An anonymous download, signature, hash, installation and rollback can be tested once the authorized artifact is published. Ads are disabled while approval and publisher configuration are pending. The site therefore has no measured live ad CLS or production ad traffic. The payment/support link awaits the owner's Buy Me a Coffee page. Real-user Core Web Vitals, international legal review and the certified consent platform's production configuration remain independent launch checks for monetization.

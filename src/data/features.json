@@ -1,0 +1,38 @@
+[
+  {
+    "title": [
+      "Edição visual e JSON",
+      "Visual and JSON editing",
+      "Edición visual y JSON"
+    ],
+    "body": [
+      "Inspecione controles na hierarquia e acompanhe as mudanças no código pela vista dividida.",
+      "Inspect controls in the hierarchy and follow code changes in split view.",
+      "Inspecciona controles en la jerarquía y sigue los cambios de código en la vista dividida."
+    ]
+  },
+  {
+    "title": [
+      "Prévia e simulação",
+      "Preview and simulation",
+      "Vista previa y simulación"
+    ],
+    "body": [
+      "Explore estados da interface e use o jogo para confirmar layout e comportamento.",
+      "Explore interface states and use the game to confirm layout and behavior.",
+      "Explora estados de la interfaz y usa el juego para confirmar el diseño y el comportamiento."
+    ]
+  },
+  {
+    "title": [
+      "Recursos e importação",
+      "Resources and import",
+      "Recursos e importación"
+    ],
+    "body": [
+      "Trabalhe com recursos de packs. Capturas de valores de execução dependem de suporte e, em alguns casos, instrumentação do addon.",
+      "Work with pack resources. Runtime value capture depends on support and may require add-on instrumentation.",
+      "Trabaja con recursos de paquetes. La captura de valores en ejecución depende de la compatibilidad y puede requerir instrumentar el complemento."
+    ]
+  }
+]

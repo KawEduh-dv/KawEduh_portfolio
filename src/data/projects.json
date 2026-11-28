@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "camera-plus",
+    "name": "CameraPlus",
+    "cats": [
+      "addon",
+      "scripting"
+    ],
+    "descr": [
+      "Câmeras e cenas para gravações cinematográficas.",
+      "Cameras and scenes for cinematic recordings.",
+      "Cámaras y escenas para grabaciones cinematográficas."
+    ],
+    "problem": [
+      "Enquadrar e acompanhar uma gravação no jogo exige controlar a câmera enquanto a ação acontece.",
+      "Framing a shot in-game means handling the camera while the action unfolds.",
+      "Encuadrar una toma exige controlar la cámara mientras sucede la acción."
+    ],
+    "work": [
+      "O addon reúne rastreamento de jogadores e entidades com gerenciamento de cenas, permitindo preparar o enquadramento antes da gravação.",
+      "The add-on combines player and entity tracking with scene management so shots can be prepared before recording.",
+      "El complemento combina el seguimiento de jugadores y entidades con la gestión de escenas para preparar la toma antes de grabar."
+    ],
+    "mcpedl": "https://mcpedl.com/cameraplus/",
+    "media": "camera-plus"
+  },
+  {
+    "slug": "secret-passages",
+    "name": "Secret Passages",
+    "cats": [
+      "addon",
+      "scripting"
+    ],
+    "descr": [
+      "Paredes camufladas que se abrem pelo centro.",
+      "Camouflaged walls that open from the middle.",
+      "Muros camuflados que se abren desde el centro."
+    ],
+    "problem": [
+      "Uma entrada secreta precisa se integrar à parede quando está fechada e continuar reconhecível para quem a construiu.",
+      "A secret entrance should blend into a closed wall while remaining recognizable to its builder.",
+      "Una entrada secreta debe integrarse con el muro cerrado y seguir siendo reconocible para quien la construyó."
+    ],
+    "work": [
+      "Usei variantes de blocos secretas e uma abertura a partir do centro para integrar a passagem a construções com materiais diferentes.",
+      "I used secret block variants and a center-opening animation so passages fit builds with different materials.",
+      "Utilicé variantes de bloques secretos y una apertura central para integrar el paso en construcciones con distintos materiales."
+    ],
+    "media": "secret-passages"
+  },
+  {
+    "slug": "kaweduh-pc",
+    "name": "KawEduh PC",
+    "cats": [
+      "addon",
+      "ui",
+      "scripting"
+    ],
+    "descr": [
+      "Um computador no jogo para arquivos, tarefas e coordenadas.",
+      "An in-game computer for files, tasks and coordinates.",
+      "Un ordenador en el juego para archivos, tareas y coordenadas."
+    ],
+    "problem": [
+      "Planejar uma construção envolve informações que costumam ficar espalhadas entre placas, coordenadas e anotações externas.",
+      "Build planning often scatters information across signs, coordinates and external notes.",
+      "La planificación suele dispersar la información entre carteles, coordenadas y notas externas."
+    ],
+    "work": [
+      "Reuni pastas, arquivos pessoais, tarefas e pontos de referência em uma área de trabalho acessível por um computador fabricável.",
+      "I brought folders, personal files, tasks and waypoints into a workspace accessible from a craftable computer.",
+      "Reuní carpetas, archivos personales, tareas y puntos de referencia en un escritorio accesible desde un ordenador fabricable."
+    ],
+    "mcpedl": "https://mcpedl.com/kaweduh-pc/",
+    "media": "kaweduh-pc"
+  },
+  {
+    "slug": "npc-studio-maker",
+    "name": "NPC Studio Maker",
+    "cats": [
+      "addon",
+      "ui",
+      "tool",
+      "scripting"
+    ],
+    "descr": [
+      "Edição de personagens e diálogos dentro do jogo.",
+      "In-game editing for characters and dialogue.",
+      "Edición de personajes y diálogos dentro del juego."
+    ],
+    "problem": [
+      "Criar um NPC envolve coordenar aparência, diálogo e comportamento enquanto se testa a cena.",
+      "Creating an NPC involves coordinating appearance, dialogue and behavior while testing the scene.",
+      "Crear un PNJ implica coordinar apariencia, diálogo y comportamiento mientras se prueba la escena."
+    ],
+    "work": [
+      "O editor centraliza a configuração de NPCs no jogo, com ferramentas para diálogos, skins, poses e câmeras.",
+      "The editor centralizes in-game NPC setup with tools for dialogue, skins, poses and cameras.",
+      "El editor centraliza la configuración de PNJ en el juego con herramientas para diálogos, skins, poses y cámaras."
+    ],
+    "youtube": "r9_hJRJXw5U",
+    "media": "npc-studio-maker"
+  },
+  {
+    "slug": "universal-camo-blocks",
+    "name": "Universal Camo Blocks",
+    "cats": [
+      "addon",
+      "scripting"
+    ],
+    "descr": [
+      "Blocos de construção que copiam superfícies compatíveis.",
+      "Building blocks that copy compatible surfaces.",
+      "Bloques de construcción que copian superficies compatibles."
+    ],
+    "problem": [
+      "Componentes camuflados precisam acompanhar a aparência da estrutura em que são usados.",
+      "Camouflaged components need to match the appearance of the structure around them.",
+      "Los componentes camuflados deben coincidir con el aspecto de la estructura que los rodea."
+    ],
+    "work": [
+      "O sistema permite copiar a aparência de blocos vanilla compatíveis e reaplicá-la a componentes de construção.",
+      "The system copies the appearance of compatible vanilla blocks and reapplies it to building components.",
+      "El sistema copia la apariencia de bloques vanilla compatibles y la aplica a componentes de construcción."
+    ],
+    "youtube": "6Rx-_qgyBw4",
+    "media": "universal-camo-blocks"
+  }
+]

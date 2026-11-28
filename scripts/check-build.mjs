@@ -1,0 +1,39 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {allRoutes} from '../src/data/routes.mjs';
+import {adsEnabled,site,manifest,verifiedRelease} from '../src/data/config.mjs';
+import {href,languageTags,locales} from '../src/data/i18n.mjs';
+const dist=new URL('../dist/',import.meta.url);
+const read=(relative)=>fs.readFileSync(new URL(relative,dist),'utf8');
+const files=fs.readdirSync(dist,{recursive:true,withFileTypes:true}).filter(f=>f.isFile());
+const gradient=/(?:linear|radial|conic)-gradient\s*\(|<(?:linear|radial)gradient\b/i;
+for(const file of files){
+ const full=path.join(file.parentPath,file.name);
+ if(/\.(css|html|svg)$/i.test(file.name))assert(!gradient.test(fs.readFileSync(full,'utf8')),'Gradient in '+full);
+}
+for(const {locale,path,pageKey,slug} of allRoutes()){
+ const html=read(path?path+'/index.html':'index.html');
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path);
+ assert(html.includes('hreflang="x-default"')&&html.includes('rel="canonical"'),path);
+ for(const code of locales)assert(html.includes('hreflang="'+languageTags[locales.indexOf(code)]+'" href="'),path);
+ if(!adsEnabled())assert(!/data-ad-unit|googlesyndication|consent\.cookiebot\.com/.test(html),'Ad slot active before approval');
+ for(const m of html.matchAll(/(?:href|src)="(\/(?!\/)[^"#?]*)"/g)){
+  const relative=m[1].slice(1);
+  const target=relative===''||relative.endsWith('/')?relative+'index.html':relative;
+  assert(fs.existsSync(new URL(target,dist)),path+' → '+m[1]);
+ }
+}
+for(const release of manifest.releases)if(!release.revoked)assert(verifiedRelease(release),'Invalid release '+release.version);
+const seen=new Set();
+for(const release of manifest.releases){
+ assert(!seen.has(release.version),'Duplicate release '+release.version);
+ seen.add(release.version);
+}
+for(const url of [site.github,site.curseforge,site.contact,...site.supportLinks.map(item=>item.url)]){
+ const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'Invalid public link');
+}
+assert(read('_headers').includes('Content-Security-Policy:'));
+assert(read('robots.txt').includes('Sitemap:'));
+for(const route of allRoutes())assert(read('sitemap.xml').includes(href(route.locale,route.pageKey,route.slug)));
+console.log(allRoutes().length+' localized routes, internal links, assets, SEO, ads and gradient audit OK');

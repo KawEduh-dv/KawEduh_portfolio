@@ -1,0 +1,233 @@
+[
+  [
+    "Editor",
+    "Blockbench",
+    "https://blockbench.net/",
+    "Captura de interface junto da ação principal",
+    "Adotar evidência do editor na primeira dobra"
+  ],
+  [
+    "Editor",
+    "Aseprite",
+    "https://www.aseprite.org/",
+    "Recursos agrupados por tarefa e acompanhados de imagens",
+    "Adotar exemplos sequenciais na página de produto"
+  ],
+  [
+    "Editor",
+    "Blender — manual",
+    "https://docs.blender.org/manual/en/latest/",
+    "Manual organizado por tarefa, com tópicos de modelagem, animação e composição.",
+    "Adotar tarefas verificáveis e estrutura documental."
+  ],
+  [
+    "Editor",
+    "Krita",
+    "https://krita.org/en/",
+    "Apresenta propósito e separa recursos de materiais de aprendizado",
+    "Separar visão do produto e guias"
+  ],
+  [
+    "Editor",
+    "Obsidian",
+    "https://obsidian.md/",
+    "Liga conceitos de produto a fluxos de trabalho",
+    "Nomear ações concretas em vez de abstrações"
+  ],
+  [
+    "Editor",
+    "Inkscape",
+    "https://inkscape.org/",
+    "Combina produto, comunidade e aprendizagem",
+    "Manter docs e suporte como destinos distintos"
+  ],
+  [
+    "Editor",
+    "GIMP",
+    "https://www.gimp.org/",
+    "CTA local e material recente ao lado da proposta",
+    "Manter a ação principal próxima ao resumo"
+  ],
+  [
+    "Editor",
+    "Tiled",
+    "https://www.mapeditor.org/",
+    "Editor de jogos com demonstrações do fluxo",
+    "Mostrar a ferramenta em uso com projeto de exemplo"
+  ],
+  [
+    "Distribuição",
+    "Godot Windows",
+    "https://godotengine.org/download/windows/",
+    "Builds distintos e requisitos próximos da ação",
+    "Adotar requisitos e canais explícitos"
+  ],
+  [
+    "Distribuição",
+    "VS Code Download",
+    "https://code.visualstudio.com/Download",
+    "Arquiteturas e tipos de pacote explícitos",
+    "Mostrar só combinações existentes"
+  ],
+  [
+    "Distribuição",
+    "NirSoft",
+    "https://www.nirsoft.net/",
+    "Índice textual denso por finalidade",
+    "Adotar rótulos diretos e busca; rejeitar densidade no mobile"
+  ],
+  [
+    "Distribuição",
+    "GitHub Releases",
+    "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+    "Documenta versionamento, anexos e visibilidade",
+    "Manter binários públicos separados de fontes privadas"
+  ],
+  [
+    "Distribuição",
+    "CurseForge",
+    "https://www.curseforge.com/minecraft-bedrock/addons/camera-plus",
+    "Apresenta plataforma, versão do jogo, proprietário, galeria e arquivos.",
+    "Vincular versões de addons à fonte."
+  ],
+  [
+    "Distribuição",
+    "Modrinth",
+    "https://modrinth.com/mod/sodium/versions",
+    "Lista versões filtráveis com metadados de plataforma",
+    "Manter histórico como destino próprio"
+  ],
+  [
+    "Portfólio",
+    "Brittany Chiang",
+    "https://brittanychiang.com/",
+    "Trabalhos selecionados vinculam papel e evidência",
+    "Adotar cases com problema e trabalho realizado"
+  ],
+  [
+    "Portfólio",
+    "Josh Comeau",
+    "https://www.joshwcomeau.com/",
+    "Artigos técnicos fazem parte da autoria",
+    "Usar documentação escrita como prova de método"
+  ],
+  [
+    "Portfólio",
+    "Julian Shapiro",
+    "https://www.julian.com/",
+    "Introdução pessoal curta seguida de temas",
+    "Conter o texto biográfico"
+  ],
+  [
+    "Portfólio",
+    "Tania Rascia",
+    "https://www.taniarascia.com/",
+    "Projetos e escrita técnica em navegação direta",
+    "Preservar os dois caminhos profissionais"
+  ],
+  [
+    "Portfólio",
+    "Sara Soueidan",
+    "https://www.sarasoueidan.com/",
+    "Especialização apresentada antes de trabalhos e escrita",
+    "Priorizar a atividade profissional verificável"
+  ],
+  [
+    "Portfólio",
+    "Andy Bell",
+    "https://andy-bell.co.uk/",
+    "Texto editorial e links com rótulos informativos",
+    "Usar títulos úteis sem decoração competitiva"
+  ],
+  [
+    "Docs",
+    "MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides",
+    "Guias e referência têm destinos distintos",
+    "Usar artigos por tarefa"
+  ],
+  [
+    "Docs",
+    "Astro",
+    "https://docs.astro.build/en/getting-started/",
+    "Introdução curta com próximos passos",
+    "Criar índice de guias e busca local"
+  ],
+  [
+    "Docs",
+    "Rust Book",
+    "https://doc.rust-lang.org/book/",
+    "Capítulos têm endereços permanentes",
+    "Manter URLs independentes por artigo"
+  ],
+  [
+    "Docs",
+    "Microsoft Minecraft",
+    "https://learn.microsoft.com/en-us/minecraft/creator/",
+    "Entrada por assunto para criadores",
+    "Referenciar documentação do jogo para compatibilidade"
+  ],
+  [
+    "Jogo/Ore UI",
+    "Minecraft",
+    "https://www.minecraft.net/en-us",
+    "Agrupa produtos pelo caminho da pessoa",
+    "Criar uma área do software separada do catálogo"
+  ],
+  [
+    "Jogo/Ore UI",
+    "Mojang Ore UI",
+    "https://github.com/Mojang/ore-ui",
+    "Infraestrutura Web para interfaces de jogos",
+    "Usar como referência técnica sem reutilizar marca"
+  ],
+  [
+    "Jogo/Ore UI",
+    "Katorly OreUI",
+    "https://katorly.dev/OreUI/",
+    "Biblioteca comunitária com estados retangulares",
+    "Adaptar profundidade sólida com CSS próprio"
+  ],
+  [
+    "Jogo/Ore UI",
+    "bedrock-core",
+    "https://bedrock-core.drav.dev/docs/ui/ore-styled/",
+    "Documenta controles e navegação em estilo Ore",
+    "Adotar divisórias e rótulos de controle"
+  ],
+  [
+    "Jogo/Ore UI",
+    "Bedrock Wiki",
+    "https://wiki.bedrock.dev/json-ui/json-ui-intro",
+    "Explica a estrutura JSON UI com exemplos",
+    "Apresentar JSON UI como formato do jogo"
+  ],
+  [
+    "Jogo/Ore UI",
+    "Godot UI",
+    "https://docs.godotengine.org/en/stable/tutorials/ui/index.html",
+    "Documentação por controles e layout",
+    "Explicar os limites de preview no guia"
+  ],
+  [
+    "Heurística",
+    "Anthropic",
+    "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+    "Aponta convergência visual em escolhas genéricas",
+    "Usar como crítica de design, sem inferir autoria"
+  ],
+  [
+    "Heurística",
+    "VITON13",
+    "https://www.viton13.com/research/18-ai-websites-look-the-same",
+    "Compara padrões recorrentes entre páginas",
+    "Verificar repetição, contraste e finalidade dos componentes"
+  ],
+  [
+    "Jogo/Ore UI",
+    "Minecraft Creator — resource packs",
+    "https://learn.microsoft.com/en-us/minecraft/creator/documents/resourcepack",
+    "Apresenta estrutura de packs, manifestos e etapas de teste.",
+    "Explicar cópias de trabalho nos guias do editor."
+  ]
+]

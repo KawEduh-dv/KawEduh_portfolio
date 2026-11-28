@@ -1,0 +1,22 @@
+---
+import {tr} from '../data/i18n.mjs';
+const t=tr(Astro.props.locale);
+const corners=['top_left','top_middle','top_right','left_middle','center','right_middle','bottom_left','bottom_middle','bottom_right'];
+const fields=[
+ ['parentW',320,t('Largura do painel','Panel width','Ancho del panel')],['parentH',200,t('Altura do painel','Panel height','Alto del panel')],
+ ['childW',80,t('Largura do controle','Control width','Ancho del control')],['childH',40,t('Altura do controle','Control height','Alto del control')],
+ ['offsetX',8,t('Deslocamento X','Offset X','Desplazamiento X')],['offsetY',12,t('Deslocamento Y','Offset Y','Desplazamiento Y')]
+];
+---
+<div class="tool-grid">
+ <section class="fact-panel"><h2>{t('Formatador JSON','JSON formatter','Formateador JSON')}</h2>
+ <p>{t('Valide e formate JSON padrão. Comentários e vírgulas finais requerem um editor JSONC.','Validate and format standard JSON. Comments and trailing commas require a JSONC editor.','Valida y formatea JSON estándar. Los comentarios y las comas finales requieren un editor JSONC.')}</p>
+ <form data-json autocomplete="off" data-ok={t('JSON válido.','Valid JSON.','JSON válido.')} data-bad={t('JSON inválido. Revise aspas, vírgulas e chaves.','Invalid JSON. Check quotes, commas and braces.','JSON no válido. Revisa comillas, comas y llaves.')} data-copy-ok={t('Copiado.','Copied.','Copiado.')} data-copy-bad={t('Selecione o texto para copiar.','Select the text to copy.','Selecciona el texto para copiar.')}>
+  <label>{t('Conteúdo JSON','JSON content','Contenido JSON')}<textarea rows="7" name="json" maxlength="500000" spellcheck="false" placeholder={'{"namespace":"example"}'}></textarea></label>
+  <div class="actions"><button type="button" class="button primary" data-format>{t('Formatar','Format','Formatear')}</button><button type="button" class="button" data-copy>{t('Copiar','Copy','Copiar')}</button></div><p class="tool-result" role="status" data-result></p>
+ </form></section>
+ <section class="fact-panel"><h2>{t('Calculadora de anchors','Anchor calculator','Calculadora de anclajes')}</h2><p>{t('Calcule o canto superior esquerdo de um controle dentro de um panel comum.','Calculate the top-left corner of a control in a regular panel.','Calcula la esquina superior izquierda de un control dentro de un panel normal.')}</p>
+ <form data-anchor><div class="fields">{fields.map(([name,value,label])=><label>{label}<input required name={name} type="number" min={name.startsWith('offset')?-100000:0} max="100000" step="any" value={value} /></label>)}
+ {['anchor_from','anchor_to'].map(name=><label><code>{name}</code><select name={name}>{corners.map(anchor=><option value={anchor}>{anchor}</option>)}</select></label>)}</div>
+ <div class="actions"><button class="button primary">{t('Calcular','Calculate','Calcular')}</button><output class="tool-result" role="status" data-result></output></div></form></section>
+</div>

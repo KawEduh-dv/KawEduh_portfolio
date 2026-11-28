@@ -1,0 +1,136 @@
+---
+import Layout from './Layout.astro';
+import Tools from './Tools.astro';
+import Info from './Info.astro';
+import AdSlot from './AdSlot.astro';
+import projects from '../data/projects.json' with { type: 'json' };
+import docs from '../data/docs.json' with { type: 'json' };
+import features from '../data/features.json';
+import {site,manifest,publicReleases} from '../data/config.mjs';
+import {tr,pick,href,categories,languageTags,indexOf} from '../data/i18n.mjs';
+const {locale='pt-br',pageKey='404',slug=''}=Astro.props;
+const t=tr(locale), get=(values)=>pick(locale,values), link=(key,rest)=>href(locale,key,rest);
+const project=projects.find(item=>item.slug===slug);
+const article=docs.find(item=>item.slug===slug);
+const releases=publicReleases(), release=releases.find(item=>item.version===slug);
+const date=new Intl.DateTimeFormat(languageTags[indexOf(locale)],{dateStyle:'long',timeZone:'UTC'});
+const launchDate=date.format(new Date(manifest.publicFrom+'T12:00:00Z'));
+const isBeforeLaunch=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())<manifest.publicFrom;
+const media={editor:[1440,910],split:[1440,910],'camera-plus':[460,406],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
+const shot=(key)=>'/media/'+key+'.webp';
+const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
+const headings={
+ home:[t('Interfaces, addons e ferramentas para Minecraft Bedrock','Interfaces, add-ons and tools for Minecraft Bedrock','Interfaces, complementos y herramientas para Minecraft Bedrock'),productCopy],
+ projects:[t('Projetos publicados','Published projects','Proyectos publicados'),t('Addons e ferramentas para criação no Minecraft Bedrock.','Add-ons and tools for Minecraft Bedrock creators.','Complementos y herramientas para crear en Minecraft Bedrock.')],
+ project:[project?.name,project&&get(project.descr)], product:['Bedrock UI Manager',productCopy],
+ download:[t('Download para Windows','Download for Windows','Descarga para Windows'),t('Disponibilidade, requisitos e arquivos verificados do Bedrock UI Manager.','Availability, requirements and verified files for Bedrock UI Manager.','Disponibilidad, requisitos y archivos verificados de Bedrock UI Manager.')],
+ releases:[t('Histórico de versões','Release history','Historial de versiones'),t('Consulte versões públicas e notas de cada lançamento.','Find public versions and release notes.','Consulta las versiones públicas y sus notas.')],
+ release:[release&&'Bedrock UI Manager '+release.version,release&&get(release.notes)],
+ docs:[t('Documentação','Documentation','Documentación'),t('Guias de JSON UI, instalação, preview e diagnóstico.','Guides for JSON UI, installation, preview and troubleshooting.','Guías de JSON UI, instalación, vista previa y diagnóstico.')],
+ article:[article&&get(article.title),article&&get(article.desc)],
+ tools:[t('Ferramentas Bedrock','Bedrock tools','Herramientas Bedrock'),t('Formate JSON e calcule a posição de controles sem enviar dados ao servidor.','Format JSON and calculate control positions without uploading data.','Formatea JSON y calcula posiciones de controles sin enviar datos al servidor.')],
+ about:[t('Sobre KawEduh','About KawEduh','Sobre KawEduh'),t('Sou desenvolvedor brasileiro independente. Crio interfaces, addons e ferramentas para Minecraft Bedrock.','I am an independent Brazilian developer. I build interfaces, add-ons and tools for Minecraft Bedrock.','Soy desarrollador brasileño independiente. Creo interfaces, complementos y herramientas para Minecraft Bedrock.')],
+ services:[t('Serviços','Services','Servicios'),t('Interfaces, scripting e ferramentas para equipes que criam no Minecraft Bedrock.','Interfaces, scripting and tools for teams creating in Minecraft Bedrock.','Interfaces, scripting y herramientas para equipos que crean en Minecraft Bedrock.')],
+ contact:[t('Contato','Contact','Contacto'),t('Fale sobre uma colaboração, integração ou necessidade técnica.','Get in touch about a collaboration, integration or technical need.','Ponte en contacto para hablar de colaboración, integración o necesidades técnicas.')],
+ support:[t('Suporte','Support','Soporte'),t('Encontre ajuda para o Bedrock UI Manager e os addons publicados.','Find help for Bedrock UI Manager and published add-ons.','Encuentra ayuda para Bedrock UI Manager y los complementos publicados.')],
+ privacy:[t('Privacidade','Privacy','Privacidad'),t('Como este site usa preferências, medição e serviços externos.','How this website handles preferences, analytics and external services.','Cómo usa este sitio las preferencias, la medición y los servicios externos.')],
+ terms:[t('Termos de uso','Terms of use','Términos de uso'),t('Condições de acesso ao site, ferramentas e downloads.','Conditions for using the site, tools and downloads.','Condiciones de acceso al sitio, herramientas y descargas.')],
+ licenses:[t('Licenças e créditos','Licenses and credits','Licencias y créditos'),t('Autoria, direitos dos projetos e referências de terceiros.','Authorship, project rights and third-party references.','Autoría, derechos de los proyectos y referencias de terceros.')],
+ '404':[t('Página não encontrada','Page not found','Página no encontrada'),t('A página solicitada pode ter mudado de endereço.','The page may have moved.','Es posible que la página haya cambiado de dirección.')]
+};
+const [title,description]=headings[pageKey];
+const filters=t('Buscar projetos','Search projects','Buscar proyectos');
+const searchDocs=t('Buscar nos guias','Search guides','Buscar en las guías');
+const cursor=t('Ver projeto','View project','Ver proyecto');
+const productLabel=t('Ferramenta desktop','Desktop tool','Herramienta de escritorio');
+const before=t('Lançamento público previsto para '+launchDate+'.','Public release planned for '+launchDate+'.','Lanzamiento público previsto para el '+launchDate+'.');
+const unavailable=t('O arquivo público ainda não está disponível.','The public file is not available yet.','El archivo público aún no está disponible.');
+const stable=t('Estável','Stable','Estable');
+const downloadLabel=t('Baixar para Windows','Download for Windows','Descargar para Windows');
+const imageLabel=t('Ampliar captura','Enlarge screenshot','Ampliar captura');
+const captions=[t('Editor visual com um projeto de demonstração.','Visual editor with an example project.','Editor visual con un proyecto de demostración.'),t('Vista dividida com prévia e JSON do mesmo controle.','Split view with the preview and JSON for the same control.','Vista dividida con vista previa y JSON del mismo control.')];
+const format=(bytes)=>new Intl.NumberFormat(languageTags[indexOf(locale)],{style:'unit',unit:'megabyte',maximumFractionDigits:1}).format(bytes/1e6);
+const typeLabels={installer:t('Instalador','Installer','Instalador'),portable:t('Portátil','Portable','Portátil'),bundle:t('Pacote','Bundle','Paquete')};
+const labels={none:t('Nenhum resultado. Ajuste a busca ou limpe os filtros.','No matches. Change the search or clear the filters.','Sin resultados. Cambia la búsqueda o limpia los filtros.'),clear:t('Limpar','Clear','Limpiar'),close:t('Fechar','Close','Cerrar')};
+const cf=(item)=>'https://www.curseforge.com/minecraft-bedrock/addons/'+item.slug;
+const isAnalytics=process.env.SITE_ANALYTICS==='true';
+const helpLinks=[
+ ['quick-start',t('Abrir um projeto','Open a project','Abrir un proyecto')],
+ ['preview',t('Validar uma prévia','Check a preview','Validar la vista previa')],
+ ['troubleshooting',t('Preparar um relato','Prepare a report','Preparar un informe')]
+];
+---
+<Layout {locale} {pageKey} {slug} {title} {description}>
+{pageKey==='home' ? <>
+ <section class="hero"><div class="wrap hero-grid">
+  <div class="hero-copy"><p class="eyebrow"><span class="square"></span>{productLabel} <span class="tiny-rule"></span> Minecraft Bedrock</p>
+   <h1>Bedrock UI<br/><em>Manager</em></h1>
+   <p class="lead">{productCopy}</p>
+   <div class="actions"><a class="button primary" href={link(releases.length?'download':'product')}>{releases.length?downloadLabel:t('Conhecer o projeto','Explore the project','Conocer el proyecto')} <span aria-hidden="true">→</span></a><a class="button" href={link('docs')}>{t('Ler documentação','Read the docs','Leer documentación')}</a></div>
+   <p class="hero-status"><span class="square"></span>{releases.length?t('Download gratuito disponível','Free download available','Descarga gratuita disponible'):(isBeforeLaunch?before:unavailable)}</p>
+  </div>
+  <figure class="frame hero-frame"><div class="frame-bar"><span class="frame-mark" aria-hidden="true">▧</span> Bedrock UI Manager <span class="frame-right">JSON UI</span></div>
+   <a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} alt={captions[0]} width="1440" height="910" fetchpriority="high" /></a>
+   <figcaption><span>{t('Captura do aplicativo','Application screenshot','Captura de la aplicación')}</span><span>{t('Projeto de exemplo','Example project','Proyecto de ejemplo')}</span></figcaption>
+  </figure>
+ </div></section>
+ <div class="release-band"><div class="wrap band-grid"><p><span class="square"></span><strong>{t('Distribuição','Distribution','Distribución')}</strong></p><p>{releases.length?releases[0].version:isBeforeLaunch?t('Pré-lançamento','Pre-release','Prelanzamiento'):t('Aguardando arquivo público','Awaiting public file','En espera del archivo público')}</p><p class="platform">Windows x64</p><a href={link('download')}>{t('Ver disponibilidade','Check availability','Ver disponibilidad')} <span aria-hidden="true">→</span></a></div></div>
+ <section class="wrap section"><div class="section-heading"><div><p class="eyebrow"><span class="square"></span>{t('Trabalho de KawEduh','Work by KawEduh','Trabajo de KawEduh')}</p><h2>{headings.projects[0]}</h2></div><a class="arrow-link" href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a></div>
+ <div class="project-grid">{[projects[0],projects[2],projects[1]].map((item,i)=><article class:list={['project-card',i===0&&'project-featured']}>
+  <a class="project-image" tabindex="-1" aria-hidden="true" href={link('project',item.slug)}><img src={shot(item.media)} width={media[item.media][0]} height={media[item.media][1]} alt="" loading="lazy" /></a>
+  <div class="project-copy"><p class="eyebrow">{get(categories[item.cats[0]])}</p><h3><a href={link('project',item.slug)}>{item.name} <span aria-hidden="true">↗</span></a></h3><p>{get(item.descr)}</p></div>
+ </article>)}</div></section>
+ <section class="method"><div class="wrap method-grid"><div><p class="eyebrow"><span class="square"></span>{t('Método de trabalho','How I work','Método de trabajo')}</p><h2>{t('Da interface ao teste no jogo','From interface to in-game testing','De la interfaz a la prueba en el juego')}</h2><p>{t('Trabalho com interfaces e automação para encurtar o caminho entre experimentar uma ideia e validá-la em um pack.','I build interfaces and automation to shorten the path from trying an idea to validating it in a pack.','Creo interfaces y automatización para acortar el camino entre probar una idea y validarla en un paquete.')}</p><a class="arrow-link" href={link('about')}>{t('Sobre KawEduh','About KawEduh','Sobre KawEduh')} →</a></div><div class="method-links">{helpLinks.map(([key,label])=><a href={link('article',key)}>{label} <span aria-hidden="true">→</span></a>)}</div></div></section>
+ <section class="wrap section contact-strip"><div><h2>{t('Tem um projeto Bedrock?','Working on a Bedrock project?','¿Tienes un proyecto Bedrock?')}</h2><p>{t('Converse comigo sobre JSON UI, scripting e ferramentas para criadores.','Talk to me about JSON UI, scripting and tools for creators.','Hablemos de JSON UI, scripting y herramientas para creadores.')}</p></div><a class="button primary" href={link('contact')}>{t('Entrar em contato','Get in touch','Ponte en contacto')} →</a></section>
+</> : <>
+ <section class="inner-head"><div class="wrap">
+  {['project','article','download','releases','release'].includes(pageKey)&&<nav class="crumb" aria-label={t('Caminho','Breadcrumb','Ruta')}><a href={link(pageKey==='project'?'projects':pageKey==='article'?'docs':pageKey==='release'?'releases':'product')}>{pageKey==='project'?headings.projects[0]:pageKey==='article'?'Docs':pageKey==='release'?headings.releases[0]:'Bedrock UI Manager'}</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>}
+  <h1>{title}</h1><p class="lead">{description}</p>
+ </div></section>
+ <div class="wrap inner-body">
+ {pageKey==='projects'&&<>
+  <form class="filter" data-filter role="search"><label>{filters}<input type="search" name="q" placeholder={t('Nome ou especialidade','Name or specialty','Nombre o especialidad')} /></label><label>{t('Categoria','Category','Categoría')}<select name="category"><option value="">{t('Todas','All','Todas')}</option>{Object.entries(categories).map(([key,value])=><option value={key}>{get(value)}</option>)}</select></label><button class="button" type="reset">{labels.clear}</button></form>
+  <p class="empty" data-empty role="status" hidden>{labels.none}</p>
+  <div class="catalog">{projects.map(item=><article class="project-row" data-entry data-categories={item.cats.join(' ')}><a class="project-image" tabindex="-1" aria-hidden="true" href={link('project',item.slug)}><img src={shot(item.media)} width={media[item.media][0]} height={media[item.media][1]} alt="" loading="lazy" /></a><div><p class="eyebrow">{item.cats.map(c=>get(categories[c])).join(' / ')}</p><h2><a href={link('project',item.slug)}>{item.name}</a></h2><p>{get(item.descr)}</p><a class="arrow-link" href={link('project',item.slug)}>{cursor}<span class="sr-only"> {item.name}</span> →</a></div></article>)}</div>
+ </>}
+ {pageKey==='project'&&project&&<>
+  <div class="case-grid"><figure class="frame"><a href={shot(project.media)} data-gallery data-caption={project.name} aria-label={imageLabel}><img src={shot(project.media)} width={media[project.media][0]} height={media[project.media][1]} alt={project.name} /></a><figcaption>{project.name} · CurseForge</figcaption></figure>
+  <aside class="fact-panel"><h2>{t('Publicação e arquivos','Publication and files','Publicación y archivos')}</h2><p>{t('Confira a versão do jogo e as instruções na página da publicação antes de importar o addon.','Check game version and instructions on the publication page before importing the add-on.','Comprueba la versión del juego y las instrucciones de publicación antes de importar el complemento.')}</p><div class="actions"><a class="button primary" href={cf(project)+'/files'} data-metrics-download={project.slug}>{t('Arquivos no CurseForge','Files on CurseForge','Archivos en CurseForge')} ↗</a>{project.mcpedl&&<a class="button" href={project.mcpedl}>MCPEDL ↗</a>}{(project.youtube||project.slug==='camera-plus')&&<a class="button" href={'https://www.youtube.com/watch?v='+(project.youtube||'Q6AEB7Q3Flc')}>YouTube ↗</a>}</div></aside></div>
+  <div class="reading"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div><AdSlot {locale} position="case"/>
+ </>}
+ {pageKey==='product'&&<>
+  <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} width="1440" height="910" alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
+  <aside class="fact-panel"><h2>{t('Edição Windows','Windows edition','Edición para Windows')}</h2><p>{releases.length?releases[0].version:isBeforeLaunch?before:unavailable}</p><p>Windows x64 · Microsoft Edge WebView2</p><div class="actions"><a class="button primary" href={link('download')}>{t('Disponibilidade','Availability','Disponibilidad')} →</a><a class="button" href={link('releases')}>{headings.releases[0]}</a></div></aside></div>
+  <section class="product-work"><h2>{t('Fluxos em desenvolvimento','Workflows in development','Flujos en desarrollo')}</h2><div class="feature-list">{features.map(item=><div><h3>{get(item.title)}</h3><p>{get(item.body)}</p></div>)}</div></section>
+  <figure class="frame secondary-frame"><a href={shot('split')} data-gallery data-caption={captions[1]} aria-label={imageLabel}><img src={shot('split')} width="1440" height="910" alt={captions[1]} loading="lazy" /></a><figcaption>{captions[1]}</figcaption></figure>
+  <div class="reading"><h2>{t('Compatibilidade e limites','Compatibility and limitations','Compatibilidad y límites')}</h2><p>{t('A prévia é uma aproximação de JSON UI. Compare cada tela no jogo, especialmente fontes, bindings, layouts nativos e Ore UI. Alguns fluxos exigem packs de desenvolvimento instrumentados.','The preview approximates JSON UI. Compare each screen in-game, especially fonts, bindings, native layouts and Ore UI. Some workflows require instrumented development packs.','La vista previa aproxima JSON UI. Compara cada pantalla en el juego, en particular fuentes, bindings, diseños nativos y Ore UI. Algunos flujos requieren paquetes de desarrollo instrumentados.')}</p><a href={link('docs')}>{headings.docs[0]} →</a></div>
+ </>}
+ {(pageKey==='download'||pageKey==='releases'||pageKey==='release')&&<>
+  {releases.length===0?<section class="availability"><p class="eyebrow"><span class="square"></span>{t('Disponibilidade pública','Public availability','Disponibilidad pública')}</p><h2>{isBeforeLaunch?launchDate:unavailable}</h2><p>{isBeforeLaunch? t('O download gratuito está previsto para esta data. O arquivo aparecerá aqui quando a versão pública for verificada.','The free download is planned for this date. The file will appear here once the public version has been verified.','La descarga gratuita está prevista para esta fecha. El archivo aparecerá aquí cuando se verifique la versión pública.'):t('O download gratuito aparecerá aqui assim que uma versão pública for verificada.','The free download will appear here once a public version is verified.','La descarga gratuita aparecerá aquí cuando se verifique una versión pública.')}</p><div class="actions"><a class="button primary" href={link('article','windows')}>{t('Requisitos do Windows','Windows requirements','Requisitos de Windows')} →</a><a class="button" href={link(pageKey==='download'?'releases':'download')}>{pageKey==='download'?headings.releases[0]:headings.download[0]}</a></div></section>:
+  <>
+   {!releases.some(r=>r.channel==='stable')&&<p>{t('Ainda não há versão estável pública.','There is no public stable release yet.','Todavía no hay una versión estable pública.')}</p>}
+   {(release?[release]:releases).map(item=><article class="availability">
+    <p class="eyebrow">{item.channel==='stable'?stable:'Beta'} · {date.format(new Date(item.date+'T12:00:00Z'))}</p><h2>{pageKey==='release'?item.filename:<a href={link('release',item.version)}>{item.version}</a>}</h2>
+    {item.channel==='beta'&&<p>{t('Versão de teste. Use cópias dos seus projetos.','Test release. Use copies of your projects.','Versión de prueba. Usa copias de tus proyectos.')}</p>}
+    <p>{item.os} {item.arch} · {typeLabels[item.kind]} · {format(item.bytes)}</p><p>{get(item.requirements)}</p><p>{get(item.notes)}</p><p>{item.signature==='signed'?t('Assinatura digital verificada','Verified digital signature','Firma digital verificada'):t('Sem assinatura digital','Unsigned','Sin firma digital')}</p><p>SHA-256 <code class="hash">{item.sha256}</code></p><a class="button primary" href={item.url} data-metrics-download={item.version}>{downloadLabel} · {item.filename}</a>
+   </article>)}
+  </>}
+  <div class="reading"><h2>{t('Antes de instalar','Before installing','Antes de instalar')}</h2><p>{t('Os downloads são gratuitos. Confira o SHA-256 e os requisitos da versão antes de abrir o arquivo.','Downloads are free. Check the SHA-256 and release requirements before opening the file.','Las descargas son gratuitas. Comprueba el SHA-256 y los requisitos de la versión antes de abrir el archivo.')}</p><a href={link('article','windows')}>{get(docs[1].title)} →</a></div>
+ </>}
+ {pageKey==='docs'&&<>
+  <form class="filter" data-filter role="search"><label>{searchDocs}<input name="q" type="search" /></label><button type="reset" class="button">{labels.clear}</button></form><p data-empty role="status" hidden>{labels.none}</p>
+  <div class="doc-index">{docs.map(item=><article data-entry><h2><a href={link('article',item.slug)}>{get(item.title)} <span aria-hidden="true">→</span></a></h2><p>{get(item.desc)}</p></article>)}</div>
+ </>}
+ {pageKey==='article'&&article&&<>
+  <div class="article-layout"><nav class="article-nav" aria-label={headings.docs[0]}>{docs.map(item=><a href={link('article',item.slug)} aria-current={item.slug===slug?'page':undefined}>{get(item.title)}</a>)}</nav><article class="reading">{article.sections.map(([heading,body])=><section><h2>{get(heading)}</h2><p>{get(body)}</p></section>)}<p><a href={link(slug==='json-ui-layout'?'tools':'support')}>{slug==='json-ui-layout'?headings.tools[0]:headings.support[0]} →</a></p></article></div><AdSlot {locale} position="article"/>
+ </>}
+ {pageKey==='tools'&&<Tools {locale}/>}
+ {['about','services','contact','support','privacy','terms','licenses','404'].includes(pageKey)&&<Info {locale} {pageKey} />}
+ </div>
+</>}
+{['home','product','project'].includes(pageKey)&&<dialog class="dialog gallery-dialog" data-gallery-dialog aria-labelledby="gallery-title">
+ <div class="gallery-top"><h2 id="gallery-title">{t('Galeria do projeto','Project gallery','Galería del proyecto')}</h2><form method="dialog"><button class="button">{labels.close}</button></form></div>
+ <figure><img alt="" data-gallery-image/><figcaption data-gallery-caption></figcaption></figure>
+ <div class="actions" data-gallery-controls><button type="button" class="button" data-gallery-prev>{t('Anterior','Previous','Anterior')}</button><button type="button" class="button" data-gallery-next>{t('Próxima','Next','Siguiente')}</button></div>
+</dialog>}
+</Layout>
