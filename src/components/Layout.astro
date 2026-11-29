@@ -4,14 +4,14 @@ import SocialLinks from './SocialLinks.astro';
 import {href,locales,languageNames,languageTags,indexOf,tr} from '../data/i18n.mjs';
 import {site,adsEnabled,publicReleases} from '../data/config.mjs';
 import '../styles/site.css';
-const {locale,pageKey,slug='',title,description}=Astro.props;
+const {locale,pageKey,slug='',title,description,image='/media/editor.webp'}=Astro.props;
 const t=tr(locale);
 const language=languageTags[indexOf(locale)];
 const is404=pageKey==='404';
 const product=pageKey==='product'||pageKey==='download'||pageKey==='releases'||pageKey==='release';
 const nav=[
  ['projects',t('Projetos','Projects','Proyectos')],['product','Bedrock UI Manager'],['docs','Docs'],
- ['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
+ ['pokevox','PokéVox'],['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
 ];
 const footer=[
  ['contact',t('Contato','Contact','Contacto')],['services',t('Serviços','Services','Servicios')],['support',t('Suporte','Support','Soporte')],
@@ -39,7 +39,7 @@ const cta=publicReleases().length>0?t('Baixar para Windows','Download for Window
   <meta property="og:title" content={title+' | KawEduh'} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={absolute('/media/editor.webp')} />
+  <meta property="og:image" content={absolute(image)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline src="/theme.js"></script>
   <link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
@@ -53,7 +53,7 @@ const cta=publicReleases().length>0?t('Baixar para Windows','Download for Window
   <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span><small>{t('Portfólio e ferramentas','Portfolio and tools','Portafolio y herramientas')}</small></span></a>
   <button type="button" class="icon-button menu-toggle" aria-controls="site-nav" aria-expanded="false" data-menu>{t('Menu','Menu','Menú')}<span aria-hidden="true">☰</span></button>
   <nav id="site-nav" class="top-nav" aria-label={t('Navegação principal','Main navigation','Navegación principal')}>
-   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
+   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')||(key==='pokevox'&&pageKey.startsWith('pokevox'))?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
   </nav>
   <div class="top-actions">
    <details class="languages"><summary class="icon-button" aria-label={languageCode + ' · ' + t('Escolher idioma','Choose language','Elegir idioma')}>{languageCode} <span aria-hidden="true">⌄</span></summary>

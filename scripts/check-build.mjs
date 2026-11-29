@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import pokevox from '../src/data/pokevox.json' with {type:'json'};
 import {allRoutes} from '../src/data/routes.mjs';
 import {adsEnabled,site,manifest,verifiedRelease} from '../src/data/config.mjs';
 import {href,languageTags,locales} from '../src/data/i18n.mjs';
@@ -24,6 +25,15 @@ for(const {locale,path,pageKey,slug} of allRoutes()){
   assert(fs.existsSync(new URL(target,dist)),path+' → '+m[1]);
  }
 }
+const views=['three-quarter','front','right','back','left','top','bottom'];
+for(const species of pokevox){
+ assert(fs.existsSync(new URL('pokevox-media/'+species.slug+'/icon.webp',dist)),species.slug+' icon');
+ for(const variant of species.variants){
+  for(const view of views)assert(fs.existsSync(new URL('pokevox-media/'+species.slug+'/'+variant.key+'-'+view+'.webp',dist)),species.slug+' '+variant.key+' '+view);
+ }
+ for(const clip of species.animations)assert(fs.existsSync(new URL('pokevox-media/'+clip.media+'.webp',dist)),clip.id);
+}
+for(const file of files.filter(f=>f.parentPath.includes('pokevox-media')))assert(file.name.endsWith('.webp'),'Only rendered media can be included in the public wiki');
 for(const release of manifest.releases)if(!release.revoked)assert(verifiedRelease(release),'Invalid release '+release.version);
 const seen=new Set();
 for(const release of manifest.releases){

@@ -10,3 +10,4 @@ qa/evidence/
 test-results/
 playwright-report/
 wrangler.local.jsonc
+__pycache__/

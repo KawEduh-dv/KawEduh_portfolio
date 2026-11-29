@@ -1,0 +1,52 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('PokéVox catalogue searches species and links to localized entries',async({page})=>{
+ await page.goto('/pokevox/');
+ await expect(page.getByRole('heading',{name:'PokéVox',exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Pokédex do addon'}).click();
+ await expect(page.locator('.pv-row')).toHaveCount(21);
+ const search=page.getByRole('searchbox');
+ await search.fill('0003');
+ await expect(page.locator('.pv-row:visible')).toHaveCount(1);
+ await page.locator('.pv-row:visible').getByRole('link',{name:/Venusaur/}).click();
+ await expect(page.getByRole('heading',{name:'Venusaur',exact:true})).toBeVisible();
+ await page.locator('.languages summary').click();
+ await page.getByRole('link',{name:'English',exact:true}).click();
+ await expect(page).toHaveURL(/\/en\/pokevox\/pokedex\/venusaur\/$/);
+ await expect(page.getByRole('heading',{name:'Species data'})).toBeVisible();
+ await page.goto('/es/pokevox/guias/equipe-pc/');
+ await expect(page.getByRole('heading',{name:'Equipo, HUD y PC'})).toBeVisible();
+});
+
+test('species variants, angle dialog and real media work without loading audio',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/pokevox/pokedex/venusaur/');
+ const figures=page.locator('.pv-model-grid figure');
+ await expect(figures).toHaveCount(7);
+ await page.getByLabel('Variante',{exact:true}).selectOption('female-shiny');
+ const front=page.locator('[data-pv-angle=front]');
+ await expect(front.locator('img')).toHaveAttribute('src',/female-shiny-front\.webp/);
+ await front.click();
+ const dialog=page.getByRole('dialog',{name:'Modelo ampliado'});
+ await expect(dialog).toBeVisible();
+ await expect.poll(()=>dialog.locator('img').evaluate(img=>img.naturalWidth)).toBe(272);
+ await page.keyboard.press('Escape');
+ await expect(front).toBeFocused();
+ await page.getByLabel('Clipe').selectOption({label:'Attack'});
+ await page.getByRole('button',{name:'Reproduzir'}).click();
+ await expect(page.locator('[data-pv-animation]')).toHaveAttribute('src',/venusaur\/attack\.webp/);
+ await expect.poll(()=>page.locator('[data-pv-animation]').evaluate(img=>img.naturalWidth)).toBe(176);
+ await page.getByRole('button',{name:'Parar'}).click();
+ await expect(page.locator('[data-pv-animation]')).toHaveAttribute('src',/female-shiny-three-quarter\.webp/);
+ await expect(page.locator('.pv-facts')).toContainText('namespace.pokemon.venusaur');
+ await expect(page.locator('audio')).toHaveCount(0);
+ const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+ expect(audit.violations.map(v=>[v.id,v.nodes.map(n=>n.target)])).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ await page.screenshot({path:'qa/evidence/site/pokevox-venusaur-mobile.png',fullPage:true});
+ await page.goto('/pokevox/pokedex/ditto/');
+ await expect(page.getByLabel('Variante',{exact:true}).locator('option')).toHaveCount(48);
+ await page.getByLabel('Variante',{exact:true}).selectOption('venusaur-normal');
+ await expect(page.locator('[data-pv-angle=front] img')).toHaveAttribute('src',/ditto\/venusaur-normal-front\.webp/);
+});

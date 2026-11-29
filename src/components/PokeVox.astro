@@ -1,0 +1,146 @@
+---
+import Layout from './Layout.astro';
+import catalogue from '../data/pokevox.json' with {type:'json'};
+import {guides} from '../data/pokevox-guides.mjs';
+import {guideSteps} from '../data/pokevox-steps.mjs';
+import {href,tr,pick} from '../data/i18n.mjs';
+import '../styles/pokevox.css';
+const {locale,pageKey,slug}=Astro.props;
+const t=tr(locale), get=(v)=>pick(locale,v), path=(key,target)=>href(locale,key,target);
+const species=catalogue.find(item=>item.slug===slug);
+const guide=guides.find(item=>item.slug===slug);
+const title=species?species.name:guide?get(guide.title):pageKey==='pokevoxDex'?'Pokédex':pageKey==='pokevoxGuides'?t('Guias do PokéVox','PokéVox guides','Guías de PokéVox'):'PokéVox';
+const description=species?get(species.descriptions)||t('Ficha do PokéVox.','PokéVox entry.','Ficha de PokéVox.'):guide?get(guide.description):t('A Pokédex e os sistemas do addon PokéVox para Minecraft Bedrock.','The Pokédex and systems of the PokéVox add-on for Minecraft Bedrock.','La Pokédex y los sistemas del complemento PokéVox para Minecraft Bedrock.');
+const dexLabel=t('Pokédex do addon','Add-on Pokédex','Pokédex del complemento');
+const guidesLabel=t('Guias e sistemas','Guides and systems','Guías y sistemas');
+const media=(file)=>'/pokevox-media/'+file+'.webp';
+const types={
+ grass:t('Planta','Grass','Planta'),poison:t('Veneno','Poison','Veneno'),fire:t('Fogo','Fire','Fuego'),flying:t('Voador','Flying','Volador'),
+ water:t('Água','Water','Agua'),bug:t('Inseto','Bug','Bicho'),normal:t('Normal','Normal','Normal')
+};
+const angles=[
+ ['three-quarter',t('¾','¾','¾')],['front',t('Frente','Front','Frente')],['right',t('Direita','Right','Derecha')],
+ ['back',t('Costas','Back','Espalda')],['left',t('Esquerda','Left','Izquierda')],['top',t('Topo','Top','Arriba')],['bottom',t('Base','Bottom','Abajo')]
+];
+const variants={
+ normal:t('Normal','Normal','Normal'),shiny:'Shiny',female:t('Fêmea','Female','Hembra'),'female-shiny':t('Fêmea shiny','Shiny female','Hembra shiny')
+};
+const words=(s)=>String(s).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());
+const labelVariant=(key)=>{
+ if(variants[key])return variants[key];
+ const parts=key.match(/^(.+?)-(transform-failed-)?(normal|shiny)$/);
+ if(!parts)return words(key);
+ const stage=parts[2]?' · '+t('Falha de transformação','Failed transformation','Transformación fallida'):'';
+ return words(parts[1])+' · '+variants[parts[3]]+stage;
+};
+const animationGroups=Map.groupBy(species?.animations||[],anim=>{
+ const group=anim.id.split('.').at(-2)||'';
+ return words(group);
+});
+const statNames={
+ hp:t('HP','HP','PS'),attack:t('Ataque','Attack','Ataque'),defense:t('Defesa','Defense','Defensa'),
+ specialAttack:t('Ataque especial','Special attack','Ataque especial'),specialDefense:t('Defesa especial','Special defense','Defensa especial'),speed:t('Velocidade','Speed','Velocidad'),
+};
+const cards=catalogue.filter(x=>['bulbasaur','venusaur','charizard','butterfree','ditto'].includes(x.slug));
+const chosen=catalogue.find(x=>x.slug==='venusaur');
+const track=species?.variants[0]?.key;
+const imageAlt=(key,angle)=>species.name+' · '+labelVariant(key)+' · '+angle;
+const format=(value)=> new Intl.NumberFormat(locale,{maximumFractionDigits:3}).format(value);
+const number=(item)=>'#'+item.dex;
+const typeLabel=(type)=>types[type]||words(type);
+const methods={tm:'TM',hm:'HM',egg:t('Ovo','Egg','Huevo')};
+const from=t('Do addon','From the add-on','Del complemento');
+const current=t('Desenvolvimento','Development','Desarrollo');
+const heading=(name)=>name==='pokevox'?'PokéVox':name==='pokevoxDex'?'Pokédex':guidesLabel;
+---
+<Layout {locale} {pageKey} {slug} {title} {description} image={species?media(species.slug+'/'+track+'-three-quarter'):chosen?media(chosen.slug+'/'+chosen.variants[0].key+'-three-quarter'):undefined}>
+ <div class="pokevox">
+  <header class="pv-head"><div class="wrap pv-head-inner">
+   <nav class="pv-nav" aria-label={t('Navegação do PokéVox','PokéVox navigation','Navegación de PokéVox')}>
+    {['pokevox','pokevoxDex','pokevoxGuides'].map(key=><a href={path(key)} aria-current={pageKey===key?'page':undefined}>{heading(key)}</a>)}
+   </nav>
+   <div class:list={['pv-title',pageKey==='pokevox'&&'pv-hero']}>
+    <div>
+     <p class="pv-meta">{species?number(species):'Minecraft Bedrock'} <span aria-hidden="true">/</span> {species?from:current}</p>
+     <h1>{title}</h1><p>{description}</p>
+     {species&&<div class="pv-types">{species.types.map(type=><span class={'pv-type type-'+type}>{typeLabel(type)}</span>)}</div>}
+     {pageKey==='pokevox'&&<div class="actions"><a class="button primary" href={path('pokevoxDex')}>{dexLabel} →</a><a class="button" href={path('pokevoxGuides')}>{guidesLabel}</a></div>}
+    </div>
+    {pageKey==='pokevox'&&chosen&&<figure class="pv-feature"><img src={media(chosen.slug+'/'+chosen.variants[0].key+'-three-quarter')} width="272" height="272" alt="Venusaur" fetchpriority="high"/><figcaption>Venusaur <span>{number(chosen)}</span></figcaption></figure>}
+   </div>
+  </div></header>
+  <div class="wrap pv-content">
+   {pageKey==='pokevox'&&<>
+    <div class="pv-line"><h2>{dexLabel}</h2><a href={path('pokevoxDex')}>{t('Ver as '+catalogue.length+' espécies','View all '+catalogue.length+' species','Ver las '+catalogue.length+' especies')} →</a></div>
+    <div class="pv-samples">{cards.map(item=><a href={path('pokevoxSpecies',item.slug)}><img src={media(item.slug+'/icon')} alt="" width="56" height="56"/><span><small>{number(item)}</small>{item.name}</span></a>)}</div>
+    <div class="pv-line"><h2>{guidesLabel}</h2><a href={path('pokevoxGuides')}>{t('Todos os guias','All guides','Todas las guías')} →</a></div>
+    <div class="pv-guide-grid">{guides.slice(0,6).map(item=><a href={path('pokevoxGuide',item.slug)}>{get(item.title)} <span aria-hidden="true">↗</span></a>)}</div>
+   </>}
+   {pageKey==='pokevoxDex'&&<>
+    <form class="filter" data-filter role="search"><label>{t('Buscar por nome ou número','Search by name or number','Buscar por nombre o número')}<input type="search" name="q" maxlength="60" placeholder="Venusaur, 0003…"/></label>
+    <label>{t('Tipo','Type','Tipo')}<select name="category"><option value="">{t('Todos','All','Todos')}</option>{Object.keys(types).map(type=><option value={type}>{typeLabel(type)}</option>)}</select></label>
+    <button type="reset" class="button">{t('Limpar','Clear','Limpiar')}</button></form>
+    <p role="status" data-empty hidden>{t('Nenhuma espécie encontrada.','No species found.','No se encontraron especies.')}</p>
+    <div class="pv-catalogue">{catalogue.map(item=><article data-entry data-categories={item.types.join(' ')} class="pv-row">
+      <a href={path('pokevoxSpecies',item.slug)}><img src={media(item.slug+'/icon')} width="64" height="64" alt="" loading="lazy"/><span><small>{number(item)}</small><strong>{item.name}</strong></span><span class="pv-row-arrow" aria-hidden="true">→</span></a>
+      <div class="pv-types">{item.types.map(type=><span class={'pv-type type-'+type}>{typeLabel(type)}</span>)}</div>
+    </article>)}</div>
+   </>}
+   {species&&<div class="pv-entry" data-species={species.slug} data-name={species.name}>
+    <section class="pv-models" aria-labelledby="pv-model-heading">
+     <div class="pv-line"><h2 id="pv-model-heading">{t('Modelo e variantes','Model and forms','Modelo y variantes')}</h2>
+      <div class="pv-control"><label for="pv-variant">{t('Variante','Form','Variante')}</label><select id="pv-variant" data-pv-variant>{species.variants.map(v=><option value={v.key}>{labelVariant(v.key)}</option>)}</select></div>
+     </div>
+     <div class="pv-model-grid">{angles.map(([key,caption])=><figure>
+      <a href={media(species.slug+'/'+track+'-'+key)} data-pv-angle={key} data-preview-label={caption}>
+       <img src={media(species.slug+'/'+track+'-'+key)} alt={imageAlt(track,caption)} width="272" height="272" loading={key==='three-quarter'?'eager':'lazy'}/>
+      </a><figcaption>{caption}</figcaption>
+     </figure>)}</div>
+     <p class="pv-note">{t('Renders ortográficos feitos a partir da geometria e da textura do addon. Selecione uma vista para ampliar.','Orthographic renders built from the add-on geometry and textures. Select a view to enlarge.','Renders ortográficos hechos con la geometría y texturas del complemento. Selecciona una vista para ampliar.')}</p>
+    </section>
+    <aside class="pv-facts">
+     <h2>{t('Dados da espécie','Species data','Datos de especie')}</h2>
+     <dl>
+      <div><dt>{t('Altura','Height','Altura')}</dt><dd>{format(species.height)} m</dd></div>
+      <div><dt>{t('Peso','Weight','Peso')}</dt><dd>{format(species.weight)} kg</dd></div>
+      <div><dt>{t('Taxa base de captura','Base catch rate','Tasa base de captura')}</dt><dd>{species.catchRate}</dd></div>
+      {species.spawn?.minLevel!=null&&<div><dt>{t('Níveis de encontro','Encounter levels','Niveles de encuentro')}</dt><dd>{species.spawn.minLevel}–{species.spawn.maxLevel}</dd></div>}
+      {species.spawn?.rarity&&<div><dt>{t('Raridade','Rarity','Rareza')}</dt><dd>{({common:t('Comum','Common','Común'),uncommon:t('Incomum','Uncommon','Poco común'),rare:t('Raro','Rare','Raro')}[species.spawn.rarity])||words(species.spawn.rarity)}</dd></div>}
+      {species.spawn?.time&&<div><dt>{t('Horário','Time','Horario')}</dt><dd>{({day:t('Dia','Day','Día'),night:t('Noite','Night','Noche'),any:t('Qualquer','Any','Cualquiera')}[species.spawn.time])||words(species.spawn.time)}</dd></div>}
+      {Object.entries(species.stats).map(([key,value])=><div><dt>{statNames[key]||words(key)}</dt><dd>{value}</dd></div>)}
+     </dl>
+     {species.spawn?.biomes?.length>0&&<p><strong>{t('Biomas','Biomes','Biomas')}</strong> {species.spawn.biomes.map(words).join(', ')}</p>}
+     {species.abilities?.normal?.length>0&&<p><strong>{t('Habilidades','Abilities','Habilidades')}</strong> {[...species.abilities.normal,...(species.abilities.hidden?[species.abilities.hidden]:[])].map(words).join(', ')}</p>}
+     <h3>Cry</h3>
+     <p>{species.cry?<code>{species.cry}</code>:t('Nenhum evento dedicado encontrado.','No dedicated event found.','No se encontró un evento dedicado.')}</p>
+     <p class="pv-note">{t('A wiki identifica o evento sonoro do pack.','The wiki identifies the pack sound event.','La wiki identifica el evento de sonido del pack.')}</p>
+    </aside>
+    {species.animations.length>0&&<section class="pv-animation"><h2>{t('Animações','Animations','Animaciones')}</h2>
+     <p>{t('Escolha um clipe para reproduzir a prévia das poses.','Select a clip to play a pose preview.','Elige un clip para reproducir una vista previa de las poses.')}</p>
+     <div class="pv-animation-controls">
+      <div class="pv-control"><label for="pv-clip">{t('Clipe','Clip','Clip')}</label><select id="pv-clip" data-pv-clip>{[...animationGroups].map(([group,clips])=><optgroup label={group}>{clips.map(anim=><option value={anim.media} data-id={anim.id} data-static={anim.animated?undefined:"yes"}>{words(anim.key.replace(/^form_\d+_/,'') )}</option>)}</optgroup>)}</select></div>
+      <button type="button" class="button primary" data-pv-play>{t('Reproduzir','Play','Reproducir')}</button>
+      <button type="button" class="button" data-pv-stop disabled>{t('Parar','Stop','Detener')}</button>
+     </div>
+     <div class="pv-player"><img data-pv-animation src={media(species.slug+'/'+track+'-three-quarter')} alt={species.name} width="272" height="272" loading="lazy"/><code data-pv-clip-id>{species.animations[0].id}</code></div>
+     <p data-pv-static hidden={species.animations[0].animated} class="pv-note">{t('Este clipe usa efeitos de partículas. A wiki mostra a pose de referência.','This clip uses particle effects. The wiki shows the reference pose.','Este clip usa partículas. La wiki muestra la pose de referencia.')}</p><p class="pv-note"><a href={path('pokevoxGuide','midia')}>{t('Como as prévias foram feitas','How previews were made','Cómo se hicieron las previas')} →</a></p>
+    </section>}
+    <section class="pv-moves"><h2>{t('Golpes e evolução','Moves and evolution','Movimientos y evolución')}</h2>
+      {species.moves?.levelUp?.length>0&&<details open><summary>{t('Por nível','By level','Por nivel')}</summary><ul>{species.moves.levelUp.map(({level,move})=><li><small>{level}</small> {words(move)}</li>)}</ul></details>}
+      {Object.entries(methods).map(([key,method])=>species.moves?.[key]?.length>0&&<details><summary>{method} ({species.moves[key].length})</summary><ul>{species.moves[key].map(move=><li>{words(move)}</li>)}</ul></details>)}
+      {species.evolution?.length>0&&<details open><summary>{t('Evolução','Evolution','Evolución')}</summary><ul>{species.evolution.map(rule=><li>{Object.entries(rule).map(([key,value])=>words(key)+': '+(typeof value==='string'?words(value.replace(/^namespace:/,'')):typeof value==='object'?Object.values(value).join(', '):String(value))).join(' · ')}</li>)}</ul></details>}
+      {species.forms.length>0&&<details><summary>{t('Espécies de disfarce','Disguise species','Especies de disfraz')}</summary><ul>{species.forms.map(form=><li><a href={path('pokevoxSpecies',form)}>{words(form)}</a></li>)}</ul></details>}
+    </section>
+   </div>}
+   {pageKey==='pokevoxGuides'&&<div class="pv-guide-grid">{guides.map(item=><a href={path('pokevoxGuide',item.slug)}>{get(item.title)} <span aria-hidden="true">↗</span></a>)}</div>}
+   {guide&&<article class="pv-article"><h2>{t('Como usar e consultar','How to use this feature','Cómo usar esta función')}</h2><ol>{guideSteps[guide.slug].map(step=><li>{get(step)}</li>)}</ol><div class="actions"><a class="button primary" href={path('pokevoxDex')}>{dexLabel} →</a><a class="button" href={path('pokevoxGuides')}>{guidesLabel}</a></div></article>}
+   <p class="pv-note pv-disclaimer">{t('Wiki independente de um addon para Minecraft Bedrock. Pokémon e Minecraft pertencem a seus respectivos titulares.','Independent wiki for a Minecraft Bedrock add-on. Pokémon and Minecraft belong to their respective owners.','Wiki independiente de un complemento para Minecraft Bedrock. Pokémon y Minecraft pertenecen a sus respectivos titulares.')}</p>
+  </div>
+ </div>
+ {species&&<dialog class="dialog pv-dialog" data-pv-dialog aria-label={t('Modelo ampliado','Enlarged model','Modelo ampliado')}>
+  <form method="dialog"><button type="submit" class="button">{t('Fechar','Close','Cerrar')}</button></form><img width="272" height="272" alt=""/><p></p>
+ </dialog>}
+</Layout>
+<script>
+ import '../scripts/pokevox.mjs';
+</script>

@@ -12,6 +12,11 @@ export const baseByLang={
 export function segments(locale,key,slug=''){
  const m=baseByLang[locale];
  if(key==='home')return '';
+ if(key==='pokevox')return 'pokevox';
+ if(key==='pokevoxDex')return 'pokevox/pokedex';
+ if(key==='pokevoxSpecies')return 'pokevox/pokedex/'+slug;
+ if(key==='pokevoxGuides')return 'pokevox/'+(locale==='en'?'guides':'guias');
+ if(key==='pokevoxGuide')return segments(locale,'pokevoxGuides')+'/'+slug;
  if(key==='project')return m.projects+'/'+slug;
  if(key==='article')return m.docs+'/'+slug;
  if(key==='release')return m.product+'/'+m.releases+'/'+slug;
