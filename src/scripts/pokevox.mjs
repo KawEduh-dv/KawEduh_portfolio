@@ -34,6 +34,7 @@ if(root){
   pause();
  });
  play?.addEventListener('click',()=>{
+  player.loading='eager';
   player.src=path(clip.value);play.disabled=true;stop.disabled=false;
  });
  stop?.addEventListener('click',pause);
