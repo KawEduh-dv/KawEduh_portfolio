@@ -170,3 +170,6 @@ if(analytics&&!read(consentKey)&&navigator.globalPrivacyControl!==true&&navigato
 if(html.dataset.ads){
  import('./ads.mjs').then(({initAds})=>initAds(html)).catch(()=>{});
 }
+if(document.querySelector('.pv-entry')){
+ import('./pokevox.mjs');
+}
