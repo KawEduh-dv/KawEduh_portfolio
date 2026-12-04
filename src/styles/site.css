@@ -223,3 +223,10 @@ textarea{font: .88rem/1.5 var(--mono);resize:vertical}
   [data-reveal].entered{animation-duration:690ms}
  }
 }
+.release-group{margin:24px 0 30px}
+.release-group>h2{margin:6px 0}
+.release-group>a{display:inline-block;margin-block:7px 14px}
+.release-assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+.release-assets .availability{display:flex;flex-direction:column;gap:8px;margin:0;min-width:0}
+.release-assets .availability p{margin:0}
+.release-assets .button{align-self:flex-start;margin-top:auto}

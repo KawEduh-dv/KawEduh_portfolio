@@ -58,9 +58,9 @@
           "Requisitos verificados"
         ],
         [
-          "A edição desktop validada localmente usa Windows x64 e Microsoft Edge WebView2. Confirme arquitetura e formato na página da versão pública. macOS, Linux e ARM64 ficam fora da compatibilidade verificada nesta edição.",
-          "The locally validated desktop edition uses Windows x64 and Microsoft Edge WebView2. Check architecture and package format on the public release page. macOS, Linux and ARM64 are outside this edition’s verified compatibility.",
-          "La edición de escritorio validada localmente usa Windows x64 y Microsoft Edge WebView2. Comprueba la arquitectura y el formato en la versión pública. macOS, Linux y ARM64 quedan fuera de la compatibilidad verificada de esta edición."
+          "A edição desktop validada localmente usa Windows x64 e Microsoft Edge WebView2. Confirme arquitetura e formato na página da versão pública. Para Linux, Android e macOS, consulte os requisitos dos pacotes na central de downloads.",
+          "The locally validated desktop edition uses Windows x64 and Microsoft Edge WebView2. Check architecture and package format on the public release page. For Linux, Android and macOS, see the package requirements on the downloads page.",
+          "La edición de escritorio validada localmente usa Windows x64 y Microsoft Edge WebView2. Comprueba la arquitectura y el formato en la versión pública. Para Linux, Android y macOS, consulta los requisitos de cada paquete en la página de descargas."
         ]
       ],
       [

@@ -37,8 +37,9 @@ for(const file of files.filter(f=>f.parentPath.includes('pokevox-media')))assert
 for(const release of manifest.releases)if(!release.revoked)assert(verifiedRelease(release),'Invalid release '+release.version);
 const seen=new Set();
 for(const release of manifest.releases){
- assert(!seen.has(release.version),'Duplicate release '+release.version);
- seen.add(release.version);
+ const id=[release.version,release.os,release.arch,release.filename].join(':');
+ assert(!seen.has(id),'Duplicate download '+id);
+ seen.add(id);
 }
 for(const url of [site.github,site.curseforge,site.contact,...Object.values(site.socials),...site.supportLinks.map(item=>item.url)]){
  const u=new URL(url);assert(u.protocol==='https:'&&!u.username&&!u.password,'Invalid public link');

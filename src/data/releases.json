@@ -1,4 +1,100 @@
 {
   "publicFrom": "2026-12-04",
-  "releases": []
+  "allowedSources": [
+    "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/"
+  ],
+  "releases": [
+    {
+      "version": "0.8.3-beta.2",
+      "date": "2026-12-04",
+      "channel": "beta",
+      "os": "Windows",
+      "arch": "x64",
+      "kind": "bundle",
+      "signature": "unsigned",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.2-windows-x64.zip",
+      "bytes": 13392567,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.2-windows-x64.zip",
+      "sha256": "d41da623a4cbfe75b134ad7a81de5699b6c2105db0f3f72553397734ac4035f6",
+      "requirements": [
+        "Windows x64 com Microsoft Edge WebView2. Extraia o ZIP e abra o executável na mesma pasta dos demais arquivos.",
+        "Windows x64 with Microsoft Edge WebView2. Extract the ZIP and run the executable alongside the other files.",
+        "Windows x64 con Microsoft Edge WebView2. Extrae el ZIP y abre el ejecutable junto con los demás archivos."
+      ],
+      "notes": [
+        "ZIP da primeira beta pública.",
+        "ZIP for the first public beta.",
+        "ZIP de la primera beta pública."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.2",
+      "date": "2026-12-04",
+      "channel": "beta",
+      "os": "Linux",
+      "arch": "x64",
+      "kind": "installer",
+      "signature": "unspecified",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.2-linux-amd64.deb",
+      "bytes": 8423190,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.2-linux-amd64.deb",
+      "sha256": "9bd3a3d9bba702b2965c61c485e875ef1450dff8f9d7912f0be1683881b12e4c",
+      "requirements": [
+        "Pacote .deb para Linux x64.",
+        "Linux x64 .deb package.",
+        "Paquete .deb para Linux x64."
+      ],
+      "notes": [
+        "Testado no Ubuntu 24.04, conforme a release.",
+        "Tested on Ubuntu 24.04, as reported in the release.",
+        "Probado en Ubuntu 24.04 según la publicación."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.2",
+      "date": "2026-12-04",
+      "channel": "beta",
+      "os": "Android",
+      "arch": "ARM64",
+      "kind": "installer",
+      "signature": "beta-signed",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.2-android-arm64-v8a.apk",
+      "bytes": 14543050,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.2-android-arm64-v8a.apk",
+      "sha256": "de3bb01066224cda51789caa141a68ddfe4d2c717d5dca6f5e27ec11233d5a2e",
+      "requirements": [
+        "APK para Android ARM64 (arm64-v8a).",
+        "APK for Android ARM64 (arm64-v8a).",
+        "APK para Android ARM64 (arm64-v8a)."
+      ],
+      "notes": [
+        "Importação, edição e reabertura de packs verificadas em emulador Android 16 conforme a release. Testes em aparelhos físicos pendentes.",
+        "Pack import, editing and reopening were verified in an Android 16 emulator according to the release. Physical-device testing is pending.",
+        "La publicación documenta la importación, edición y reapertura de packs en un emulador Android 16. Las pruebas en dispositivos físicos están pendientes."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.2",
+      "date": "2026-12-04",
+      "channel": "beta",
+      "os": "macOS",
+      "arch": "ARM64",
+      "kind": "bundle",
+      "signature": "ad-hoc",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.2-macos-arm64.zip",
+      "bytes": 7210145,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.2-macos-arm64.zip",
+      "sha256": "b2ca26b25b1efffed2feca67cc42517492355b3c6af97dd139aff43993d63915",
+      "requirements": [
+        "macOS em Apple Silicon (ARM64).",
+        "macOS on Apple Silicon (ARM64).",
+        "macOS en Apple Silicon (ARM64)."
+      ],
+      "notes": [
+        "Versão experimental para testes, sem notarização.",
+        "Experimental test build without notarization.",
+        "Versión experimental de prueba sin notarización."
+      ]
+    }
+  ]
 }

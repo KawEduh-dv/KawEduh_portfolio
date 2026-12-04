@@ -10,7 +10,7 @@
 
 ## Launch boundaries
 
-No public Windows artifact is in this build. An anonymous download, signature, hash, installation and rollback can be tested once the authorized artifact is published. Ads are disabled while approval and publisher configuration are pending. The site therefore has no measured live ad CLS or production ad traffic. The contact pages link to the owner-supplied Buy Me a Coffee and LivePix addresses. Real-user Core Web Vitals, international legal review and the certified consent platform's production configuration remain independent launch checks for monetization.
+The public beta packages were downloaded anonymously and checked against the published sizes and SHA-256 sums. This website update did not retest application installation or rollback. Ads are disabled while approval and publisher configuration are pending. The site therefore has no measured live ad CLS or production ad traffic. The contact pages link to the owner-supplied Buy Me a Coffee and LivePix addresses. Real-user Core Web Vitals, international legal review and the certified consent platform's production configuration remain independent launch checks for monetization.
 
 ## Production verification
 

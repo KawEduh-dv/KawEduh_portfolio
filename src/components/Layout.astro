@@ -20,11 +20,11 @@ const footer=[
 const absolute=(path)=>new URL(path,Astro.site).href;
 const canonical=absolute(href(locale,pageKey,slug));
 const person={'@context':'https://schema.org','@type':'Person',name:'KawEduh',url:absolute(href(locale)),sameAs:[site.github,site.curseforge]};
-const structured=product?{'@context':'https://schema.org','@type':'SoftwareApplication',name:'Bedrock UI Manager',operatingSystem:'Windows',applicationCategory:'DeveloperApplication',url:absolute(href(locale,'product')),author:{'@type':'Person',name:'KawEduh'}}:person;
+const structured=product?{'@context':'https://schema.org','@type':'SoftwareApplication',name:'Bedrock UI Manager',operatingSystem:[...new Set(publicReleases().map(({os})=>os))].join(', ')||'Windows',applicationCategory:'DeveloperApplication',url:absolute(href(locale,'product')),author:{'@type':'Person',name:'KawEduh'}}:person;
 const analytics=process.env.SITE_ANALYTICS==='true'&&!is404;
 const adActive=adsEnabled();
 const languageCode=locale==='pt-br'?'PT':locale.toUpperCase();
-const cta=publicReleases().length>0?t('Baixar para Windows','Download for Windows','Descargar para Windows'):t('Lançamento','Release','Lanzamiento');
+const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lançamento','Release','Lanzamiento');
 ---
 <!doctype html>
 <html lang={language} data-analytics={analytics?'on':undefined} data-metrics-page={analytics?href(locale,pageKey,slug):undefined} data-ads={adActive?site.ads.publisher:undefined}>

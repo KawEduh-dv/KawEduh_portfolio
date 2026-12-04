@@ -57,8 +57,13 @@ test('gallery, contrast toggle, free release state and browser-only tools',async
  await page.getByRole('button',{name:'Tema claro'}).click();
  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','light');
  await page.goto('/bedrock-ui-manager/download/');
- await expect(page.locator('main')).toContainText(/4 de dezembro de 2026|arquivo público ainda/i);
- await expect(page.locator('[data-metrics-download]')).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'Downloads',exact:true})).toBeVisible();
+ await expect(page.locator('[data-metrics-download]')).toHaveCount(4);
+ for (const platform of ['Windows x64','Linux x64','Android ARM64','macOS ARM64']) {
+  await expect(page.getByRole('link',{name:'Baixar '+platform,exact:true})).toHaveAttribute('href',/github\.com\/KawEduh-dv\/Bedrock-UI-Manager\/releases\/download\/beta-0\.1\//);
+ }
+ await page.getByRole('link',{name:'0.8.3-beta.2',exact:true}).click();
+ await expect(page.locator('[data-metrics-download]')).toHaveCount(4);
  await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
  await page.goto('/ferramentas/');
  const input=page.getByLabel('Conteúdo JSON');

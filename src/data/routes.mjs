@@ -12,6 +12,6 @@ export function allRoutes(){
  ...docs.map(({slug})=>({locale,pageKey:'article',slug})),
  ...pokevox.map(({slug})=>({locale,pageKey:'pokevoxSpecies',slug})),
  ...pokevoxGuides.map(({slug})=>({locale,pageKey:'pokevoxGuide',slug})),
- ...publicReleases().map(({version:slug})=>({locale,pageKey:'release',slug})),
+ ...[...new Set(publicReleases().map(({version})=>version))].map(slug=>({locale,pageKey:'release',slug})),
  ].map(route=>({...route,path:href(route.locale,route.pageKey,route.slug).slice(1,-1)})));
 }
