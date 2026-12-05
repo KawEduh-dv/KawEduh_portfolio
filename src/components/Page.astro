@@ -16,8 +16,9 @@ const article=docs.find(item=>item.slug===slug);
 const releases=publicReleases();
 const groups=Map.groupBy(releases,item=>item.version);
 const release=groups.get(slug)?.[0];
-const visibleGroups=release?[[slug,groups.get(slug)]]:[...groups];
-const platformNames=(items)=>[...new Set(items.map(({os})=>os))].join(' · ');
+const visibleGroups=release?[[slug,groups.get(slug)]]:pageKey==='download'?[...groups].slice(0,1):[...groups];
+const platformNames=(items)=>[...new Set(items.map(({os})=>os).filter(os=>os!=='Multiple'))].join(' · ');
+const platformLabel=({os,arch})=>os==='Multiple'?t('Todas as plataformas','All platforms','Todas las plataformas'):os+' '+arch;
 const githubRelease=(url)=>url.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+\/releases)\/download\/([^/]+)\/[^/]+$/)?.slice(1).join('/tag/');
 const date=new Intl.DateTimeFormat(languageTags[indexOf(locale)],{dateStyle:'long',timeZone:'UTC'});
 const launchDate=date.format(new Date(manifest.publicFrom+'T12:00:00Z'));
@@ -128,13 +129,14 @@ const helpLinks=[
     {items[0].channel==='beta'&&<p>{t('Versão de teste. Use cópias dos seus projetos.','Test release. Use copies of your projects.','Versión de prueba. Usa copias de tus proyectos.')}</p>}
     {githubRelease(items[0].url)&&<a href={githubRelease(items[0].url)}>{t('Release oficial no GitHub','Official release on GitHub','Versión oficial en GitHub')} ↗</a>}
     <div class="release-assets">{items.map(item=><article class="availability">
-     <h3>{item.os} {item.arch}</h3>
+     <h3>{platformLabel(item)}</h3>
      <p>{typeLabels[item.kind]} · {format(item.bytes)}</p><p>{get(item.requirements)}</p><p>{get(item.notes)}</p>
      {signatures[item.signature]&&<p>{signatures[item.signature]}</p>}
      <p>SHA-256 <code class="hash">{item.sha256}</code></p>
-     <a class="button primary" href={item.url} data-metrics-download={item.version}>{downloadLabel} {item.os} {item.arch}</a>
+     <a class="button primary" href={item.url} data-metrics-download={item.version}>{downloadLabel} {platformLabel(item)}</a>
     </article>)}</div>
    </section>)}
+   {pageKey==='download'&&groups.size>1&&<a class="button" href={link('releases')}>{headings.releases[0]} →</a>}
   </>}
   <div class="reading"><h2>{t('Antes de instalar','Before installing','Antes de instalar')}</h2><p>{t('Os downloads são gratuitos. Confira o SHA-256 e os requisitos da versão antes de abrir o arquivo.','Downloads are free. Check the SHA-256 and release requirements before opening the file.','Las descargas son gratuitas. Comprueba el SHA-256 y los requisitos de la versión antes de abrir el archivo.')}</p><a href={link('article','windows')}>{get(docs[1].title)} →</a></div>
  </>}

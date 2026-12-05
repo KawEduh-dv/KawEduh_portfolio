@@ -5,6 +5,121 @@
   ],
   "releases": [
     {
+      "version": "0.8.3-beta.3",
+      "date": "2026-12-05",
+      "channel": "beta",
+      "os": "Windows",
+      "arch": "x64",
+      "kind": "bundle",
+      "signature": "unsigned",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.3-windows-x64.zip",
+      "bytes": 9997790,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.3-windows-x64.zip",
+      "sha256": "fa899b002f93b9e6d1fa792bb93bd0c8ba3541c7722197042a3347f04d7b20d9",
+      "requirements": [
+        "Windows x64 com Microsoft Edge WebView2. Extraia o ZIP e abra o executável na mesma pasta dos demais arquivos.",
+        "Windows x64 with Microsoft Edge WebView2. Extract the ZIP and run the executable alongside the other files.",
+        "Windows x64 con Microsoft Edge WebView2. Extrae el ZIP y abre el ejecutable junto con los demás archivos."
+      ],
+      "notes": [
+        "Extraia o ZIP antes de abrir o aplicativo.",
+        "Extract the ZIP before opening the app.",
+        "Extrae el ZIP antes de abrir la aplicación."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.3",
+      "date": "2026-12-05",
+      "channel": "beta",
+      "os": "Linux",
+      "arch": "x64",
+      "kind": "installer",
+      "signature": "unspecified",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.3-linux-amd64.deb",
+      "bytes": 9570324,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.3-linux-amd64.deb",
+      "sha256": "70b70f306429b979299f0b46e385b5235143eaf2cecabbbe0024c9b16f77fdfd",
+      "requirements": [
+        "Pacote .deb para Linux x64.",
+        "Linux x64 .deb package.",
+        "Paquete .deb para Linux x64."
+      ],
+      "notes": [
+        "Pacote de instalação para distribuições compatíveis com .deb.",
+        "Installation package for distributions that support .deb.",
+        "Paquete de instalación para distribuciones compatibles con .deb."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.3",
+      "date": "2026-12-05",
+      "channel": "beta",
+      "os": "Android",
+      "arch": "ARM64",
+      "kind": "installer",
+      "signature": "beta-signed",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.3-android-arm64-v8a.apk",
+      "bytes": 14530762,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.3-android-arm64-v8a.apk",
+      "sha256": "69a7b82945f5e9c3d4257e340b6f95104ad830ee8547efc376997a9fa5efefdf",
+      "requirements": [
+        "APK para Android ARM64 (arm64-v8a).",
+        "APK for Android ARM64 (arm64-v8a).",
+        "APK para Android ARM64 (arm64-v8a)."
+      ],
+      "notes": [
+        "Usa o mesmo certificado da beta anterior.",
+        "Uses the same certificate as the previous beta.",
+        "Usa el mismo certificado que la beta anterior."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.3",
+      "date": "2026-12-05",
+      "channel": "beta",
+      "os": "macOS",
+      "arch": "ARM64",
+      "kind": "bundle",
+      "signature": "ad-hoc",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.3-macos-arm64.zip",
+      "bytes": 8362157,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.3-macos-arm64.zip",
+      "sha256": "77f9e259fdccf48da9786107bc3c1b3b1b1f096f533f0bfa6f230a24f61373a6",
+      "requirements": [
+        "macOS em Apple Silicon (ARM64).",
+        "macOS on Apple Silicon (ARM64).",
+        "macOS en Apple Silicon (ARM64)."
+      ],
+      "notes": [
+        "Assinatura ad hoc para testes.",
+        "Ad-hoc signature for testing.",
+        "Firma ad hoc para pruebas."
+      ]
+    },
+    {
+      "version": "0.8.3-beta.3",
+      "date": "2026-12-05",
+      "channel": "beta",
+      "os": "Multiple",
+      "arch": "multi",
+      "kind": "bundle",
+      "signature": "unspecified",
+      "filename": "Bedrock-UI-Manager-v0.8.3-beta.3-todas-as-plataformas.zip",
+      "bytes": 38580423,
+      "url": "https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/download/beta-0.1/Bedrock-UI-Manager-v0.8.3-beta.3-todas-as-plataformas.zip",
+      "sha256": "dbf03619e4adecb0f2ad1b02047cc9d48abe220e1b74db61b74cd2408c5964dd",
+      "requirements": [
+        "Inclui Windows, Linux, Android e macOS.",
+        "Includes Windows, Linux, Android and macOS.",
+        "Incluye Windows, Linux, Android y macOS."
+      ],
+      "notes": [
+        "Extraia o ZIP e escolha o pacote do seu sistema.",
+        "Extract the ZIP and choose the package for your system.",
+        "Extrae el ZIP y elige el paquete de tu sistema."
+      ]
+    },
+    {
       "version": "0.8.3-beta.2",
       "date": "2026-12-04",
       "channel": "beta",

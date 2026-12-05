@@ -10,7 +10,7 @@ const validDate=(value)=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.p
 const localized=(value)=>Array.isArray(value)&&value.length===3&&value.every(x=>typeof x==='string'&&x.trim());
 const packages={
  Windows:{x64:['exe','msi','zip'],ARM64:['exe','msi','zip']},
- Linux:{x64:['deb']},Android:{ARM64:['apk']},macOS:{ARM64:['zip']},
+ Linux:{x64:['deb']},Android:{ARM64:['apk']},macOS:{ARM64:['zip']},Multiple:{multi:['zip']},
 };
 export function verifiedRelease(r,allowed=manifest.allowedSources||[]){
  if(!r||typeof r!=='object'||!secure(r.url))return false;
