@@ -60,8 +60,10 @@ test('gallery, contrast toggle, free release state and browser-only tools',async
  await expect(page.getByRole('heading',{name:'Downloads',exact:true})).toBeVisible();
  await expect(page.locator('[data-metrics-download]')).toHaveCount(5);
  for (const platform of ['Windows x64','Linux x64','Android ARM64','macOS ARM64','Todas as plataformas']) {
-  await expect(page.getByRole('link',{name:'Baixar '+platform,exact:true})).toHaveAttribute('href',/github\.com\/KawEduh-dv\/Bedrock-UI-Manager\/releases\/download\/beta-0\.1\/Bedrock-UI-Manager-v0\.8\.3-beta\.3-/);
+  await expect(page.getByRole('link',{name:'Baixar '+platform,exact:true})).toHaveAttribute('href',/github\.com\/KawEduh-dv\/Bedrock-UI-Manager\/releases\/download\/beta-0\.1\/Bedrock-UI-Manager-v0\.8\.3-beta\.6-/);
  }
+ await expect(page.getByRole('link',{name:'Baixar Android ARM64',exact:true})).toHaveAttribute('href',/android-arm64-v8a-r2\.apk$/);
+ await expect(page.getByRole('link',{name:'Baixar Todas as plataformas',exact:true})).toHaveAttribute('href',/todas-as-plataformas-r2\.zip$/);
  await page.getByRole('link',{name:'Histórico de versões',exact:false}).last().click();
  await page.getByRole('link',{name:'0.8.3-beta.2',exact:true}).click();
  await expect(page.locator('[data-metrics-download]')).toHaveCount(4);

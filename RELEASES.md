@@ -1,6 +1,6 @@
 # Bedrock UI Manager publishing
 
-The first public test release, [Beta 0.1](https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/tag/beta-0.1), was published on 4 December 2026. The initial build was 0.8.3-beta.2. The site now offers build 0.8.3-beta.3 for Windows x64, Linux x64, Android ARM64 and macOS Apple Silicon, plus the combined ZIP. Earlier builds remain in the release history.
+The first public test release, [Beta 0.1](https://github.com/KawEduh-dv/Bedrock-UI-Manager/releases/tag/beta-0.1), was published on 4 December 2026. The initial build was 0.8.3-beta.2. The site now offers build 0.8.3-beta.6 for Windows x64, Linux x64, Android ARM64 and macOS Apple Silicon. The Android APK and combined ZIP use revision R2. Earlier builds remain in the release history.
 
 ## Publish free release packages
 
