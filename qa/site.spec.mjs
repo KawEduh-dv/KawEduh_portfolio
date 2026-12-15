@@ -37,11 +37,11 @@ test('catalog, search, filters, localized URLs and menu focus',async({page})=>{
  await page.getByLabel('Categoria').selectOption('ui');
  await expect(page.getByRole('status')).toBeVisible();
  await page.getByRole('button',{name:'Limpar'}).click();
- await expect(page.locator('[data-entry]:visible')).toHaveCount(5);
+ await expect(page.locator('[data-entry]:visible')).toHaveCount(6);
  await page.locator('.languages summary').click();
  await page.getByRole('link',{name:'Español'}).click();
  await expect(page).toHaveURL(/\/es\/proyectos\/$/);
- await page.goto('/docs/');
+ await page.goto('/es/docs/');
  await page.getByRole('searchbox').fill('diagnostico');
  await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
 });
@@ -115,7 +115,7 @@ test('homepage follows browser languages and remembers a manual selection',async
   await page.getByRole('link',{name:'Português (Brasil)'}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','pt-BR');
   await page.reload();
-  await expect(page).toHaveURL('http://127.0.0.1:4321/');
+  await expect(page).toHaveURL('http://127.0.0.1:4321/?campaign=qa#main');
   await page.goto('http://127.0.0.1:4321/en/contact/');
   await expect(page.locator('html')).toHaveAttribute('lang','en');
  }finally{await context.close();}
@@ -170,4 +170,30 @@ test('CameraPlus uses the MCPEDL cover and contact lists social links',async({pa
  const livePix=page.getByRole('link',{name:'LivePix',exact:true});
  await expect(livePix).toHaveAttribute('href','https://livepix.gg/kaweduh');
  await expect(livePix.locator('svg')).toHaveCount(1);
+});
+
+test('project details, searches and sections follow the selected language',async({browser})=>{
+ const context=await browser.newContext({locale:'es-MX'});
+ const page=await context.newPage();
+ try{
+  await page.goto('http://127.0.0.1:4321/projetos/creative-secrets-catalog/?ref=qa#main');
+  await expect(page).toHaveURL(/\/es\/proyectos\/creative-secrets-catalog\/\?ref=qa#main$/);
+  await expect(page.getByRole('heading',{name:'El problema'})).toBeVisible();
+  const cover=page.getByRole('img',{name:'Creative Secrets Catalog'});
+  await expect.poll(()=>cover.evaluate(img=>img.naturalWidth)).toBe(960);
+  await expect(page.getByRole('link',{name:/Archivos en CurseForge/})).toHaveAttribute('href','https://www.curseforge.com/minecraft-bedrock/addons/creative-secrets-catalog/files');
+  await expect(page.locator('main').getByRole('link',{name:/MCPEDL/})).toHaveAttribute('href','https://mcpedl.com/creative-secrets-catalog/');
+  await page.locator('.languages summary').click();
+  await page.getByRole('link',{name:'English',exact:true}).click();
+  await expect(page).toHaveURL(/\/en\/projects\/creative-secrets-catalog\/\?ref=qa#main$/);
+  await expect(page.getByRole('heading',{name:'What I built'})).toBeVisible();
+  await page.goto('http://127.0.0.1:4321/projetos/');
+  await expect(page).toHaveURL(/\/en\/projects\/$/);
+  await page.getByRole('searchbox').fill('creative');
+  await page.locator('.languages summary').click();
+  await page.getByRole('link',{name:'Português (Brasil)',exact:true}).click();
+  await expect(page).toHaveURL(/\/projetos\/\?q=creative$/);
+  await expect(page.locator('[data-entry]:visible')).toHaveCount(1);
+  await expect(page.getByRole('heading',{name:'Creative Secrets Catalog'})).toBeVisible();
+ }finally{await context.close();}
 });

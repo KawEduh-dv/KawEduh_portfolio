@@ -6,6 +6,7 @@ import {allRoutes} from '../src/data/routes.mjs';
 import {adsEnabled,site,manifest,verifiedRelease} from '../src/data/config.mjs';
 import {href,languageTags,locales} from '../src/data/i18n.mjs';
 const dist=new URL('../dist/',import.meta.url);
+const siteUrl=process.env.SITE_URL||'https://kaweduh-portfolio.pages.dev';
 const read=(relative)=>fs.readFileSync(new URL(relative,dist),'utf8');
 const files=fs.readdirSync(dist,{recursive:true,withFileTypes:true}).filter(f=>f.isFile());
 const gradient=/(?:linear|radial|conic)-gradient\s*\(|<(?:linear|radial)gradient\b/i;
@@ -16,14 +17,28 @@ for(const file of files){
 for(const {locale,path,pageKey,slug} of allRoutes()){
  const html=read(path?path+'/index.html':'index.html');
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path);
- assert(html.includes('hreflang="x-default"')&&html.includes('rel="canonical"'),path);
- for(const code of locales)assert(html.includes('hreflang="'+languageTags[locales.indexOf(code)]+'" href="'),path);
+ const canonical=new URL(href(locale,pageKey,slug),siteUrl).href;
+ assert(html.includes('<html lang="'+languageTags[locales.indexOf(locale)]+'"'),path);
+ assert(html.includes('rel="canonical" href="'+canonical+'"'),path);
+ for(const [i,code] of [...locales,'x-default'].entries()){
+  const tag=languageTags[i]||code;
+  const alternate=new URL(href(code==='x-default'?'pt-br':code,pageKey,slug),siteUrl).href;
+  assert(html.includes('rel="alternate" hreflang="'+tag+'" href="'+alternate+'"'),path+' alternate '+tag);
+ }
+ for(const [i,code] of locales.entries()){
+  assert(html.includes('data-language="'+languageTags[i]+'"'),path+' language selector');
+  assert(html.includes('href="'+href(code,pageKey,slug)+'"'),path+' language link');
+ }
  if(!adsEnabled())assert(!/data-ad-unit|googlesyndication|consent\.cookiebot\.com/.test(html),'Ad slot active before approval');
  for(const m of html.matchAll(/(?:href|src)="(\/(?!\/)[^"#?]*)"/g)){
   const relative=m[1].slice(1);
   const target=relative===''||relative.endsWith('/')?relative+'index.html':relative;
   assert(fs.existsSync(new URL(target,dist)),path+' → '+m[1]);
  }
+}
+for(const [locale,tag] of locales.map((locale,i)=>[locale,languageTags[i]])){
+ const html=read(locale==='pt-br'?'404.html':locale+'/404.html');
+ assert(html.includes('<html lang="'+tag+'"')&&html.includes('content="noindex"'),locale+' 404');
 }
 const views=['three-quarter','front','right','back','left','top','bottom'];
 for(const species of pokevox){

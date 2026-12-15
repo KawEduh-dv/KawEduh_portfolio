@@ -33,7 +33,7 @@ test('species variants, angle dialog and real media work without loading audio',
  await expect.poll(()=>dialog.locator('img').evaluate(img=>img.naturalWidth)).toBe(272);
  await page.keyboard.press('Escape');
  await expect(front).toBeFocused();
- await page.getByLabel('Clipe').selectOption({label:'Attack'});
+ await page.getByLabel('Clipe').selectOption({label:'Ataque'});
  await page.getByRole('button',{name:'Reproduzir'}).click();
  await expect(page.locator('[data-pv-animation]')).toHaveAttribute('src',/venusaur\/attack\.webp/);
  await expect.poll(()=>page.locator('[data-pv-animation]').evaluate(img=>img.naturalWidth)).toBe(176);

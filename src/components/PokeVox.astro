@@ -23,7 +23,7 @@ const angles=[
  ['back',t('Costas','Back','Espalda')],['left',t('Esquerda','Left','Izquierda')],['top',t('Topo','Top','Arriba')],['bottom',t('Base','Bottom','Abajo')]
 ];
 const variants={
- normal:t('Normal','Normal','Normal'),shiny:'Shiny',female:t('Fêmea','Female','Hembra'),'female-shiny':t('Fêmea shiny','Shiny female','Hembra shiny')
+ normal:t('Normal','Normal','Normal'),shiny:t('Cromático','Shiny','Variocolor'),female:t('Fêmea','Female','Hembra'),'female-shiny':t('Fêmea cromática','Shiny female','Hembra variocolor')
 };
 const words=(s)=>String(s).replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^./,c=>c.toUpperCase());
 const labelVariant=(key)=>{
@@ -33,9 +33,24 @@ const labelVariant=(key)=>{
  const stage=parts[2]?' · '+t('Falha de transformação','Failed transformation','Transformación fallida'):'';
  return words(parts[1])+' · '+variants[parts[3]]+stage;
 };
+const animationNames={
+ attack:t('Ataque','Attack','Ataque'),battle_idle:t('Espera em batalha','Battle idle','Espera en combate'),blink:t('Piscar','Blink','Parpadeo'),
+ celebrate:t('Comemorar','Celebrate','Celebración'),cry:t('Emitir som','Cry','Grito'),evolution:t('Evolução','Evolution','Evolución'),evolve:t('Evoluir','Evolve','Evolucionar'),
+ faint:t('Desmaiar','Faint','Debilitarse'),float:t('Flutuar','Float','Flotar'),fly:t('Voar','Fly','Volar'),hover:t('Pairar','Hover','Mantenerse en el aire'),
+ hurt:t('Receber dano','Take damage','Recibir daño'),idle:t('Repouso','Idle','Reposo'),jump:t('Pular','Jump','Saltar'),land:t('Pousar','Land','Aterrizar'),
+ look_around:t('Olhar ao redor','Look around','Mirar alrededor'),recall:t('Recolher','Recall','Retirar'),run:t('Correr','Run','Correr'),send_out:t('Enviar ao campo','Send out','Enviar al campo'),
+ shell_exit:t('Sair do casco','Leave shell','Salir del caparazón'),shell_hide:t('Esconder-se no casco','Hide in shell','Esconderse en el caparazón'),shell_spin:t('Girar o casco','Shell spin','Girar el caparazón'),
+ sit:t('Sentar','Sit','Sentarse'),sleep:t('Dormir','Sleep','Dormir'),sniff:t('Farejar','Sniff','Olfatear'),spc:t('Ataque especial','Special attack','Ataque especial'),
+ status:t('Efeito de estado','Status effect','Efecto de estado'),swim:t('Nadar','Swim','Nadar'),takeoff:t('Decolar','Take off','Despegar'),transform:t('Transformar','Transform','Transformarse'),walk:t('Andar','Walk','Caminar'),
+};
+const animationLabel=(key)=>{
+ const clip=key.replace(/^form_\d+_/,'').replace(/_female$/,'');
+ if(clip.endsWith('_tail_embers'))return words(clip.split('_')[0])+' · '+t('Brasas da cauda','Tail embers','Brasas de la cola');
+ return animationNames[clip]||words(clip);
+};
 const animationGroups=Map.groupBy(species?.animations||[],anim=>{
  const group=anim.id.split('.').at(-2)||'';
- return words(group);
+ return group.endsWith('_female')?t('Fêmea','Female','Hembra'):t('Animações da espécie','Species animations','Animaciones de la especie');
 });
 const statNames={
  hp:t('HP','HP','PS'),attack:t('Ataque','Attack','Ataque'),defense:t('Defesa','Defense','Defensa'),
@@ -111,14 +126,14 @@ const heading=(name)=>name==='pokevox'?'PokéVox':name==='pokevoxDex'?'Pokédex'
      </dl>
      {species.spawn?.biomes?.length>0&&<p><strong>{t('Biomas','Biomes','Biomas')}</strong> {species.spawn.biomes.map(words).join(', ')}</p>}
      {species.abilities?.normal?.length>0&&<p><strong>{t('Habilidades','Abilities','Habilidades')}</strong> {[...species.abilities.normal,...(species.abilities.hidden?[species.abilities.hidden]:[])].map(words).join(', ')}</p>}
-     <h3>Cry</h3>
+     <h3>{t('Som da espécie','Species cry','Grito de la especie')}</h3>
      <p>{species.cry?<code>{species.cry}</code>:t('Nenhum evento dedicado encontrado.','No dedicated event found.','No se encontró un evento dedicado.')}</p>
      <p class="pv-note">{t('A wiki identifica o evento sonoro do pack.','The wiki identifies the pack sound event.','La wiki identifica el evento de sonido del pack.')}</p>
     </aside>
     {species.animations.length>0&&<section class="pv-animation"><h2>{t('Animações','Animations','Animaciones')}</h2>
      <p>{t('Escolha um clipe para reproduzir a prévia das poses.','Select a clip to play a pose preview.','Elige un clip para reproducir una vista previa de las poses.')}</p>
      <div class="pv-animation-controls">
-      <div class="pv-control"><label for="pv-clip">{t('Clipe','Clip','Clip')}</label><select id="pv-clip" data-pv-clip>{[...animationGroups].map(([group,clips])=><optgroup label={group}>{clips.map(anim=><option value={anim.media} data-id={anim.id} data-static={anim.animated?undefined:"yes"}>{words(anim.key.replace(/^form_\d+_/,'') )}</option>)}</optgroup>)}</select></div>
+      <div class="pv-control"><label for="pv-clip">{t('Clipe','Clip','Clip')}</label><select id="pv-clip" data-pv-clip>{[...animationGroups].map(([group,clips])=><optgroup label={group}>{clips.map(anim=><option value={anim.media} data-id={anim.id} data-static={anim.animated?undefined:"yes"}>{animationLabel(anim.key)}</option>)}</optgroup>)}</select></div>
       <button type="button" class="button primary" data-pv-play>{t('Reproduzir','Play','Reproducir')}</button>
       <button type="button" class="button" data-pv-stop disabled>{t('Parar','Stop','Detener')}</button>
      </div>

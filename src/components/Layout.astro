@@ -10,7 +10,7 @@ const language=languageTags[indexOf(locale)];
 const is404=pageKey==='404';
 const product=pageKey==='product'||pageKey==='download'||pageKey==='releases'||pageKey==='release';
 const nav=[
- ['projects',t('Projetos','Projects','Proyectos')],['product','Bedrock UI Manager'],['docs','Docs'],
+ ['projects',t('Projetos','Projects','Proyectos')],['product','Bedrock UI Manager'],['docs',t('Documentação','Docs','Documentación')],
  ['pokevox','PokéVox'],['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
 ];
 const footer=[
@@ -27,7 +27,7 @@ const languageCode=locale==='pt-br'?'PT':locale.toUpperCase();
 const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lançamento','Release','Lanzamiento');
 ---
 <!doctype html>
-<html lang={language} data-analytics={analytics?'on':undefined} data-metrics-page={analytics?href(locale,pageKey,slug):undefined} data-ads={adActive?site.ads.publisher:undefined}>
+<html lang={language} data-not-found={is404?'':undefined} data-analytics={analytics?'on':undefined} data-metrics-page={analytics?href(locale,pageKey,slug):undefined} data-ads={adActive?site.ads.publisher:undefined}>
  <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -35,13 +35,13 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   <meta name="theme-color" content="#191c1b" />
   <title>{title} | KawEduh</title>
   {is404?<meta name="robots" content="noindex" />:<><link rel="canonical" href={canonical} />{locales.map((code,i)=><link rel="alternate" hreflang={languageTags[i]} href={absolute(href(code,pageKey,slug))} />)}<link rel="alternate" hreflang="x-default" href={absolute(href('pt-br',pageKey,slug))} /></>}
+  <script is:inline src="/theme.js"></script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title+' | KawEduh'} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={absolute(image)} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script is:inline src="/theme.js"></script>
   <link rel="preload" href="/fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/source-sans.woff2" as="font" type="font/woff2" crossorigin />
   {adActive&&<script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={site.ads.cmpId} data-framework="TCF" data-culture={locale.slice(0,2)} async></script>}

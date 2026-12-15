@@ -1,5 +1,31 @@
 [
   {
+    "slug": "creative-secrets-catalog",
+    "name": "Creative Secrets Catalog",
+    "cats": [
+      "addon",
+      "ui"
+    ],
+    "descr": [
+      "Seis abas no inventário criativo para explorar itens, blocos e variantes ocultas.",
+      "Six Creative inventory tabs for exploring hidden items, blocks, and variants.",
+      "Seis pestañas del inventario creativo para explorar objetos, bloques y variantes ocultas."
+    ],
+    "problem": [
+      "Itens técnicos e variantes de blocos ficam fora do inventário criativo padrão, o que dificulta encontrá-los para testes e construções.",
+      "Technical items and block variants are hidden from the standard Creative inventory, making them harder to find for testing and building.",
+      "Los objetos técnicos y las variantes de bloques quedan fuera del inventario creativo normal, lo que dificulta encontrarlos para pruebas y construcciones."
+    ],
+    "work": [
+      "Organizei o catálogo em grupos expansíveis, com abas para comandos, iluminação, natureza, construção, química e itens legados. Use as setas ao lado do livro para acessar as abas.",
+      "I organized the catalog into expandable groups, with tabs for commands, lighting, nature, building, chemistry, and legacy items. Use the arrows beside the book to open the tabs.",
+      "Organicé el catálogo en grupos desplegables, con pestañas para comandos, iluminación, naturaleza, construcción, química y objetos de versiones anteriores. Usa las flechas junto al libro para abrir las pestañas."
+    ],
+    "mcpedl": "https://mcpedl.com/creative-secrets-catalog/",
+    "mediaSource": "MCPEDL",
+    "media": "creative-secrets-catalog"
+  },
+  {
     "slug": "camera-plus",
     "name": "CameraPlus",
     "cats": [

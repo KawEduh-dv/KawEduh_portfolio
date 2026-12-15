@@ -2,6 +2,11 @@
 import Page from '../components/Page.astro';
 import PokeVox from '../components/PokeVox.astro';
 import {allRoutes} from '../data/routes.mjs';
-export function getStaticPaths(){return allRoutes().map(props=>({params:{path:props.path||undefined},props}));}
+import {locales} from '../data/i18n.mjs';
+export function getStaticPaths(){
+ const pages=allRoutes().map(props=>({params:{path:props.path||undefined},props}));
+ const errors=locales.filter(locale=>locale!=='pt-br').map(locale=>({params:{path:locale+'/404'},props:{locale,pageKey:'404'}}));
+ return [...pages,...errors];
+}
 ---
 {Astro.props.pageKey.startsWith('pokevox')?<PokeVox {...Astro.props} />:<Page {...Astro.props} />}

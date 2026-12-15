@@ -23,7 +23,7 @@ const githubRelease=(url)=>url.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+\/rel
 const date=new Intl.DateTimeFormat(languageTags[indexOf(locale)],{dateStyle:'long',timeZone:'UTC'});
 const launchDate=date.format(new Date(manifest.publicFrom+'T12:00:00Z'));
 const isBeforeLaunch=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())<manifest.publicFrom;
-const media={editor:[1439,910],split:[1439,910],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
+const media={editor:[1439,910],split:[1439,910],'creative-secrets-catalog':[960,540],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
 const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
 const headings={
@@ -73,7 +73,7 @@ const helpLinks=[
  ['troubleshooting',t('Preparar um relato','Prepare a report','Preparar un informe')]
 ];
 ---
-<Layout {locale} {pageKey} {slug} {title} {description}>
+<Layout {locale} {pageKey} {slug} {title} {description} image={project?shot(project.media):undefined}>
 {pageKey==='home' ? <>
  <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy" data-reveal="left"><p class="eyebrow"><span class="square"></span>{productLabel} <span class="tiny-rule"></span> Minecraft Bedrock</p>
@@ -90,7 +90,7 @@ const helpLinks=[
  </div></section>
  <div class="release-band"><div class="wrap band-grid"><p><span class="square"></span><strong>{t('Distribuição','Distribution','Distribución')}</strong></p><p>{releases.length?releases[0].version:isBeforeLaunch?t('Pré-lançamento','Pre-release','Prelanzamiento'):t('Aguardando arquivo público','Awaiting public file','En espera del archivo público')}</p><p class="platform">{releases.length?platformNames(releases):"Windows x64"}</p><a href={link('download')}>{releases.length?t('Ver downloads','See downloads','Ver descargas'):t('Ver disponibilidade','Check availability','Ver disponibilidad')} <span aria-hidden="true">→</span></a></div></div>
  <section class="wrap section"><div class="section-heading" data-reveal="left"><div><p class="eyebrow"><span class="square"></span>{t('Trabalho de KawEduh','Work by KawEduh','Trabajo de KawEduh')}</p><h2>{headings.projects[0]}</h2></div><a class="arrow-link" href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a></div>
- <div class="project-grid">{[projects[0],projects[2],projects[1]].map((item,i)=><article class:list={['project-card',i===0&&'project-featured']} data-reveal={i%2?'right':'left'}>
+ <div class="project-grid">{['creative-secrets-catalog','camera-plus','kaweduh-pc'].map(slug=>projects.find(item=>item.slug===slug)).map((item,i)=><article class:list={['project-card',i===0&&'project-featured']} data-reveal={i%2?'right':'left'}>
   <a class="project-image" tabindex="-1" aria-hidden="true" href={link('project',item.slug)}><img src={shot(item.media)} width={media[item.media][0]} height={media[item.media][1]} alt="" loading="lazy" /></a>
   <div class="project-copy"><p class="eyebrow">{get(categories[item.cats[0]])}</p><h3><a href={link('project',item.slug)}>{item.name} <span aria-hidden="true">↗</span></a></h3><p>{get(item.descr)}</p></div>
  </article>)}</div><div class="actions"><a class="arrow-link" href={link('pokevox')}>{t('Explorar a wiki do PokéVox','Explore the PokéVox wiki','Explorar la wiki de PokéVox')} →</a></div></section>
@@ -98,7 +98,7 @@ const helpLinks=[
  <section class="wrap section contact-strip"><div data-reveal="left"><h2>{t('Tem um projeto Bedrock?','Working on a Bedrock project?','¿Tienes un proyecto Bedrock?')}</h2><p>{t('Converse comigo sobre JSON UI, scripting e ferramentas para criadores.','Talk to me about JSON UI, scripting and tools for creators.','Hablemos de JSON UI, scripting y herramientas para creadores.')}</p></div><a class="button primary" data-reveal="right" href={link('contact')}>{t('Entrar em contato','Get in touch','Ponte en contacto')} →</a></section>
 </> : <>
  <section class="inner-head"><div class="wrap">
-  {['project','article','download','releases','release'].includes(pageKey)&&<nav class="crumb" aria-label={t('Caminho','Breadcrumb','Ruta')}><a href={link(pageKey==='project'?'projects':pageKey==='article'?'docs':pageKey==='release'?'releases':'product')}>{pageKey==='project'?headings.projects[0]:pageKey==='article'?'Docs':pageKey==='release'?headings.releases[0]:'Bedrock UI Manager'}</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>}
+  {['project','article','download','releases','release'].includes(pageKey)&&<nav class="crumb" aria-label={t('Caminho','Breadcrumb','Ruta')}><a href={link(pageKey==='project'?'projects':pageKey==='article'?'docs':pageKey==='release'?'releases':'product')}>{pageKey==='project'?headings.projects[0]:pageKey==='article'?headings.docs[0]:pageKey==='release'?headings.releases[0]:'Bedrock UI Manager'}</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>}
   <h1>{title}</h1><p class="lead">{description}</p>
  </div></section>
  <div class="wrap inner-body">
@@ -108,7 +108,7 @@ const helpLinks=[
   <div class="catalog">{projects.map(item=><article class="project-row" data-entry data-categories={item.cats.join(' ')}><a class="project-image" tabindex="-1" aria-hidden="true" href={link('project',item.slug)}><img src={shot(item.media)} width={media[item.media][0]} height={media[item.media][1]} alt="" loading="lazy" /></a><div><p class="eyebrow">{item.cats.map(c=>get(categories[c])).join(' / ')}</p><h2><a href={link('project',item.slug)}>{item.name}</a></h2><p>{get(item.descr)}</p><a class="arrow-link" href={link('project',item.slug)}>{cursor}<span class="sr-only"> {item.name}</span> →</a></div></article>)}</div>
  </>}
  {pageKey==='project'&&project&&<>
-  <div class="case-grid"><figure class="frame"><a href={shot(project.media)} data-gallery data-caption={project.name} aria-label={imageLabel}><img src={shot(project.media)} width={media[project.media][0]} height={media[project.media][1]} alt={project.name} /></a><figcaption>{project.name} · {project.slug==='camera-plus'?'MCPEDL':'CurseForge'}</figcaption></figure>
+  <div class="case-grid"><figure class="frame"><a href={shot(project.media)} data-gallery data-caption={project.name} aria-label={imageLabel}><img src={shot(project.media)} width={media[project.media][0]} height={media[project.media][1]} alt={project.name} /></a><figcaption>{project.name} · {project.mediaSource||(project.slug==='camera-plus'?'MCPEDL':'CurseForge')}</figcaption></figure>
   <aside class="fact-panel"><h2>{t('Publicação e arquivos','Publication and files','Publicación y archivos')}</h2><p>{t('Confira a versão do jogo e as instruções na página da publicação antes de importar o addon.','Check game version and instructions on the publication page before importing the add-on.','Comprueba la versión del juego y las instrucciones de publicación antes de importar el complemento.')}</p><div class="actions"><a class="button primary" href={cf(project)+'/files'} data-metrics-download={project.slug}>{t('Arquivos no CurseForge','Files on CurseForge','Archivos en CurseForge')} ↗</a>{project.mcpedl&&<a class="button" href={project.mcpedl}>MCPEDL ↗</a>}{(project.youtube||project.slug==='camera-plus')&&<a class="button" href={'https://www.youtube.com/watch?v='+(project.youtube||'Q6AEB7Q3Flc')}>YouTube ↗</a>}</div></aside></div>
   <div class="reading"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div><AdSlot {locale} position="case"/>
  </>}
