@@ -1,0 +1,75 @@
+---
+import SupportLinks from './SupportLinks.astro';
+import projects from '../data/projects.json' with {type:'json'};
+import {site} from '../data/config.mjs';
+import {tr,pick,href,languageTags,indexOf} from '../data/i18n.mjs';
+import '../styles/home.css';
+
+const {locale,release,platforms,caption}=Astro.props;
+const t=tr(locale);
+const link=(key,slug)=>href(locale,key,slug);
+const featured=projects.find(project=>project.slug==='creative-secrets-catalog');
+const compact=projects.filter(project=>['camera-plus','kaweduh-pc'].includes(project.slug));
+const discord=t('Fale comigo no Discord','Talk to me on Discord','Escríbeme en Discord');
+const platformList=new Intl.ListFormat(languageTags[indexOf(locale)]).format(platforms);
+---
+<section class="wrap portfolio-intro" aria-labelledby="author-name">
+ <div class="portfolio-identity">
+  <p class="portfolio-meta">{t('Desenvolvedor independente no Brasil','Independent developer in Brazil','Desarrollador independiente en Brasil')}</p>
+  <h1 id="author-name">KawEduh</h1>
+ </div>
+ <div class="portfolio-introduction">
+  <p class="lead">{t('Desenvolvo interfaces e addons para Minecraft Bedrock.','I build interfaces and add-ons for Minecraft Bedrock.','Desarrollo interfaces y complementos para Minecraft Bedrock.')}</p>
+  <div class="portfolio-links">
+   <a href={site.socials.discord}>{discord} <span aria-hidden="true">↗</span></a>
+   <a href={link('about')}>{t('Sobre mim','About me','Sobre mí')} <span aria-hidden="true">→</span></a>
+  </div>
+  <SupportLinks {locale} compact />
+ </div>
+</section>
+
+<section class="wrap portfolio-work" aria-labelledby="manager-title">
+ <div class="work-index">
+  <div>
+   <p class="portfolio-meta">{t('Aplicativo desktop','Desktop app','Aplicación de escritorio')}</p>
+   <h2 id="manager-title"><a href={link('product')}>Bedrock UI Manager</a></h2>
+   <p>{t('Criei este editor para inspecionar controles JSON UI, editar o código e conferir a prévia lado a lado.','I built this editor to inspect JSON UI controls, edit their code and see the preview alongside it.','Creé este editor para inspeccionar controles JSON UI, editar su código y ver la vista previa al lado.')}</p>
+   {release&&<p class="work-version"><span>{release.version}</span> · {platformList}</p>}
+  </div>
+  <div class="portfolio-links">
+   {release&&<a class="button primary" href={link('download')}>{t('Baixar o editor','Download the editor','Descargar el editor')} <span aria-hidden="true">↓</span></a>}
+   <a href={link('docs')}>{t('Documentação','Documentation','Documentación')} <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+ <figure class="work-shot" data-reveal="right">
+  <a href="/media/editor.webp" data-gallery data-caption={caption} aria-label={t('Ampliar captura','Enlarge screenshot','Ampliar captura')}>
+   <img src="/media/editor.webp" width="1439" height="910" alt={caption} fetchpriority="high">
+  </a>
+  <figcaption>{caption}</figcaption>
+ </figure>
+</section>
+
+<section class="wrap portfolio-projects" aria-labelledby="addons-title">
+ <div class="index-heading">
+  <h2 id="addons-title">{t('Dentro do jogo','In the game','Dentro del juego')}</h2>
+  <a href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a>
+ </div>
+ <article class="index-feature" data-reveal="left">
+  <a class="index-cover" tabindex="-1" aria-hidden="true" href={link('project',featured.slug)}>
+   <img src="/media/creative-secrets-catalog.webp" width="960" height="540" alt="" loading="lazy">
+  </a>
+  <div>
+   <h3><a href={link('project',featured.slug)}>{featured.name}</a></h3>
+   <p>{pick(locale,featured.descr)}</p>
+   <p>{t('Organizei as variantes em grupos expansíveis no próprio inventário. As seis abas são acessadas pelas setas ao lado do livro.','I organized variants into expandable groups in the inventory itself. The six tabs open from the arrows beside the book.','Organicé las variantes en grupos desplegables dentro del inventario. Las seis pestañas se abren con las flechas junto al libro.')}</p>
+  </div>
+ </article>
+ <ul class="work-list">
+  {compact.map(project=><li>
+   <h3><a href={link('project',project.slug)}>{project.name} <span aria-hidden="true">→</span></a></h3><p>{pick(locale,project.descr)}</p>
+  </li>)}
+  <li><h3><a href={link('pokevox')}>{t('Wiki do PokéVox','PokéVox wiki','Wiki de PokéVox')} <span aria-hidden="true">→</span></a></h3>
+   <p>{t('Pokédex com modelos, animações e guias dos sistemas do addon.','Pokédex with models, animations and guides to the add-on’s systems.','Pokédex con modelos, animaciones y guías de los sistemas del complemento.')}</p>
+  </li>
+ </ul>
+</section>

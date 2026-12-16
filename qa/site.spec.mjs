@@ -121,36 +121,24 @@ test('homepage follows browser languages and remembers a manual selection',async
  }finally{await context.close();}
 });
 
-test('homepage reveals content from both sides while reduced motion keeps it static',async({page})=>{
+test('portfolio gives contact priority and keeps evidence available with reduced motion',async({page})=>{
  await page.setViewportSize({width:1440,height:800});
  await page.goto('/');
- const left=page.locator('.hero-copy'), right=page.locator('.hero-frame');
- await expect(left).toHaveClass(/entered/);
- await expect(right).toHaveClass(/entered/);
- const movement=await page.evaluate(()=>{
-  return ['.hero-copy','.hero-frame'].map(selector=>{
-   const element=document.querySelector(selector),animation=element.getAnimations()[0];
-   animation.pause();
-   animation.currentTime=0;
-   return new DOMMatrix(getComputedStyle(element).transform).m41;
-  });
- });
- expect(movement[0]).toBeLessThan(-60);
- expect(movement[1]).toBeGreaterThan(60);
- expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(1440);
- const projects=page.locator('.project-card[data-reveal]').first();
- await projects.scrollIntoViewIfNeeded();
- await expect(projects).toHaveClass(/entered/);
+ await expect(page.getByRole('heading',{name:'KawEduh',exact:true})).toBeVisible();
+ await expect(page.getByRole('link',{name:'Fale comigo no Discord'})).toHaveAttribute('href','https://discord.com/users/1470777757406466092');
+ const shot=page.locator('.work-shot');
+ await shot.scrollIntoViewIfNeeded();
+ await expect(shot).toHaveClass(/entered/);
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.reload();
- await expect(page.locator('.hero-copy')).not.toHaveClass(/entered/);
- await expect(page.locator('.hero-copy')).toHaveCSS('animation-name','none');
+ await expect(shot).not.toHaveClass(/entered/);
+ await expect(shot).toHaveCSS('animation-name','none');
  await page.setViewportSize({width:390,height:844});
  await page.evaluate(()=>window.scrollTo(0,0));
  const support=page.getByRole('region',{name:'Apoiar os projetos'});
  await expect(support.getByRole('link',{name:'LivePix',exact:true})).toBeInViewport();
  await expect(support.getByRole('link',{name:'Buy Me a Coffee',exact:true})).toBeInViewport();
- await expect(page.locator('.hero-frame img')).toHaveAttribute('alt',/Trail Atlas/);
+ await expect(shot.locator('img')).toHaveAttribute('alt',/Trail Atlas/);
 });
 
 test('CameraPlus uses the MCPEDL cover and contact lists social links',async({page})=>{
@@ -159,6 +147,8 @@ test('CameraPlus uses the MCPEDL cover and contact lists social links',async({pa
  await expect(cover).toHaveAttribute('width','520');
  await expect(page.locator('figcaption').first()).toContainText('MCPEDL');
  await page.goto('/contato/');
+ await expect(page.locator('main .button.primary')).toHaveAttribute('href','https://discord.com/users/1470777757406466092');
+ await expect(page.getByRole('link',{name:/Reportar um problema do site/})).toHaveAttribute('href','https://github.com/KawEduh-dv/KawEduh_portfolio/issues/new');
  const profiles=page.locator('main nav.profiles');
  for(const label of ['GitHub','Instagram','YouTube','TikTok','X','Discord','MCPEDL','CurseForge']){
   await expect(profiles.getByRole('link',{name:label})).toBeVisible();

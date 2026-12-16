@@ -32,12 +32,12 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#17273c" />
-  <title>{title} | KawEduh</title>
+  <meta name="theme-color" content="#191b1e" />
+  <title>{pageKey==='home'?title:title+' | KawEduh'}</title>
   {is404?<meta name="robots" content="noindex" />:<><link rel="canonical" href={canonical} />{locales.map((code,i)=><link rel="alternate" hreflang={languageTags[i]} href={absolute(href(code,pageKey,slug))} />)}<link rel="alternate" hreflang="x-default" href={absolute(href('pt-br',pageKey,slug))} /></>}
   <script is:inline src="/theme.js"></script>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content={title+' | KawEduh'} />
+  <meta property="og:title" content={pageKey==='home'?title:title+' | KawEduh'} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={absolute(image)} />
