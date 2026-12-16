@@ -1,5 +1,5 @@
-.pokevox{--pv-surface:var(--panel,#202622);--pv-paper:#e5ebe7;--pv-ink:#233734;--pv-border:var(--line,#58645c)}
-.pv-head{border-bottom:1px solid var(--pv-border);background:var(--pv-surface)}
+.pokevox{--pv-surface:var(--panel);--pv-paper:#e5ebe7;--pv-ink:#233734;--pv-border:var(--border)}
+.pv-head{border-bottom:1px solid var(--pv-border);background-color:var(--pv-surface)}
 .pv-head-inner{padding-block:20px 50px}
 .pv-nav{display:flex;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid var(--pv-border);margin-bottom:36px}
 .pv-nav a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600}
