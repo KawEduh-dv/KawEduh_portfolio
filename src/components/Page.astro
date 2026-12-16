@@ -4,6 +4,7 @@ import Tools from './Tools.astro';
 import SupportLinks from './SupportLinks.astro';
 import Info from './Info.astro';
 import AdSlot from './AdSlot.astro';
+import Brand from './Brand.astro';
 import projects from '../data/projects.json' with { type: 'json' };
 import docs from '../data/docs.json' with { type: 'json' };
 import features from '../data/features.json';
@@ -27,7 +28,7 @@ const media={editor:[1439,910],split:[1439,910],'creative-secrets-catalog':[960,
 const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
 const headings={
- home:[t('Interfaces, addons e ferramentas para Minecraft Bedrock','Interfaces, add-ons and tools for Minecraft Bedrock','Interfaces, complementos y herramientas para Minecraft Bedrock'),productCopy],
+ home:['KawEduh — Minecraft Bedrock',t('Portfólio do KawEduh, desenvolvedor brasileiro e criador do Bedrock UI Manager, CameraPlus e Creative Secrets Catalog.','Portfolio of KawEduh, a Brazilian developer and creator of Bedrock UI Manager, CameraPlus and Creative Secrets Catalog.','Portafolio de KawEduh, desarrollador brasileño y creador de Bedrock UI Manager, CameraPlus y Creative Secrets Catalog.')],
  projects:[t('Projetos publicados','Published projects','Proyectos publicados'),t('Addons e ferramentas para criação no Minecraft Bedrock.','Add-ons and tools for Minecraft Bedrock creators.','Complementos y herramientas para crear en Minecraft Bedrock.')],
  project:[project?.name,project&&get(project.descr)], product:['Bedrock UI Manager',productCopy],
  download:[t('Downloads','Downloads','Descargas'),t('Disponibilidade, requisitos e arquivos verificados do Bedrock UI Manager.','Availability, requirements and verified files for Bedrock UI Manager.','Disponibilidad, requisitos y archivos verificados de Bedrock UI Manager.')],
@@ -49,7 +50,6 @@ const [title,description]=headings[pageKey];
 const filters=t('Buscar projetos','Search projects','Buscar proyectos');
 const searchDocs=t('Buscar nos guias','Search guides','Buscar en las guías');
 const cursor=t('Ver projeto','View project','Ver proyecto');
-const productLabel=t('Ferramenta desktop','Desktop tool','Herramienta de escritorio');
 const before=t('Lançamento público previsto para '+launchDate+'.','Public release planned for '+launchDate+'.','Lanzamiento público previsto para el '+launchDate+'.');
 const unavailable=t('O arquivo público ainda não está disponível.','The public file is not available yet.','El archivo público aún no está disponible.');
 const stable=t('Estável','Stable','Estable');
@@ -67,34 +67,34 @@ const typeLabels={installer:t('Instalador','Installer','Instalador'),portable:t(
 const labels={none:t('Nenhum resultado. Ajuste a busca ou limpe os filtros.','No matches. Change the search or clear the filters.','Sin resultados. Cambia la búsqueda o limpia los filtros.'),clear:t('Limpar','Clear','Limpiar'),close:t('Fechar','Close','Cerrar')};
 const cf=(item)=>'https://www.curseforge.com/minecraft-bedrock/addons/'+item.slug;
 const isAnalytics=process.env.SITE_ANALYTICS==='true';
-const helpLinks=[
- ['quick-start',t('Abrir um projeto','Open a project','Abrir un proyecto')],
- ['preview',t('Validar uma prévia','Check a preview','Validar la vista previa')],
- ['troubleshooting',t('Preparar um relato','Prepare a report','Preparar un informe')]
-];
 ---
 <Layout {locale} {pageKey} {slug} {title} {description} image={project?shot(project.media):undefined}>
 {pageKey==='home' ? <>
  <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy" data-reveal="left"><p class="eyebrow"><span class="square"></span>{productLabel} <span class="tiny-rule"></span> Minecraft Bedrock</p>
-   <h1>Bedrock UI<br/><em>Manager</em></h1>
-   <p class="lead">{productCopy}</p>
-   <div class="actions"><a class="button primary" href={link(releases.length?'download':'product')}>{releases.length?downloadLabel:t('Conhecer o projeto','Explore the project','Conocer el proyecto')} <span aria-hidden="true">→</span></a><a class="button" href={link('docs')}>{t('Ler documentação','Read the docs','Leer documentación')}</a></div>
-   <p class="hero-status"><span class="square"></span>{releases.length?t('Download gratuito disponível','Free download available','Descarga gratuita disponible'):(isBeforeLaunch?before:unavailable)}</p>
+  <div class="hero-copy" data-reveal="left">
+   <div class="author-mark"><Brand/><span>{t("Desenvolvedor independente · Brasil","Independent developer · Brazil","Desarrollador independiente · Brasil")}</span></div>
+   <h1>KawEduh</h1>
+   <p class="lead">{t("Desenvolvo interfaces, ferramentas e addons para Minecraft Bedrock.","I build interfaces, tools and add-ons for Minecraft Bedrock.","Desarrollo interfaces, herramientas y complementos para Minecraft Bedrock.")}</p>
+   <p class="author-detail">{t("No Bedrock UI Manager, trabalho com edição visual de JSON UI. Dentro do jogo, faço projetos como o CameraPlus, para preparar cenas e controlar a câmera.","I work on visual JSON UI editing in Bedrock UI Manager. In the game itself, I build projects like CameraPlus for staging shots and controlling the camera.","Trabajo en la edición visual de JSON UI con Bedrock UI Manager. Dentro del juego, creo proyectos como CameraPlus para preparar escenas y controlar la cámara.")}</p>
+   <div class="actions"><a class="button primary" href={link("projects")}>{t("Ver meus projetos","See my projects","Ver mis proyectos")} <span aria-hidden="true">→</span></a><a class="button" href={link("about")}>{t("Sobre mim","About me","Sobre mí")}</a></div>
    <SupportLinks {locale} compact />
   </div>
-  <figure class="frame hero-frame" data-reveal="right"><div class="frame-bar"><span class="frame-mark" aria-hidden="true">▧</span> Bedrock UI Manager <span class="frame-right">JSON UI</span></div>
-   <a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} alt={captions[0]} width={media.editor[0]} height={media.editor[1]} fetchpriority="high" /></a>
-   <figcaption><span>{t('Captura do aplicativo','Application screenshot','Captura de la aplicación')}</span><span>{t('Projeto de exemplo','Example project','Proyecto de ejemplo')}</span></figcaption>
-  </figure>
+  <article class="hero-frame featured-work" data-reveal="right" aria-labelledby="featured-title">
+   <figure class="frame"><div class="frame-bar"><span class="frame-mark" aria-hidden="true">▧</span> Bedrock UI Manager <span class="frame-right">JSON UI</span></div>
+    <a href={shot("editor")} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot("editor")} alt={captions[0]} width={media.editor[0]} height={media.editor[1]} fetchpriority="high" /></a>
+    <figcaption>{captions[0]}</figcaption>
+   </figure>
+   <div class="featured-details"><div><h2 id="featured-title"><a href={link("product")}>Bedrock UI Manager</a></h2><p>{productCopy}</p></div><a class="button" href={link(releases.length?"download":"product")}>{releases.length?downloadLabel:t("Ver aplicativo","View app","Ver aplicación")} <span aria-hidden="true">→</span></a></div>
+  </article>
  </div></section>
  <div class="release-band"><div class="wrap band-grid"><p><span class="square"></span><strong>{t('Distribuição','Distribution','Distribución')}</strong></p><p>{releases.length?releases[0].version:isBeforeLaunch?t('Pré-lançamento','Pre-release','Prelanzamiento'):t('Aguardando arquivo público','Awaiting public file','En espera del archivo público')}</p><p class="platform">{releases.length?platformNames(releases):"Windows x64"}</p><a href={link('download')}>{releases.length?t('Ver downloads','See downloads','Ver descargas'):t('Ver disponibilidade','Check availability','Ver disponibilidad')} <span aria-hidden="true">→</span></a></div></div>
- <section class="wrap section"><div class="section-heading" data-reveal="left"><div><p class="eyebrow"><span class="square"></span>{t('Trabalho de KawEduh','Work by KawEduh','Trabajo de KawEduh')}</p><h2>{headings.projects[0]}</h2></div><a class="arrow-link" href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a></div>
+ <section class="wrap section"><div class="section-heading" data-reveal="left"><div><h2>{headings.projects[0]}</h2></div><a class="arrow-link" href={link('projects')}>{t('Todos os projetos','All projects','Todos los proyectos')} <span aria-hidden="true">→</span></a></div>
  <div class="project-grid">{['creative-secrets-catalog','camera-plus','kaweduh-pc'].map(slug=>projects.find(item=>item.slug===slug)).map((item,i)=><article class:list={['project-card',i===0&&'project-featured']} data-reveal={i%2?'right':'left'}>
   <a class="project-image" tabindex="-1" aria-hidden="true" href={link('project',item.slug)}><img src={shot(item.media)} width={media[item.media][0]} height={media[item.media][1]} alt="" loading="lazy" /></a>
   <div class="project-copy"><p class="eyebrow">{get(categories[item.cats[0]])}</p><h3><a href={link('project',item.slug)}>{item.name} <span aria-hidden="true">↗</span></a></h3><p>{get(item.descr)}</p></div>
  </article>)}</div><div class="actions"><a class="arrow-link" href={link('pokevox')}>{t('Explorar a wiki do PokéVox','Explore the PokéVox wiki','Explorar la wiki de PokéVox')} →</a></div></section>
- <section class="method"><div class="wrap method-grid"><div data-reveal="left"><p class="eyebrow"><span class="square"></span>{t('Método de trabalho','How I work','Método de trabajo')}</p><h2>{t('Da interface ao teste no jogo','From interface to in-game testing','De la interfaz a la prueba en el juego')}</h2><p>{t('Trabalho com interfaces e automação para encurtar o caminho entre experimentar uma ideia e validá-la em um pack.','I build interfaces and automation to shorten the path from trying an idea to validating it in a pack.','Creo interfaces y automatización para acortar el camino entre probar una idea y validarla en un paquete.')}</p><a class="arrow-link" href={link('about')}>{t('Sobre KawEduh','About KawEduh','Sobre KawEduh')} →</a></div><div class="method-links" data-reveal="right">{helpLinks.map(([key,label])=><a href={link('article',key)}>{label} <span aria-hidden="true">→</span></a>)}</div></div></section>
+ <section class="method"><div class="wrap method-grid"><div data-reveal="left"><h2>{t("O trabalho por trás das telas","The work behind the screens","El trabajo detrás de las pantallas")}</h2><p>{t("No Creative Secrets Catalog, organizei variantes de blocos em grupos expansíveis no próprio inventário criativo. No KawEduh PC, reuni arquivos, tarefas e coordenadas em um computador que dá para fabricar dentro do jogo.","In Creative Secrets Catalog, I organized block variants into expandable groups inside the Creative inventory. In KawEduh PC, I put files, tasks and coordinates into a computer players can craft in-game.","En Creative Secrets Catalog, organicé las variantes de bloques en grupos desplegables dentro del inventario creativo. En KawEduh PC, reuní archivos, tareas y coordenadas en un ordenador que se puede fabricar dentro del juego.")}</p></div>
+ <div class="method-links" data-reveal="right"><a href={link("project","creative-secrets-catalog")}>Creative Secrets Catalog <span aria-hidden="true">→</span></a><a href={link("project","kaweduh-pc")}>KawEduh PC <span aria-hidden="true">→</span></a><a href={link("about")}>{t("Sobre mim e meu trabalho","About me and my work","Sobre mí y mi trabajo")} <span aria-hidden="true">→</span></a></div></div></section>
  <section class="wrap section contact-strip"><div data-reveal="left"><h2>{t('Tem um projeto Bedrock?','Working on a Bedrock project?','¿Tienes un proyecto Bedrock?')}</h2><p>{t('Converse comigo sobre JSON UI, scripting e ferramentas para criadores.','Talk to me about JSON UI, scripting and tools for creators.','Hablemos de JSON UI, scripting y herramientas para creadores.')}</p></div><a class="button primary" data-reveal="right" href={link('contact')}>{t('Entrar em contato','Get in touch','Ponte en contacto')} →</a></section>
 </> : <>
  <section class="inner-head"><div class="wrap">
