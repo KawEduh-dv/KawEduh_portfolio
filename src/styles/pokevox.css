@@ -1,11 +1,11 @@
 .pokevox{--pv-surface:var(--panel);--pv-paper:#e5ebe7;--pv-ink:#233734;--pv-border:var(--border)}
-.pv-head{border-bottom:1px solid var(--pv-border);background-color:var(--pv-surface)}
+.pv-head{border-bottom:3px solid var(--ore-outline);background-color:var(--pv-surface);box-shadow:inset 0 2px var(--ore-edge),inset 0 -2px var(--ore-bar-shadow)}
 .pv-head-inner{padding-block:20px 50px}
 .pv-nav{display:flex;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid var(--pv-border);margin-bottom:36px}
 .pv-nav a{display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;font-weight:600}
 .pv-nav a:hover{color:var(--accent)}
-.pv-nav a[aria-current]{box-shadow:inset 0 -3px var(--accent);color:var(--accent)}
-.pv-title h1{font-size:clamp(2.6rem,6vw,5.5rem);letter-spacing:-.065em;line-height:1.02;margin:9px 0 14px}
+.pv-nav a[aria-current]{box-shadow:inset 0 -3px var(--accent);color:var(--accent);background:var(--ore-trough)}
+.pv-title h1{font-size:clamp(2.6rem,6vw,5.5rem);letter-spacing:0;line-height:1.02;margin:9px 0 14px}
 .pv-title p:not(.pv-meta){font-size:1.12rem;max-width:66ch}
 .pv-meta{color:var(--accent);text-transform:uppercase;font:600 .78rem/1.5 monospace;letter-spacing:.09em}
 .pv-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,360px);gap:32px;align-items:center}

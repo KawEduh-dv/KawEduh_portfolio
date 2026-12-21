@@ -1,22 +1,26 @@
-/* The author, the desktop tool and the published add-ons each have their own layout. */
+/* Home surfaces share the same treatment as menus and dialogs. */
+.portfolio-shell{padding-top:clamp(22px,4vw,46px)}
 .portfolio-intro{
  display:grid;
  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
  align-items:end;
  gap:clamp(20px,6vw,96px);
- padding-block:clamp(38px,7vw,88px) clamp(30px,5vw,66px);
+ padding:clamp(20px,5vw,56px);
+ background:var(--panel);border:2px solid var(--ore-outline);
+ box-shadow:inset 0 2px var(--ore-edge),inset 0 -4px var(--ore-bar-shadow);
 }
 .portfolio-identity h1{
  margin-top:10px;
- font-size:clamp(3.5rem,10vw,8.3rem);
+ font-size:clamp(3.45rem,9.2vw,7.9rem);
  line-height:.95;
- letter-spacing:-.07em;
+ letter-spacing:0;
 }
 .portfolio-meta,.work-version{
  font:.82rem/1.5 var(--mono);
  color:var(--muted);
 }
 .portfolio-introduction .lead{color:var(--text);max-width:32ch}
+.portfolio-introduction .portfolio-links{gap:8px 18px}
 .portfolio-links{
  display:flex;
  flex-wrap:wrap;
@@ -41,7 +45,7 @@
  grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
  align-items:center;
  gap:clamp(24px,5vw,72px);
- border-block:1px solid var(--border);
+ border-bottom:1px solid var(--border);
  padding-block:clamp(24px,5vw,66px);
 }
 .work-index h2{margin-block:10px;font-size:clamp(2rem,4.5vw,3.9rem);max-width:12ch}
@@ -51,10 +55,10 @@
 .work-index .work-version{margin-top:16px}
 .work-index .portfolio-links{margin-top:18px}
 .work-shot{min-width:0}
-.work-shot a{display:block;cursor:zoom-in;border:1px solid var(--border)}
-.work-shot figcaption{padding-top:8px;color:var(--muted);font-size:.84rem}
+.work-shot a{display:block;cursor:zoom-in}
+.work-shot .square{margin-inline-end:0}
 .portfolio-projects{padding-block:clamp(32px,5vw,68px)}
-.index-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-bottom:20px}
+.index-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-bottom:20px;padding:6px 14px;background:var(--panel);border-block:2px solid var(--ore-outline);box-shadow:inset 0 2px var(--ore-edge)}
 .index-feature{
  display:grid;
  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);

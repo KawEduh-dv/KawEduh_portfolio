@@ -13,7 +13,8 @@ const compact=projects.filter(project=>['camera-plus','kaweduh-pc'].includes(pro
 const discord=t('Fale comigo no Discord','Talk to me on Discord','Escríbeme en Discord');
 const platformList=new Intl.ListFormat(languageTags[indexOf(locale)]).format(platforms);
 ---
-<section class="wrap portfolio-intro" aria-labelledby="author-name">
+<div class="wrap portfolio-shell">
+<section class="portfolio-intro" aria-labelledby="author-name">
  <div class="portfolio-identity">
   <p class="portfolio-meta">{t('Desenvolvedor independente no Brasil','Independent developer in Brazil','Desarrollador independiente en Brasil')}</p>
   <h1 id="author-name">KawEduh</h1>
@@ -21,12 +22,13 @@ const platformList=new Intl.ListFormat(languageTags[indexOf(locale)]).format(pla
  <div class="portfolio-introduction">
   <p class="lead">{t('Desenvolvo interfaces e addons para Minecraft Bedrock.','I build interfaces and add-ons for Minecraft Bedrock.','Desarrollo interfaces y complementos para Minecraft Bedrock.')}</p>
   <div class="portfolio-links">
-   <a href={site.socials.discord}>{discord} <span aria-hidden="true">↗</span></a>
+   <a class="button primary" href={site.socials.discord}>{discord} <span aria-hidden="true">↗</span></a>
    <a href={link('about')}>{t('Sobre mim','About me','Sobre mí')} <span aria-hidden="true">→</span></a>
   </div>
   <SupportLinks {locale} compact />
  </div>
 </section>
+</div>
 
 <section class="wrap portfolio-work" aria-labelledby="manager-title">
  <div class="work-index">
@@ -41,7 +43,8 @@ const platformList=new Intl.ListFormat(languageTags[indexOf(locale)]).format(pla
    <a href={link('docs')}>{t('Documentação','Documentation','Documentación')} <span aria-hidden="true">→</span></a>
   </div>
  </div>
- <figure class="work-shot" data-reveal="right">
+ <figure class="work-shot frame" data-reveal="right">
+  <div class="frame-bar"><span class="square" aria-hidden="true"></span>Bedrock UI Manager</div>
   <a href="/media/editor.webp" data-gallery data-caption={caption} aria-label={t('Ampliar captura','Enlarge screenshot','Ampliar captura')}>
    <img src="/media/editor.webp" width="1439" height="910" alt={caption} fetchpriority="high">
   </a>
