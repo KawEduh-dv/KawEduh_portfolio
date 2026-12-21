@@ -187,3 +187,36 @@ test('project details, searches and sections follow the selected language',async
   await expect(page.getByRole('heading',{name:'Creative Secrets Catalog'})).toBeVisible();
  }finally{await context.close();}
 });
+
+test('Ore controls show hover, keyboard focus, pressed and disabled states',async({page})=>{
+ await page.goto('/ferramentas/');
+ const button=page.getByRole('button',{name:'Formatar',exact:true});
+ const state=()=>button.evaluate(element=>{
+  const style=getComputedStyle(element);
+  return {fill:style.backgroundColor,shadow:style.boxShadow,x:element.offsetLeft,y:element.offsetTop,height:element.offsetHeight};
+ });
+ const normal=await state();
+ await button.hover();
+ const hover=await state();
+ expect(hover.fill).not.toBe(normal.fill);
+ await page.mouse.down();
+ try{
+  const pressed=await state();
+  expect(pressed.fill).not.toBe(hover.fill);
+  expect(pressed.shadow).not.toBe(normal.shadow);
+  expect([pressed.x,pressed.y,pressed.height]).toEqual([normal.x,normal.y,normal.height]);
+ }finally{
+  await page.mouse.move(0,0);
+  await page.mouse.up();
+ }
+ await page.getByLabel('Conteúdo JSON').focus();
+ await page.keyboard.press('Tab');
+ await expect(button).toBeFocused();
+ await expect(button).toHaveCSS('outline-style','solid');
+ await page.goto('/pokevox/pokedex/venusaur/');
+ const stop=page.getByRole('button',{name:'Parar',exact:true});
+ await expect(stop).toBeDisabled();
+ const disabledFill=await stop.evaluate(element=>getComputedStyle(element).backgroundColor);
+ await stop.hover({force:true});
+ await expect(stop).toHaveCSS('background-color',disabledFill);
+});
