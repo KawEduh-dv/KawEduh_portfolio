@@ -1,5 +1,5 @@
-@font-face{font-family:'Jersey 10';src:url('/fonts/jersey-10.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Source Sans 3;src:url('/fonts/source-sans.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Minecraft Ten';src:url('/fonts/minecraft-ten-v2.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Minecraft Seven';src:url('/fonts/minecraft-seven-v2.woff') format('woff');font-weight:400;font-display:swap}
 :root{
  color-scheme:dark;
  --bg:#252526;--top:#2c2c2e;--surface:#373739;--panel:#303032;--border:#59595e;--strong-border:#8e8e94;
@@ -9,8 +9,9 @@
  --ore-face:#d0d1d4;--ore-hover:#f4f6f9;--ore-pressed:#b1b2b5;--ore-highlight:#eceef1;--ore-heel:#58585a;--ore-ink:#1e1e1f;
  --ore-primary:#265ba4;--ore-primary-hover:#2c65b1;--ore-primary-pressed:#1f4b89;--ore-primary-highlight:#8bbbfa;--ore-primary-heel:#163363;
  --ore-disabled-face:#a6a7ac;--ore-disabled-ink:#303033;--ore-disabled-edge:#7d7e84;--ore-invalid:#ff9696;
- --mono:ui-monospace,Consolas,monospace;--heading:'Jersey 10','Arial Narrow',system-ui,sans-serif;
- font: 400 17px/1.53 'Source Sans 3',system-ui,sans-serif;
+ --mono:ui-monospace,Consolas,monospace;--heading:'Minecraft Ten',system-ui,sans-serif;
+ --body:'Minecraft Seven',system-ui,sans-serif;
+ font:400 16px/1.55 var(--body);
 }
 :root[data-theme=light]{
  color-scheme:light;--bg:#f3f3f4;--top:#e6e8eb;--surface:#fafafb;--panel:#e9eaec;--border:#a4a5ab;--strong-border:#696a70;
@@ -46,11 +47,12 @@ button{cursor:pointer}
  padding:6px 14px 10px;background:var(--control-face);color:var(--control-text);
  border:var(--ore-unit) solid var(--ore-outline);border-radius:0;
  box-shadow:inset 0 var(--ore-unit) var(--control-top),inset var(--ore-unit) 0 var(--control-top),inset 0 calc(-2 * var(--ore-unit)) var(--control-foot);
- font:400 1.2rem/1 var(--heading);text-decoration:none;
+ font:400 1rem/1.2 var(--body);text-decoration:none;
 }
 .button.primary{
  --control-face:var(--ore-primary);--control-hover:var(--ore-primary-hover);--control-down:var(--ore-primary-pressed);
  --control-top:var(--ore-primary-highlight);--control-foot:var(--ore-primary-heel);--control-text:#fff;
+ font-family:var(--heading);
 }
 :is(.button,.icon-button):hover{background:var(--control-hover)}
 :is(.button,.icon-button):active{
@@ -73,10 +75,10 @@ button{cursor:pointer}
 .brand{display:inline-flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;font:400 31px/.96 var(--heading);flex:none}
 .brand-mark{flex:none;object-fit:contain;border:1px solid var(--strong-border);image-rendering:auto}
 .brand span span{color:var(--accent)}
-.brand small{display:block;margin-top:6px;color:var(--muted);font:600 12px/1 'Source Sans 3',system-ui,sans-serif}
+.brand small{display:block;margin-top:6px;color:var(--muted);font:400 12px/1 var(--body)}
 .top-nav,.top-actions{display:flex;align-items:center;gap:8px}
 .top-nav{min-width:0;flex-wrap:wrap;justify-content:center;gap:2px}
-.top-nav a{display:flex;align-items:center;color:var(--text);text-decoration:none;padding:8px;min-height:44px;white-space:nowrap;font:400 1.12rem/1 var(--heading);border-bottom:3px solid transparent}
+.top-nav a{display:flex;align-items:center;color:var(--text);text-decoration:none;padding:8px;min-height:44px;white-space:nowrap;font:400 1rem/1.2 var(--body);border-bottom:3px solid transparent}
 .top-nav a:hover{color:var(--text);background:var(--panel)}
 .top-nav .current{color:var(--accent);background:var(--ore-trough);border-bottom-color:var(--accent);box-shadow:inset 0 2px var(--ore-outline)}
 .top-actions{flex:none}

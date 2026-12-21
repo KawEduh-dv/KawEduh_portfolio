@@ -34,6 +34,11 @@ const actions={
 ---
 <div class="reading">
  {(entries[pageKey]||[]).map(([heading,copy])=><section><h2>{heading}</h2><p>{copy}</p></section>)}
+ {pageKey==='licenses'&&<section>
+  <h2>{t('Tipografia','Typography','Tipografía')}</h2>
+  <p>{t('Minecraft Ten V2 e Minecraft Seven V2, desenhadas pela Canada Type para a Mojang.','Minecraft Ten V2 and Minecraft Seven V2, designed by Canada Type for Mojang.','Minecraft Ten V2 y Minecraft Seven V2, diseñadas por Canada Type para Mojang.')}</p>
+  <p><a href="https://github.com/Mojang/web-theme-bootstrap">{t('Pacote web da Mojang','Mojang web theme package','Paquete web de Mojang')}</a> · <a href="/fonts/Mojang-Web-Theme-LICENSE.txt">{t('Licença do pacote','Package license','Licencia del paquete')}</a></p>
+ </section>}
  <div class="actions">{actions[pageKey].map(([url,label],i)=><a class:list={['button',i===0&&'primary']} href={url}>{label} {url.startsWith('https:')?'↗':'→'}</a>)}</div>
  {['about','contact'].includes(pageKey)&&<SocialLinks {locale} />}
  {pageKey==='contact'&&<SupportLinks {locale} />}
