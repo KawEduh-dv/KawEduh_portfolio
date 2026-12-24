@@ -1,0 +1,98 @@
+.addon-catalog {
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
+ gap:20px;
+}
+
+.addon-tile,.addon-download {
+ min-width:0;
+ background:var(--surface);
+ border:2px solid var(--ore-outline);
+ box-shadow:inset 0 2px var(--ore-edge),0 4px var(--ore-bar-shadow);
+}
+
+.addon-tile {
+ display:flex;
+ flex-direction:column;
+}
+
+.addon-tile:hover,.addon-tile:focus-within {
+ border-color:var(--accent);
+}
+
+.addon-tile-copy {
+ flex:1;
+ padding:14px;
+ border-top:2px solid var(--ore-outline);
+}
+
+.addon-category {
+ color:var(--muted);
+ font-size:.85rem;
+}
+
+.addon-tile-copy h2 {
+ margin:6px 0 8px;
+ font-size:clamp(1.35rem,3vw,1.85rem);
+}
+
+.addon-tile-copy h2 a {
+ color:var(--text);
+ text-decoration:none;
+}
+
+.addon-tile-copy h2 a:hover {
+ text-decoration:underline;
+}
+
+.addon-tile-actions {
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ padding:8px;
+ background:var(--panel);
+ border-top:1px solid var(--border);
+}
+
+.addon-tile-actions .button {
+ flex:1 0 auto;
+ max-width:100%;
+ padding-inline:8px;
+}
+
+.inner-head.addon-heading {
+ padding-block:clamp(20px,3vw,37px);
+}
+
+.addon-showcase {
+ gap:clamp(14px,3vw,28px);
+}
+
+.addon-showcase .addon-cover {
+ border:2px solid var(--ore-outline);
+ box-shadow:0 4px var(--ore-bar-shadow);
+}
+
+.addon-cover figcaption {
+ justify-content:flex-start;
+}
+
+.addon-download .frame-bar {
+ font-size:clamp(1.25rem,3vw,1.65rem);
+ padding:14px 16px;
+}
+
+.addon-download-body {
+ display:grid;
+ gap:14px;
+ padding:clamp(12px,3vw,20px);
+}
+
+.addon-download-body .primary {
+ text-align:center;
+}
+
+.addon-download-body .actions {
+ padding-top:10px;
+ border-top:1px solid var(--border);
+}
