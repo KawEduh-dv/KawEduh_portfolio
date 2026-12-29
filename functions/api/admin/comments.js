@@ -8,8 +8,16 @@ const cookieName = '__Host-kaweduh-admin';
 const lifetime = 8 * 60 * 60;
 const pageSize = 30;
 const skinPackIds=new Set(skinPacks.map(({slug})=>slug));
-const modelIds=modelPacks.map(({slug})=>slug);
-const suggestionQueues=new Map([['suggestions',['new','seen']],['model-requests',['new','seen']],['future-skins',['accepted']],['ready-skins',['ready']]]);
+const modelNames=new Map(modelPacks.map(({slug,name})=>[slug,name]));
+const modelIds=[...modelNames.keys()];
+const suggestionQueues=new Map([
+ ['suggestions',{states:['new','seen']}],
+ ['future-skins',{states:['accepted']}],
+ ['ready-skins',{states:['ready']}],
+ ['model-requests',{models:true,states:['new','seen']}],
+ ['future-models',{models:true,states:['accepted']}],
+ ['ready-models',{models:true,states:['ready']}],
+]);
 const statuses = ['pending','approved','rejected',...suggestionQueues.keys()];
 const changes = new Map([['approve','approved'],['reject','rejected']]);
 const projectNames = new Map(projects.map(({slug,name})=>[slug,name]));
@@ -79,19 +87,19 @@ async function list(db,url) {
   return reply({error:'invalid'},400);
  }
  if(suggestionQueues.has(status)){
+  const {models,states}=suggestionQueues.get(status);
   const pack=url.searchParams.get('pack');
-  if(pack!==null&&(status==='model-requests'||!skinPackIds.has(pack)))return reply({error:'invalid'},400);
+  if(pack!==null&&(models||!skinPackIds.has(pack)))return reply({error:'invalid'},400);
   const packFilter=pack===null?'':' AND s.pack=?';
-  const modelFilter=status==='model-requests'?'IN':'NOT IN';
+  const modelFilter=models?'IN':'NOT IN';
   const placeholders=modelIds.map(()=>'?').join(',');
-  const states=suggestionQueues.get(status);
   const statePlaceholders=states.map(()=>'?').join(',');
   const {results}=await db.prepare(
    "SELECT s.id,s.pack,s.anime,s.character,s.notes,s.created_at AS createdAt,COALESCE(p.status,'new') AS status "+
    'FROM skin_suggestions s LEFT JOIN skin_suggestion_progress p ON p.suggestion_id=s.id WHERE s.pack '+modelFilter+
    " ("+placeholders+") AND COALESCE(p.status,'new') IN ("+statePlaceholders+")"+packFilter+" AND s.id<? ORDER BY s.id DESC LIMIT ?"
   ).bind(...modelIds,...states,...(pack===null?[]:[pack]),before===null?Number.MAX_SAFE_INTEGER:Number(before),pageSize+1).all();
-  const entries=results.slice(0,pageSize);
+  const entries=results.slice(0,pageSize).map(entry=>models?{...entry,packName:modelNames.get(entry.pack)}:entry);
   return reply({entries,next:results.length>pageSize?entries.at(-1).id:null});
  }
  const {results}=await db.prepare(
@@ -124,7 +132,7 @@ async function updateSuggestion(db,{id,status,from}){
  const allowed=new Map([['new',['seen','accepted','ready']],['seen',['new','accepted','ready']],['accepted',['seen','ready']],['ready',['accepted','seen']]]);
  if(!Number.isSafeInteger(id)||id<1||!allowed.get(from)?.includes(status))return reply({error:'invalid'},400);
  const row=await db.prepare('SELECT pack FROM skin_suggestions WHERE id=?').bind(id).first();
- if(!row || modelIds.includes(row.pack)&&!['new','seen'].includes(status))return reply({error:'invalid'},400);
+ if(!row||!skinPackIds.has(row.pack)&&!modelNames.has(row.pack))return reply({error:'invalid'},400);
  const current=db.prepare("SELECT COALESCE((SELECT status FROM skin_suggestion_progress WHERE suggestion_id=?),'new') AS status").bind(id);
  const change=status==='new'
   ? db.prepare('DELETE FROM skin_suggestion_progress WHERE suggestion_id=? AND status=?').bind(id,from)

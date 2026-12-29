@@ -47,7 +47,7 @@ function loadUpcoming(section,endpoint,copy){
     const title=document.createElement('strong');
     title.textContent=character||anime;
     item.append(title);
-    if(character){
+    if(character&&anime){
      const series=document.createElement('span');
      series.textContent=anime;
      item.append(series);

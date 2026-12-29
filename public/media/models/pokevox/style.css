@@ -105,3 +105,10 @@ main .community {display:flex;flex-wrap:wrap;align-items:center;justify-content:
  65%{opacity:1}
  100%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(45deg) scale(.3);opacity:0}
 }
+
+.pokevox-upcoming {margin-top:20px;padding:14px 16px;border:1px solid #b6c9d8;border-radius:10px;background:#f1f7fb}
+.pokevox-upcoming ul:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
+.pokevox-upcoming li {padding:9px 12px;border:1px solid #bad5e4;border-inline-start:4px solid #1685a5;border-radius:6px;background:#fff;color:#16354d;overflow-wrap:anywhere}
+.pokevox-upcoming [role=status]:empty {display:none}
+.model-request-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.model-upcoming-link {color:#135771;text-underline-offset:3px;font-weight:700}

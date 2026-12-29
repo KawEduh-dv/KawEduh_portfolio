@@ -57,21 +57,27 @@ function suggestionCard(entry) {
  const element=document.createElement('article');
  element.className='admin-comment';
  const created=new Date(entry.createdAt.replace(' ','T')+'Z');
- element.append(textElement('h3',entry.character?entry.anime+' / '+entry.character:entry.anime),
-  textElement('small',([...packSelect.options].find(option=>option.value===entry.pack)?.textContent||entry.pack)+' · '+date.format(created)));
+ const isModel=!skinQueues.has(selected);
+ const packName=entry.packName||[...packSelect.options].find(option=>option.value===entry.pack)?.textContent||entry.pack;
+ const title=isModel?entry.character:entry.character?entry.anime+' / '+entry.character:entry.anime;
+ element.append(textElement('h3',title),textElement('small',packName+' · '+date.format(created)));
  if(entry.notes)element.append(textElement('p',entry.notes));
- const labels={new:'Nova',seen:'Vista',accepted:'Aprovada para o pacote',ready:'Feita'};
+ const labels=isModel?{new:'Novo pedido',seen:'Visto',accepted:'Aprovado para o catálogo',ready:'Feito'}
+  :{new:'Nova',seen:'Vista',accepted:'Aprovada para o pacote',ready:'Feita'};
  element.append(textElement('p',labels[entry.status]));
  const controls=document.createElement('div');
  controls.className='actions';
+ const approve=isModel?'Aprovar para próximos modelos':'Aprovar para futuras skins';
+ const complete=isModel?'Marcar como feito':'Marcar como feita';
+ const reopen=isModel?'Voltar para próximos modelos':'Voltar para futuras skins';
+ const inbox=isModel?'Voltar para pedidos':'Voltar para sugestões';
  const options={
-  new:[['seen','Marcar como visto'],['accepted','Aprovar para futuras skins'],['ready','Marcar como feita']],
-  seen:[['new','Marcar como não visto'],['accepted','Aprovar para futuras skins'],['ready','Marcar como feita']],
-  accepted:[['seen','Voltar para sugestões'],['ready','Marcar como feita']],
-  ready:[['accepted','Voltar para futuras skins'],['seen','Voltar para sugestões']]
+  new:[['seen','Marcar como visto'],['accepted',approve],['ready',complete]],
+  seen:[['new','Marcar como não visto'],['accepted',approve],['ready',complete]],
+  accepted:[['seen',inbox],['ready',complete]],
+  ready:[['accepted',reopen],['seen',inbox]]
  };
  for(const [status,label] of options[entry.status]){
-  if(selected==='model-requests'&&status!=='seen'&&status!=='new')continue;
   const button=textElement('button',label);
   button.type='button';
   button.className=status==='accepted'&&entry.status!=='ready'?'button primary':'button';
@@ -79,7 +85,7 @@ function suggestionCard(entry) {
    const result=await send(endpoint,{action:'suggestion-progress',id:entry.id,from:entry.status,status});
    if(result.error==='session')return loggedOut('Sua sessão expirou. Entre novamente.',true);
    if(result.ok||result.error==='changed'){
-    const messages={new:'Sugestão marcada como nova.',seen:'Sugestão movida para a fila de vistas.',accepted:'Sugestão adicionada à lista do pacote.',ready:'Skin marcada como feita e arquivada.'};
+    const messages={new:'Sugestão marcada como nova.',seen:'Sugestão movida para a fila de vistas.',accepted:isModel?'Modelo adicionado à lista do PokéVox.':'Sugestão adicionada à lista do pacote.',ready:isModel?'Modelo marcado como feito e arquivado.':'Skin marcada como feita e arquivada.'};
     if(await refresh())statusLine.textContent=result.ok?messages[status]:errors.changed;
     requestAnimationFrame(()=>filters.find(filter=>filter.dataset.statusFilter===selected)?.focus());
    }else statusLine.textContent=errors[result.error]||errors.unavailable;
@@ -144,7 +150,7 @@ async function refresh(append=false,status=selected,pack=selectedPack) {
  packFilter.hidden=!skinQueues.has(status);
  for(const filter of filters) filter.setAttribute('aria-pressed',String(filter.dataset.statusFilter===selected));
  if(!append) list.replaceChildren();
- const titles={suggestions:'Sugestões de skins','model-requests':'Pedidos de modelos','future-skins':'Futuras skins','ready-skins':'Skins prontas'};
+ const titles={suggestions:'Sugestões de skins','model-requests':'Pedidos de modelos','future-skins':'Futuras skins','ready-skins':'Skins prontas','future-models':'Próximos modelos','ready-models':'Modelos feitos'};
  const isSuggestion=Object.hasOwn(titles,status);
  dashboard.querySelector('h2').textContent=titles[status]||'Comentários dos addons';
  if(result.entries.length) list.append(...result.entries.map(isSuggestion?suggestionCard:card));

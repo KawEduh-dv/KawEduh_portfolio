@@ -9,7 +9,7 @@ const tidy=value=>value.normalize('NFKC').trim().replace(/\s+/gu,' ');
 const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
 async function listUpcoming(db,pack,before){
- if(!skinPackIds.has(pack))return reply({error:'pack'},404);
+ if(!skinPackIds.has(pack)&&!modelIds.has(pack))return reply({error:'pack'},404);
  if(!db)return reply({error:'unavailable'},503);
  if(before!==null&&(!/^[1-9][0-9]*$/.test(before)||!Number.isSafeInteger(Number(before))))return reply({error:'invalid'},400);
  const limit=24;
@@ -18,7 +18,7 @@ async function listUpcoming(db,pack,before){
    "SELECT s.id,s.anime,s.character FROM skin_suggestions s JOIN skin_suggestion_progress p ON s.id=p.suggestion_id "+
    "WHERE s.pack=? AND p.status='accepted' AND s.id<? ORDER BY s.id DESC LIMIT ?"
   ).bind(pack,before===null?Number.MAX_SAFE_INTEGER:Number(before),limit+1).all();
-  const entries=results.slice(0,limit);
+  const entries=results.slice(0,limit).map(({id,anime,character})=>({id,anime:modelIds.has(pack)?'':anime,character}));
   return reply({entries,next:results.length>limit?entries.at(-1).id:null},200);
  }catch{
   return reply({error:'unavailable'},503);
