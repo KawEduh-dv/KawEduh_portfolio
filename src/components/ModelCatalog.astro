@@ -17,6 +17,9 @@ const t=tr(locale);
     <h3><a href={'/modelos/'+pack.slug+'/'}>{pack.name}</a></h3>
     <p>{pack.species} {t('espécies','species','especies')} · {pack.models.length} {t('modelos e formas','models and forms','modelos y formas')}</p>
    </div>
+   <div class="addon-tile-actions">
+    <a class="button primary" href={'/modelos/'+pack.slug+'/'}>{t('Abrir galeria','Open gallery','Abrir galería')} <span aria-hidden="true">→</span></a>
+   </div>
   </article>)}
  </div>
 </section>
