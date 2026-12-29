@@ -1,0 +1,264 @@
+{
+  "creative-secrets-catalog": [
+    {
+      "key": "comandos",
+      "width": 1056,
+      "height": 660,
+      "caption": [
+        "Blocos de comando e estruturas",
+        "Command blocks and structures",
+        "Bloques de comandos y estructuras"
+      ]
+    },
+    {
+      "key": "iluminacao",
+      "width": 1056,
+      "height": 660,
+      "caption": [
+        "Níveis de luz e circuitos",
+        "Light levels and circuitry",
+        "Niveles de luz y circuitos"
+      ]
+    },
+    {
+      "key": "natureza",
+      "width": 1056,
+      "height": 660,
+      "caption": [
+        "Natureza e portais",
+        "Nature and portals",
+        "Naturaleza y portales"
+      ]
+    },
+    {
+      "key": "construcao",
+      "width": 1056,
+      "height": 660,
+      "caption": [
+        "Variantes de construção",
+        "Building variants",
+        "Variantes de construcción"
+      ]
+    },
+    {
+      "key": "quimica",
+      "width": 1121,
+      "height": 690,
+      "caption": [
+        "Educação e química",
+        "Education and chemistry",
+        "Educación y química"
+      ]
+    },
+    {
+      "key": "legado",
+      "width": 1121,
+      "height": 690,
+      "caption": [
+        "Itens legados e especiais",
+        "Legacy and special items",
+        "Objetos antiguos y especiales"
+      ]
+    }
+  ],
+  "camera-plus": [
+    {
+      "key": "cameras",
+      "width": 461,
+      "height": 412,
+      "caption": [
+        "Posicionar, redefinir ou seguir com a câmera",
+        "Set, reset or follow with the camera",
+        "Colocar, restablecer o seguir con la cámara"
+      ]
+    },
+    {
+      "key": "alvos",
+      "width": 458,
+      "height": 415,
+      "caption": [
+        "Escolher quem a câmera acompanha",
+        "Choose who the camera follows",
+        "Elegir a quién sigue la cámara"
+      ]
+    },
+    {
+      "key": "quadros",
+      "width": 460,
+      "height": 406,
+      "caption": [
+        "Selecionar quadros-chave da cena",
+        "Select scene keyframes",
+        "Seleccionar fotogramas clave"
+      ]
+    },
+    {
+      "key": "movimento",
+      "width": 454,
+      "height": 405,
+      "caption": [
+        "Ajustar o tipo e a duração da animação",
+        "Adjust animation type and duration",
+        "Ajustar el tipo y la duración de la animación"
+      ]
+    }
+  ],
+  "secret-passages": [
+    {
+      "key": "parede",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Parede camuflada, com a passagem fechada",
+        "Camouflaged wall with the passage closed",
+        "Pared camuflada con el pasadizo cerrado"
+      ]
+    },
+    {
+      "key": "abertura",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Abertura revelada no centro da parede",
+        "Opening revealed in the centre of the wall",
+        "Apertura en el centro de la pared"
+      ]
+    },
+    {
+      "key": "camara",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Interior da câmara secreta",
+        "Inside the secret chamber",
+        "Interior de la cámara secreta"
+      ]
+    }
+  ],
+  "kaweduh-pc": [
+    {
+      "key": "menu",
+      "width": 1440,
+      "height": 804,
+      "caption": [
+        "Área de trabalho e menu do computador",
+        "Desktop and computer menu",
+        "Escritorio y menú del ordenador"
+      ]
+    },
+    {
+      "key": "arquivos",
+      "width": 1440,
+      "height": 807,
+      "caption": [
+        "Janelas de arquivos e personalização",
+        "File and personalization windows",
+        "Ventanas de archivos y personalización"
+      ]
+    },
+    {
+      "key": "inventario",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Inventário aberto junto aos outros aplicativos",
+        "Inventory alongside other applications",
+        "Inventario junto a otras aplicaciones"
+      ]
+    },
+    {
+      "key": "ferramentas",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Painel de ferramentas",
+        "Tools panel",
+        "Panel de herramientas"
+      ]
+    }
+  ],
+  "npc-studio-maker": [
+    {
+      "key": "editor",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Menu do editor de NPCs",
+        "NPC editor menu",
+        "Menú del editor de NPC"
+      ]
+    },
+    {
+      "key": "aparencia",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Configuração da aparência e da skin",
+        "Appearance and skin settings",
+        "Configuración de apariencia y aspecto"
+      ]
+    },
+    {
+      "key": "exportacao",
+      "width": 1440,
+      "height": 810,
+      "caption": [
+        "Exportação de dados do NPC",
+        "Exporting NPC data",
+        "Exportación de datos del NPC"
+      ]
+    },
+    {
+      "key": "dialogo",
+      "width": 1440,
+      "height": 492,
+      "caption": [
+        "Caixa de diálogo do personagem em jogo",
+        "In-game character dialogue box",
+        "Cuadro de diálogo del personaje en el juego"
+      ]
+    }
+  ],
+  "universal-camo-blocks": [
+    {
+      "key": "modelos",
+      "width": 1222,
+      "height": 358,
+      "caption": [
+        "Formas dos blocos antes da camuflagem",
+        "Block shapes before camouflage",
+        "Formas de los bloques antes del camuflaje"
+      ]
+    },
+    {
+      "key": "palha",
+      "width": 1234,
+      "height": 321,
+      "caption": [
+        "Formas camufladas com textura de palha",
+        "Shapes camouflaged with a hay texture",
+        "Formas camufladas con textura de heno"
+      ]
+    },
+    {
+      "key": "folhagem",
+      "width": 682,
+      "height": 339,
+      "caption": [
+        "Camuflagem de folhagem na construção",
+        "Foliage camouflage in a build",
+        "Camuflaje de follaje en una construcción"
+      ]
+    },
+    {
+      "key": "pedra",
+      "width": 605,
+      "height": 267,
+      "caption": [
+        "Aplicação de camuflagem em pedra",
+        "Applying stone camouflage",
+        "Aplicación de camuflaje de piedra"
+      ]
+    }
+  ]
+}

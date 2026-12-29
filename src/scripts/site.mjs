@@ -1,3 +1,5 @@
+import './addon-feedback.mjs';
+import './addon-video.mjs';
 import {formatJson} from './json-format.mjs';
 import { calculateAnchor } from './geometry.mjs';
 
@@ -94,10 +96,12 @@ const gallery=document.querySelector('[data-gallery-dialog]');
 if(gallery){
  const triggers=[...document.querySelectorAll('[data-gallery]')];
  const img=gallery.querySelector('[data-gallery-image]'), caption=gallery.querySelector('[data-gallery-caption]');
+ const position=gallery.querySelector('[data-gallery-position]');
  let index=0,opener;
  const render=(n)=>{
   index=(n+triggers.length)%triggers.length;
   const target=triggers[index];img.src=target.href;img.alt=target.querySelector('img').alt;caption.textContent=target.dataset.caption;
+  position.textContent=(index+1)+' / '+triggers.length;
  };
  gallery.querySelector('[data-gallery-controls]').hidden=triggers.length<2;
  const move=(delta)=>{if(triggers.length>1)render(index+delta);};

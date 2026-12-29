@@ -145,7 +145,7 @@ test('portfolio gives contact priority and keeps evidence available with reduced
 
 test('CameraPlus uses the MCPEDL cover and contact lists social links',async({page})=>{
  await page.goto('/projetos/camera-plus/');
- const cover=page.locator('img[src$="/camera-plus.webp"]');
+ const cover=page.locator('.addon-cover img[src$="/camera-plus.webp"]');
  await expect(cover).toHaveAttribute('width','520');
  await expect(page.locator('figcaption').first()).toContainText('MCPEDL');
  await page.goto('/contato/');

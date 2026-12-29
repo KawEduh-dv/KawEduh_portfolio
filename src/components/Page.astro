@@ -4,6 +4,8 @@ import Tools from './Tools.astro';
 import Info from './Info.astro';
 import AdSlot from './AdSlot.astro';
 import Home from './Home.astro';
+import AddonGallery from './AddonGallery.astro';
+import AddonFeedback from './AddonFeedback.astro';
 import '../styles/addons.css';
 import projects from '../data/projects.json' with { type: 'json' };
 import docs from '../data/docs.json' with { type: 'json' };
@@ -116,10 +118,17 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
       {project.mcpedl&&<a class="button" href={project.mcpedl}>MCPEDL ↗</a>}
       {(project.youtube||project.slug==='camera-plus')&&<a class="button" href={'https://www.youtube.com/watch?v='+(project.youtube||'Q6AEB7Q3Flc')}>YouTube ↗</a>}
      </div>}
+     <nav class="addon-jump" aria-label={t('Nesta página','On this page','En esta página')}>
+      <a href="#galeria">{t('Ver capturas','View screenshots','Ver capturas')}</a>
+      <a href="#comunidade">{t('Avaliar e comentar','Rate and comment','Valorar y comentar')}</a>
+     </nav>
     </div>
    </aside>
   </div>
-  <div class="reading"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div><AdSlot {locale} position="case"/>
+  <AddonGallery {locale} {project} publication={cf(project)} />
+  <div class="reading addon-details"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div>
+  <AddonFeedback {locale} slug={project.slug} />
+  <AdSlot {locale} position="case"/>
  </>}
  {pageKey==='product'&&<>
   <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot(managerShots.editor)} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot(managerShots.editor)} width={media.editor[0]} height={media.editor[1]} alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
@@ -168,7 +177,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
 </>}
 {['home','product','project'].includes(pageKey)&&<dialog class="dialog gallery-dialog" data-gallery-dialog aria-labelledby="gallery-title">
  <div class="gallery-top"><h2 id="gallery-title">{t('Galeria do projeto','Project gallery','Galería del proyecto')}</h2><form method="dialog"><button class="button">{labels.close}</button></form></div>
- <figure><img alt="" data-gallery-image/><figcaption data-gallery-caption></figcaption></figure>
- <div class="actions" data-gallery-controls><button type="button" class="button" data-gallery-prev>{t('Anterior','Previous','Anterior')}</button><button type="button" class="button" data-gallery-next>{t('Próxima','Next','Siguiente')}</button></div>
+ <figure><img alt="" data-gallery-image/><figcaption aria-live="polite" data-gallery-caption></figcaption></figure>
+ <div class="actions" data-gallery-controls><span class="gallery-position" aria-hidden="true" data-gallery-position></span><button type="button" class="button" data-gallery-prev>{t('Anterior','Previous','Anterior')}</button><button type="button" class="button" data-gallery-next>{t('Próxima','Next','Siguiente')}</button></div>
 </dialog>}
 </Layout>

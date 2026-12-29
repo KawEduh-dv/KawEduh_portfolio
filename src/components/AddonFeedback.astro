@@ -1,0 +1,44 @@
+---
+import {tr} from '../data/i18n.mjs';
+const {locale,slug}=Astro.props;
+const t=tr(locale);
+const messages={
+ empty:t('Ainda sem avaliações.','No ratings yet.','Aún no hay valoraciones.'),
+ comments:t('Ainda sem comentários publicados.','No published comments yet.','Aún no hay comentarios publicados.'),
+ vote:t('avaliação','rating','valoración'),
+ votes:t('avaliações','ratings','valoraciones'),
+ saved:t('Avaliação salva.','Rating saved.','Valoración guardada.'),
+ pending:t('Comentário enviado para moderação.','Comment sent for moderation.','Comentario enviado a moderación.'),
+ invalid:t('Selecione uma nota ou escreva um comentário com um nome válido.','Choose a rating or write a comment with a valid name.','Selecciona una valoración o escribe un comentario con un nombre válido.'),
+ unavailable:t('A comunidade está indisponível no momento. Tente novamente mais tarde.','Community feedback is temporarily unavailable. Try again later.','La comunidad no está disponible en este momento. Inténtalo más tarde.'),
+ rate:t('Muitas tentativas. Tente novamente em uma hora.','Too many attempts. Try again in an hour.','Demasiados intentos. Inténtalo en una hora.')
+};
+---
+<section id="comunidade" class="addon-section addon-feedback" data-addon-feedback={slug} data-feedback-labels={JSON.stringify(messages)}>
+ <h2 class="frame-bar">{t('Avaliações e comentários','Ratings and comments','Valoraciones y comentarios')}</h2>
+ <div class="feedback-columns">
+  <div class="feedback-form-panel">
+   <form data-feedback-form hidden>
+    <fieldset>
+     <legend>{t('Sua avaliação','Your rating','Tu valoración')}</legend>
+     <div class="feedback-stars">
+      {[1,2,3,4,5].map(score=><label>
+       <input type="radio" name="score" value={score} aria-label={t(score+' de 5',score+' out of 5',score+' de 5')} />
+       <span aria-hidden="true">★</span>
+      </label>)}
+     </div>
+    </fieldset>
+    <label>{t('Nome público','Public name','Nombre público')}<input name="name" minlength="2" maxlength="40" autocomplete="nickname" /></label>
+    <label>{t('Comentário','Comment','Comentario')}<textarea name="body" minlength="5" maxlength="1000" rows="4"></textarea></label>
+    <small>{t('Você pode avaliar, comentar ou fazer os dois. Os comentários passam por moderação antes de aparecer.','You can rate, comment or do both. Comments are reviewed before publication.','Puedes valorar, comentar o hacer ambas cosas. Los comentarios se moderan antes de publicarse.')}</small>
+    <button class="button primary" type="submit">{t('Enviar','Submit','Enviar')}</button>
+   </form>
+   <p data-feedback-status role="status">{t('Carregando comunidade…','Loading community feedback…','Cargando la comunidad…')}</p>
+   <noscript><p>{t('Ative o JavaScript para ler e enviar avaliações.','Enable JavaScript to read and submit feedback.','Activa JavaScript para leer y enviar valoraciones.')}</p></noscript>
+  </div>
+  <div class="feedback-results">
+   <p class="feedback-summary" data-feedback-rating></p>
+   <div data-feedback-comments></div>
+  </div>
+ </div>
+</section>

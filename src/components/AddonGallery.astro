@@ -1,0 +1,39 @@
+---
+import galleries from '../data/addon-galleries.json' with {type:'json'};
+import {tr,pick} from '../data/i18n.mjs';
+const {locale,project,publication}=Astro.props;
+const t=tr(locale);
+const shots=galleries[project.slug] || [];
+const video=project.youtube || (project.slug==='camera-plus'?'Q6AEB7Q3Flc':null);
+const videoTitle=t('Showcase de ','Showcase for ','Demostración de ')+project.name;
+---
+<section class="addon-section" id="galeria" aria-labelledby="addon-gallery-title">
+ <header class="frame-bar addon-section-bar">
+  <h2 id="addon-gallery-title">{t('Galeria do addon','Add-on gallery','Galería del complemento')}</h2>
+  <a href={publication+'/gallery'}>{t('Galeria no CurseForge','CurseForge gallery','Galería en CurseForge')} ↗</a>
+ </header>
+ <div class="addon-gallery-grid" data-shot-count={shots.length}>
+  {shots.map(shot=>{
+   const caption=pick(locale,shot.caption);
+   const path='/media/addons/'+project.slug+'/'+shot.key;
+   return <figure class="addon-shot">
+    <a class="addon-shot-preview" href={path+'.webp'} data-gallery data-caption={caption} aria-label={t('Ampliar: ','Enlarge: ','Ampliar: ')+caption}>
+     <img src={path+'-thumb.webp'} width={shot.width} height={shot.height} alt={caption} loading="lazy" decoding="async" />
+    </a>
+    <figcaption>{caption}</figcaption>
+   </figure>;
+  })}
+ </div>
+</section>
+{video&&<section class="addon-section" id="video" aria-labelledby="addon-video-title">
+ <header class="frame-bar addon-section-bar">
+  <h2 id="addon-video-title">Showcase</h2>
+  <a href={'https://www.youtube.com/watch?v='+video}>{t('Abrir no YouTube','Open on YouTube','Abrir en YouTube')} ↗</a>
+ </header>
+ <div class="addon-video">
+  <button type="button" data-addon-video={video} data-video-title={videoTitle}>
+   <img src={'/media/'+project.media+'.webp'} alt="" loading="lazy" />
+   <span class="button primary"><span aria-hidden="true">▶</span> {t('Reproduzir via YouTube','Play via YouTube','Reproducir en YouTube')}</span>
+  </button>
+ </div>
+</section>}
