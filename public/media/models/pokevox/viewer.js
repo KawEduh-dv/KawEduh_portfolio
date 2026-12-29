@@ -32,6 +32,7 @@ const reversePanelU={
  meowth:/^tail_curl$/,
  alakazam:/^mega_(beard|moustache)/,
  dewgong:/^fluke_/,
+ vaporeon:/^fluke_(left|right)$/,
  rhyhorn:/^(female_)?eye_/,
  goldeen:/^(female_)?(caudal_tip|dorsal|pectoral)/,
  seaking:/^(female_)?(caudal_tip|dorsal|pectoral|pelvic)/,
