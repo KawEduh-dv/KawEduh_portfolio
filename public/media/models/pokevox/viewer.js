@@ -378,11 +378,53 @@ for(let i=0;i<db.length;i++)for(const [j,[name]] of db[i][1].entries()){
 cards.sort((a,b)=>a.dataset.id-b.dataset.id||Number(a.dataset.badge==='Fêmea')-Number(b.dataset.badge==='Fêmea'));
 for(const button of document.querySelectorAll('#modes button'))button.onclick=()=>setMode(button.dataset.mode);
 $('#kind').onchange=$('#q').oninput=$('#filter').onchange=filter;
-$('.shiny').onclick=()=>{shiny=1-shiny;$('.shiny').setAttribute('aria-pressed',!!shiny);filter()};
+$('.shiny').onclick=()=>{
+ shiny=1-shiny;$('.shiny').setAttribute('aria-pressed',!!shiny);filter();
+ if(preview&&inViewport(heroCanvas.getBoundingClientRect()))textureEffect(heroCanvas,shiny);
+ const visible=list.filter(card=>inViewport(card.getBoundingClientRect())).slice(0,4);
+ for(const card of visible)textureEffect(card.querySelector('canvas'),shiny,7);
+};
 $('#reset').onclick=()=>{$('#kind').value=$('#q').value=$('#filter').value='';filter()};
 $('#random').onclick=()=>{if(!list.length)$('#reset').click();openModel(list[Math.floor(Math.random()*list.length)])};
 function selectTexture(v){
  variant=v;$('#normal').setAttribute('aria-pressed',!v);$('#alt').setAttribute('aria-pressed',!!v);dirty=true;
+}
+function inViewport(rect){
+ return rect.bottom>0&&rect.top<innerHeight&&rect.right>0&&rect.left<innerWidth;
+}
+function textureEffect(canvas,toShiny,count=14){
+ const host=canvas.parentElement;
+ host.querySelector(':scope > .texture-effect')?.remove();
+ const frame=canvas.getBoundingClientRect(),base=host.getBoundingClientRect();
+ if(!frame.width||!frame.height)return;
+ const originX=frame.left-base.left-host.clientLeft+frame.width/2;
+ const originY=frame.top-base.top-host.clientTop+frame.height/2;
+ const radius=Math.min(frame.width,frame.height)*.47;
+ const burst=document.createElement('span');
+ burst.className='texture-effect';
+ burst.dataset.variant=toShiny?'shiny':'normal';
+ burst.setAttribute('aria-hidden','true');
+ burst.style.cssText='left:'+originX+'px;top:'+originY+'px;--diameter:'+radius*2+'px';
+ const ring=document.createElement('span');ring.className='texture-ring';burst.append(ring);
+ if(!reduceMotion.matches){
+  for(let i=0;i<count;i++){
+   const angle=2*PI*i/count;
+   const distance=radius*(.76+.27*(i%4)/3);
+   const spark=document.createElement('span');spark.className='texture-spark';
+   spark.style.setProperty('--x',Math.cos(angle)*distance+'px');
+   spark.style.setProperty('--y',Math.sin(angle)*distance+'px');
+   spark.style.setProperty('--delay',(i%3)*34+'ms');
+   spark.style.setProperty('--size',Math.max(7,Math.min(18,radius/7))*(i%3===0?1:.66)+'px');
+   burst.append(spark);
+  }
+ }
+ burst.addEventListener('animationend',event=>{if(event.target===burst)burst.remove()});
+ host.append(burst);
+}
+function switchTexture(value){
+ if(value===variant)return;
+ selectTexture(value);
+ if(player)textureEffect(large,value);
 }
 let currentCard,fxTime=0;
 function openModel(card){
@@ -405,6 +447,7 @@ async function loadForm(){
  const request=++revision,last=action.value;
  viewer.dataset.ratingTarget='m'+(current+1)+'-'+form.value;
  viewer.dispatchEvent(new Event('model-selection'));
+ large.parentElement.querySelector(':scope > .texture-effect')?.remove();
  player=null;large.getContext('2d').clearRect(0,0,600,600);
  const m=await getModel(current,+form.value).catch(()=>null);
  if(!m){
@@ -456,7 +499,7 @@ action.onchange=changeAction;form.onchange=()=>{
  if(linked){currentCard=linked;$('#position').textContent=(list.indexOf(linked)+1)+' / '+list.length}
  loadForm();
 };
-$('#normal').onclick=()=>selectTexture(0);$('#alt').onclick=()=>selectTexture(1);
+$('#normal').onclick=()=>switchTexture(0);$('#alt').onclick=()=>switchTexture(1);
 $('#play').onclick=()=>play(!playing);$('#fit').onclick=resetView;
 zoom.oninput=()=>dirty=true;
 function rotate(y,p){yaw=y;pitch=Math.max(-1.5,Math.min(1.5,p));bounds=null;dirty=true}

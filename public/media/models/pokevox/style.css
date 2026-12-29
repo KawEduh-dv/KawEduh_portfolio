@@ -66,3 +66,42 @@ main .community {display:flex;flex-wrap:wrap;align-items:center;justify-content:
 #sugestoes input,#sugestoes textarea {width:100%;margin:4px 0 10px;padding:9px;border:1px solid #64829b;border-radius:5px}
 #sugestoes form {max-width:620px}
 @media(max-width:520px){.bar .slash,.bar > b,.bar .slots {display:none}.back-site {font-size:14px}}
+
+/* The projected model stays interactive beneath the texture-change effect. */
+.texture-effect{
+ position:absolute;z-index:2;width:0;height:0;pointer-events:none;
+ --spark-light:#edfcff;--spark-color:#74edff;
+ animation:texture-fade 180ms ease-out both
+}
+.texture-effect[data-variant=shiny]{--spark-light:#fffbe2;--spark-color:#ffcc55}
+.texture-ring{
+ position:absolute;left:0;top:0;width:var(--diameter);aspect-ratio:1;
+ border:3px solid var(--spark-color);border-radius:50%;
+ box-shadow:0 0 14px var(--spark-color),inset 0 0 9px var(--spark-color);
+ transform:translate(-50%,-50%);opacity:.35
+}
+.texture-spark{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .texture-effect{animation-duration:740ms}
+ .stage:has(> .texture-effect) #large{animation:texture-reveal 290ms ease-out}
+ .texture-ring{animation:texture-ring 540ms cubic-bezier(.19,1,.22,1) both}
+ .texture-spark{
+  display:block;position:absolute;left:0;top:0;width:var(--size);aspect-ratio:1;
+  background:var(--spark-light);
+  clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%);
+  animation:texture-spark 610ms ease-out var(--delay) both
+ }
+ .texture-spark:nth-child(3n){background:var(--spark-color)}
+}
+@keyframes texture-fade{0%{opacity:.5}18%,74%{opacity:1}100%{opacity:0}}
+@keyframes texture-reveal{from{opacity:.6}to{opacity:1}}
+@keyframes texture-ring{
+ from{transform:translate(-50%,-50%) scale(.42);opacity:.76}
+ to{transform:translate(-50%,-50%) scale(1.12);opacity:0}
+}
+@keyframes texture-spark{
+ 0%{transform:translate(-50%,-50%) translate(calc(var(--x)*.32),calc(var(--y)*.32)) scale(.25);opacity:0}
+ 35%{transform:translate(-50%,-50%) translate(calc(var(--x)*.82),calc(var(--y)*.82)) scale(1);opacity:1}
+ 65%{opacity:1}
+ 100%{transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(45deg) scale(.3);opacity:0}
+}
