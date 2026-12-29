@@ -1,0 +1,19 @@
+.admin-main {max-width:960px;padding-block:30px 60px}
+.admin-main h1 {font-size:clamp(2.15rem,5vw,4rem);overflow-wrap:anywhere}
+.admin-main > [role=status]:not(:empty) {margin-top:14px}
+.admin-panel {margin-top:18px;border:2px solid var(--ore-outline);background:var(--panel)}
+.admin-panel > .frame-bar {font-size:clamp(1.25rem,3vw,1.7rem);padding:8px 14px}
+.admin-toolbar {justify-content:space-between;flex-wrap:wrap}
+.admin-toolbar h2 {font-size:inherit}
+.admin-login {display:grid;gap:14px;padding:16px;max-width:480px}
+.admin-login label {display:grid;gap:6px}
+.admin-login button {justify-self:start}
+.admin-filters {display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-bottom:2px solid var(--ore-outline)}
+.admin-filters [aria-pressed=true] {box-shadow:inset 0 -4px var(--ore-primary);background:var(--ore-hover)}
+.admin-comment {padding:14px;border-bottom:1px solid var(--border)}
+.admin-comment h3 {font-size:1.35rem}
+.admin-comment p {white-space:pre-wrap;overflow-wrap:anywhere;margin-block:6px 10px}
+.admin-comment small {color:var(--muted);overflow-wrap:anywhere}
+.admin-empty,.admin-next {margin:14px}
+.admin-confirm form {margin-top:14px}
+.admin-confirm .danger {--control-face:#a12626;--control-hover:#bb3434;--control-down:#812222;--control-text:white;--control-foot:#551515;--control-top:#e37575}

@@ -33,22 +33,16 @@ Cloudflare serves `dist/_headers` as response rules. Pages Functions handle `/ap
 
 ## Moderação de comentários
 
-As notas aparecem após o envio e cada navegador pode atualizar sua nota por addon. Os comentários começam como pendentes. Para moderar, entre no painel Cloudflare, abra **Workers & Pages → D1 → kaweduh-portfolio-community → Console** e execute:
+As notas aparecem após o envio, e cada navegador pode atualizar sua nota por addon. Os comentários entram na fila de pendentes do [painel de moderação](https://kaweduh-portfolio.pages.dev/admin/). Entre com a senha de administrador e use as filas **Pendentes**, **Aprovados** e **Rejeitados**. Ao apagar um comentário, o painel pede confirmação.
 
-```sql
-SELECT id, addon, display_name, body, created_at
-FROM addon_comments
-WHERE status = 'pending'
-ORDER BY id;
+A página pública exibe os 30 comentários aprovados mais recentes. A nota do visitante é independente do comentário. O texto é exibido literalmente, inclusive URLs. A proteção por navegador e o limite de rede reduzem envios repetidos. A sessão do painel expira em oito horas.
+
+Para configurar uma instalação do painel, aplique `db/community-admin.sql` à base de comunidade. Para gerar ou trocar a senha, dê ao script um caminho de arquivo novo fora do repositório e encaminhe o verificador diretamente ao Wrangler:
+
+```powershell
+node scripts/admin-credential.mjs 'C:/caminho-local-fora-do-repositorio/senha-do-painel.txt' | npx wrangler pages secret put ADDON_ADMIN_VERIFIER --project-name kaweduh-portfolio
 ```
 
-Use o ID retornado no lugar de 42. Execute a ação que corresponde à sua decisão.
-
-```sql
-UPDATE addon_comments SET status = 'approved' WHERE id = 42;
-UPDATE addon_comments SET status = 'rejected' WHERE id = 42;
-```
-
-Para excluir um comentário e os dados associados ao envio, execute `DELETE FROM addon_comments WHERE id = 42;`. A página exibe os 30 comentários aprovados mais recentes. O texto é exibido literalmente, inclusive URLs. A proteção por navegador e limite de rede reduz envios repetidos e não autentica a identidade do visitante.
+O arquivo local contém a senha. Guarde-a no seu gerenciador de senhas e remova o arquivo quando terminar. Ao trocar o verificador, as sessões anteriores perdem o acesso.
 
 A base usa o esquema de `db/community.sql`. O secret `COMMUNITY_RATE_SECRET` é configurado no Cloudflare Pages e protege os identificadores de rede temporários.

@@ -1,0 +1,52 @@
+---
+import Brand from '../../components/Brand.astro';
+import '../../styles/site.css';
+import '../../styles/admin.css';
+---
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Moderação | KawEduh</title>
+  <link rel="icon" href="/media/kaweduh-logo.png" type="image/png" />
+  <script is:inline src="/admin/moderation.js" defer></script>
+ </head>
+ <body>
+  <header class="top title-bar"><div class="wrap top-inner"><a class="brand" href="/"><Brand /> KawEduh</a></div></header>
+  <main class="wrap admin-main">
+   <h1>Moderação de comentários</h1>
+   <p role="status" data-admin-status>Verificando sessão…</p>
+   <noscript><p>Ative o JavaScript para entrar no painel.</p></noscript>
+   <section class="admin-panel" data-admin-login hidden aria-labelledby="admin-login-title">
+    <h2 id="admin-login-title" class="frame-bar">Entrar</h2>
+    <form class="admin-login" method="post" data-admin-login-form>
+     <label>Senha de administrador<input type="password" name="password" autocomplete="current-password" maxlength="128" required /></label>
+     <button type="submit" class="button primary">Entrar</button>
+    </form>
+   </section>
+   <section class="admin-panel" data-admin-dashboard hidden aria-labelledby="admin-dashboard-title">
+    <div class="frame-bar admin-toolbar">
+     <h2 id="admin-dashboard-title">Comentários dos addons</h2>
+     <button type="button" class="button" data-admin-logout>Sair</button>
+    </div>
+    <div class="admin-filters" role="group" aria-label="Estado dos comentários">
+     <button class="button" type="button" data-status-filter="pending" aria-pressed="true">Pendentes</button>
+     <button class="button" type="button" data-status-filter="approved" aria-pressed="false">Aprovados</button>
+     <button class="button" type="button" data-status-filter="rejected" aria-pressed="false">Rejeitados</button>
+    </div>
+    <div data-admin-comments></div>
+    <button type="button" class="button admin-next" data-admin-next hidden>Carregar mais</button>
+   </section>
+   <dialog class="dialog admin-confirm" data-admin-confirm aria-labelledby="admin-confirm-title">
+    <h2 id="admin-confirm-title">Apagar comentário?</h2>
+    <p>Essa ação remove o texto e o nome público do comentário de forma permanente.</p>
+    <form method="dialog" class="actions">
+     <button class="button" value="cancel" autofocus>Cancelar</button>
+     <button class="button danger" value="delete">Apagar definitivamente</button>
+    </form>
+   </dialog>
+  </main>
+ </body>
+</html>
