@@ -1,6 +1,7 @@
 ---
 import SupportLinks from './SupportLinks.astro';
 import projects from '../data/projects.json' with {type:'json'};
+import packs from '../data/skin-packs.json' with {type:'json'};
 import {site} from '../data/config.mjs';
 import {tr,pick,href,languageTags,indexOf} from '../data/i18n.mjs';
 import '../styles/home.css';
@@ -60,3 +61,20 @@ const featured=projects.filter(project=>['creative-secrets-catalog','camera-plus
   </article>)}
  </div>
 </section>
+{packs.length>0&&<section class="wrap home-addons home-skins" aria-labelledby="skins-title">
+ <header class="frame-bar">
+  <h2 id="skins-title">{t('Pacotes de skins','Skin packs','Paquetes de skins')}</h2>
+  <a href={link('skins')}>{t('Ver catálogo de skins','Browse skin packs','Ver catálogo de skins')} →</a>
+ </header>
+ <div class="home-addon-grid">
+  {packs.map(pack=><article data-reveal="left">
+   <a class="project-image" href={link('skinPack',pack.slug)} tabindex="-1" aria-hidden="true">
+    <img src={'/media/skins/'+pack.slug+'/cover.webp'} alt="" loading="lazy" />
+   </a>
+   <div>
+    <h3><a href={link('skinPack',pack.slug)}>{pack.name}</a></h3>
+    <p>{pack.skins.length} skins · {t('Modelo','Model','Modelo')} {pack.model} · Minecraft Bedrock</p>
+   </div>
+  </article>)}
+ </div>
+</section>}
