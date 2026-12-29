@@ -69,6 +69,7 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   <div class="footer-grid">
    <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span></span></a>
    <nav aria-label={t('Rodapé','Footer','Pie de página')}>{footer.map(([key,label])=><a href={href(locale,key)}>{label}</a>)}
+    <a href="/admin/">{t('Administração','Admin access','Administración')}</a>
     {(analytics||adActive)&&<button type="button" class="text-button" data-privacy-open>{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</button>}
    </nav>
    <SocialLinks {locale} />
