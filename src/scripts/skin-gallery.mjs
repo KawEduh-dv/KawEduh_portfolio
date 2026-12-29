@@ -1,4 +1,5 @@
 import {model} from './skin-model.mjs';
+import {initSuggestions} from './skin-suggestions.mjs';
 
 function setupRatings(root, currentSkin){
  const labels=JSON.parse(root.dataset.labels);
@@ -68,6 +69,7 @@ function setupRatings(root, currentSkin){
 }
 
 export function initGallery(root){
+ initSuggestions(root.querySelector("[data-skin-suggestion]"));
  const viewer=root.querySelector('#viewer');
  const canvas=root.querySelector('#large');
  const save=root.querySelector('#save');

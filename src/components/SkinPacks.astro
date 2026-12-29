@@ -2,6 +2,7 @@
 import packs from '../data/skin-packs.json' with {type:'json'};
 import {href,tr} from '../data/i18n.mjs';
 import '../styles/anime-rush.css';
+import SkinSuggestions from './SkinSuggestions.astro';
 
 const {locale,pack,title,description}=Astro.props;
 const t=tr(locale);
@@ -47,6 +48,7 @@ const ratings=[
     <h1>{title.split(' ')[0]} <span>{title.split(' ').slice(1).join(' ')}</span></h1>
     <div class="info">{pack.skins.length} skins <i></i> {series.length} {t('animes','anime series','animes')} <i></i> {t('Modelo','Model','Modelo')} {pack.model}</div>
     <a class="primary" href={base+pack.file} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+    <a class="suggestion-jump" href="#sugestoes">{t("Sugerir para a próxima versão","Suggest for the next release","Sugerir para la próxima versión")} ↓</a>
    </div>
    <img id="cover" src={base+'banner.webp'} width="1450" height="620" alt="" />
   </div>
@@ -87,6 +89,7 @@ const ratings=[
    })}
   </div>
  </div>
+ <SkinSuggestions {locale} slug={pack.slug} />
  <div class="rush-footer"><div class="wrap">
   <a href={href(locale,'skins')}>← {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
   <a href="#main">{t('Voltar ao topo','Back to top','Volver arriba')} ↑</a>

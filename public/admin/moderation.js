@@ -49,6 +49,16 @@ function textElement(tag,copy) {
  return element;
 }
 
+function suggestionCard(entry) {
+ const element=document.createElement('article');
+ element.className='admin-comment';
+ const created=new Date(entry.createdAt.replace(' ','T')+'Z');
+ element.append(textElement('h3',entry.character?entry.anime+' / '+entry.character:entry.anime),
+  textElement('small',entry.pack+' · '+date.format(created)));
+ if(entry.notes)element.append(textElement('p',entry.notes));
+ return element;
+}
+
 function card(entry) {
  const element=document.createElement('article');
  element.className='admin-comment';
@@ -99,9 +109,10 @@ async function refresh(append=false,status=selected) {
  selected=status;
  for(const filter of filters) filter.setAttribute('aria-pressed',String(filter.dataset.statusFilter===selected));
  if(!append) list.replaceChildren();
- if(result.entries.length) list.append(...result.entries.map(card));
+ dashboard.querySelector('h2').textContent=status==='suggestions'?'Sugestões de skins':'Comentários dos addons';
+ if(result.entries.length) list.append(...result.entries.map(status==='suggestions'?suggestionCard:card));
  else if(!append){
-  const empty=textElement('p','Nenhum comentário nesta fila.');
+  const empty=textElement('p',status==='suggestions'?'Nenhuma sugestão recebida.':'Nenhum comentário nesta fila.');
   empty.className='admin-empty';
   list.append(empty);
  }

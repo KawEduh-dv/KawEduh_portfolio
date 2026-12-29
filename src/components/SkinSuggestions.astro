@@ -1,0 +1,24 @@
+---
+import {tr} from '../data/i18n.mjs';
+const {locale,slug}=Astro.props;
+const t=tr(locale);
+const copy={
+ sent:t('Sugestão recebida!','Suggestion received!','¡Sugerencia recibida!'),
+ duplicate:t('Essa ideia já foi sugerida.','This idea has already been suggested.','Esta idea ya se ha sugerido.'),
+ rate:t('Limite de envios atingido. Tente novamente mais tarde.','Submission limit reached. Try again later.','Límite de envíos alcanzado. Inténtalo más tarde.'),
+ error:t('Não foi possível enviar agora. Tente de novo.','Could not send your idea. Try again.','No se pudo enviar la idea. Inténtalo de nuevo.')
+};
+---
+<section id="sugestoes" class="wrap rush-suggestions" aria-labelledby="suggestions-title">
+ <h2 id="suggestions-title">{t('Sugestões para a próxima versão','Suggestions for the next release','Sugerencias para la próxima versión')}</h2>
+ <p>{t('Qual anime ou personagem você quer ver no pacote? Para sugerir uma série inteira, deixe o personagem em branco.','Which anime or character would you like in the pack? Leave the character blank to suggest a whole series.','¿Qué anime o personaje quieres ver en el paquete? Deja el personaje en blanco para sugerir una serie completa.')}</p>
+ <form method="post" data-skin-suggestion={slug} data-copy={JSON.stringify(copy)}>
+  <div class="suggestion-fields">
+   <label>{t('Anime','Anime','Anime')}<input name="anime" maxlength="100" required /></label>
+   <label>{t('Personagem (opcional)','Character (optional)','Personaje (opcional)')}<input name="character" maxlength="100" /></label>
+  </div>
+  <label>{t('Detalhes (opcional)','Details (optional)','Detalles (opcional)')}<textarea name="notes" maxlength="350" rows="3" placeholder={t('Ex.: roupa, transformação ou arco','E.g. outfit, transformation or arc','Ej.: atuendo, transformación o arco')}></textarea></label>
+  <button class="primary" type="submit" disabled>{t('Enviar sugestão','Send suggestion','Enviar sugerencia')}</button>
+  <p role="status"></p>
+ </form>
+</section>

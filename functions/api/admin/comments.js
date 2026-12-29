@@ -4,7 +4,7 @@ const encoder = new TextEncoder();
 const cookieName = '__Host-kaweduh-admin';
 const lifetime = 8 * 60 * 60;
 const pageSize = 30;
-const statuses = ['pending','approved','rejected'];
+const statuses = ['pending','approved','rejected','suggestions'];
 const changes = new Map([['approve','approved'],['reject','rejected']]);
 const projectNames = new Map(projects.map(({slug,name})=>[slug,name]));
 const cookieOptions = '; Path=/; Secure; HttpOnly; SameSite=Strict';
@@ -71,6 +71,13 @@ async function list(db,url) {
  const before=url.searchParams.get('before');
  if (!statuses.includes(status) || (before!==null && (!Number.isSafeInteger(Number(before)) || Number(before)<1))) {
   return reply({error:'invalid'},400);
+ }
+ if(status==='suggestions'){
+  const {results}=await db.prepare(
+   'SELECT id,pack,anime,character,notes,created_at AS createdAt FROM skin_suggestions WHERE id<? ORDER BY id DESC LIMIT ?'
+  ).bind(before===null?Number.MAX_SAFE_INTEGER:Number(before),pageSize+1).all();
+  const entries=results.slice(0,pageSize);
+  return reply({entries,next:results.length>pageSize?entries.at(-1).id:null});
  }
  const {results}=await db.prepare(
   'SELECT id,addon,visitor,display_name,body,created_at,status FROM addon_comments WHERE status=? AND id<? ORDER BY id DESC LIMIT ?'

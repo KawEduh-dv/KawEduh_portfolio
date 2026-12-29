@@ -170,3 +170,20 @@ body:has(.rush dialog[open]) {overflow:hidden}
   .side .primary,.side .nav {grid-column:1/-1}
  }
 }
+
+.rush {
+ .suggestion-jump {display:block;width:fit-content;color:var(--paper);margin-top:14px;text-decoration:underline;font-weight:700}
+ .rush-suggestions {padding:clamp(15px,4vw,30px);background:var(--white);border:2px solid var(--ink);box-shadow:4px 4px var(--ink);margin-block:0 44px}
+ .rush-suggestions h2 {max-width:100%;overflow-wrap:anywhere}
+ .rush-suggestions p {margin-block:10px}
+ .rush-suggestions form {display:grid;gap:14px;max-width:760px}
+ .rush-suggestions .suggestion-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .rush-suggestions :is(input,textarea) {border:2px solid var(--ink);background:white;color:var(--ink);font:inherit;min-height:44px;padding:8px;margin-top:4px;box-shadow:none}
+ .rush-suggestions input:focus-visible {outline:3px solid #0071dc;outline-offset:1px}
+ .rush-suggestions .primary {justify-self:start}
+ .rush-suggestions [role=status]:empty {display:none}
+ @media(max-width:600px){
+  .suggestion-jump {margin-inline:auto}
+  .rush-suggestions .suggestion-fields {grid-template-columns:minmax(0,1fr)}
+ }
+}
