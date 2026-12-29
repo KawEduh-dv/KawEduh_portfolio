@@ -4,14 +4,14 @@ import SocialLinks from './SocialLinks.astro';
 import {href,locales,languageNames,languageTags,indexOf,tr} from '../data/i18n.mjs';
 import {site,adsEnabled,publicReleases} from '../data/config.mjs';
 import '../styles/site.css';
-const {locale,pageKey,slug='',title,description,image='/media/editor.webp'}=Astro.props;
+const {locale,pageKey,slug='',title,description,image='/media/bedrock-editor-beta11.webp'}=Astro.props;
 const t=tr(locale);
 const language=languageTags[indexOf(locale)];
 const is404=pageKey==='404';
 const product=pageKey==='product'||pageKey==='download'||pageKey==='releases'||pageKey==='release';
 const nav=[
- ['projects',t('Projetos','Projects','Proyectos')],['product','Bedrock UI Manager'],['docs',t('Documentação','Docs','Documentación')],
- ['pokevox','PokéVox'],['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
+ ['home',t('Início','Home','Inicio')],['projects',t('Addons','Add-ons','Complementos')],['product','Bedrock UI Manager'],['docs',t('Documentação','Docs','Documentación')],
+ ['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
 ];
 const footer=[
  ['contact',t('Contato','Contact','Contacto')],['services',t('Serviços','Services','Servicios')],['support',t('Suporte','Support','Soporte')],
@@ -49,12 +49,9 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
  </head>
  <body>
  <a class="skip" href="#main">{t('Ir para o conteúdo','Skip to content','Ir al contenido')}</a>
- <header class="top"><div class="wrap top-inner">
+ <header class="top"><div class="title-bar"><div class="wrap top-inner">
   <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span><small>{t('Portfólio e ferramentas','Portfolio and tools','Portafolio y herramientas')}</small></span></a>
   <button type="button" class="icon-button menu-toggle" aria-controls="site-nav" aria-expanded="false" data-menu>{t('Menu','Menu','Menú')}<span aria-hidden="true">☰</span></button>
-  <nav id="site-nav" class="top-nav" aria-label={t('Navegação principal','Main navigation','Navegación principal')}>
-   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')||(key==='pokevox'&&pageKey.startsWith('pokevox'))?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
-  </nav>
   <div class="top-actions">
    <details class="languages"><summary class="icon-button" aria-label={languageCode + ' · ' + t('Escolher idioma','Choose language','Elegir idioma')}>{languageCode} <span aria-hidden="true">⌄</span></summary>
     <ul>{locales.map((code,i)=><li><a lang={languageTags[i]} hreflang={languageTags[i]} data-language={languageTags[i]} aria-current={locale===code?'true':undefined} href={href(code,is404?'home':pageKey,slug)}>{languageNames[i]}</a></li>)}</ul>
@@ -62,7 +59,11 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
    <button type="button" class="icon-button theme" data-theme aria-label={t('Tema claro','Light theme','Tema claro')} aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/></svg></button>
    <a class="button primary top-cta" href={href(locale,'download')}>{cta} <span aria-hidden="true">↗</span></a>
   </div>
- </div></header>
+ </div></div>
+  <nav id="site-nav" class="wrap top-nav" aria-label={t('Navegação principal','Main navigation','Navegación principal')}>
+   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
+  </nav>
+ </header>
  <main id="main" tabindex="-1"><slot /></main>
  <footer class="footer"><div class="wrap">
   <div class="footer-grid">

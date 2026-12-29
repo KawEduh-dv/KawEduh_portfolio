@@ -1,6 +1,5 @@
 ---
 import Page from '../components/Page.astro';
-import PokeVox from '../components/PokeVox.astro';
 import {allRoutes} from '../data/routes.mjs';
 import {locales} from '../data/i18n.mjs';
 export function getStaticPaths(){
@@ -9,4 +8,4 @@ export function getStaticPaths(){
  return [...pages,...errors];
 }
 ---
-{Astro.props.pageKey.startsWith('pokevox')?<PokeVox {...Astro.props} />:<Page {...Astro.props} />}
+<Page {...Astro.props} />

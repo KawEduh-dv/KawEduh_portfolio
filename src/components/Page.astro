@@ -24,7 +24,8 @@ const githubRelease=(url)=>url.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+\/rel
 const date=new Intl.DateTimeFormat(languageTags[indexOf(locale)],{dateStyle:'long',timeZone:'UTC'});
 const launchDate=date.format(new Date(manifest.publicFrom+'T12:00:00Z'));
 const isBeforeLaunch=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())<manifest.publicFrom;
-const media={editor:[1439,910],split:[1439,910],'creative-secrets-catalog':[960,540],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
+const media={editor:[1600,1000],split:[1600,1000],'creative-secrets-catalog':[960,540],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
+const managerShots={editor:'bedrock-editor-beta11',split:'bedrock-split-beta11'};
 const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
 const headings={
@@ -55,7 +56,7 @@ const unavailable=t('O arquivo público ainda não está disponível.','The publ
 const stable=t('Estável','Stable','Estable');
 const downloadLabel=t('Baixar','Download','Descargar');
 const imageLabel=t('Ampliar captura','Enlarge screenshot','Ampliar captura');
-const captions=[t('Editor visual com o projeto de demonstração Trail Atlas.','Visual editor with the Trail Atlas example project.','Editor visual con el proyecto de demostración Trail Atlas.'),t('Vista dividida com prévia e JSON do mesmo controle.','Split view with the preview and JSON for the same control.','Vista dividida con vista previa y JSON del mismo control.')];
+const captions=[t('Editor visual da beta 11 com o projeto Trail Atlas.','Beta 11 visual editor with the Trail Atlas project.','Editor visual de la beta 11 con el proyecto Trail Atlas.'),t('Vista dividida da beta 11 com o JSON e a prévia do Trail Atlas.','Beta 11 split view with the Trail Atlas JSON and preview.','Vista dividida de la beta 11 con el JSON y la vista previa de Trail Atlas.')];
 const format=(bytes)=>new Intl.NumberFormat(languageTags[indexOf(locale)],{style:'unit',unit:'megabyte',maximumFractionDigits:1}).format(bytes/1e6);
 const signatures={
  signed:t('Com assinatura digital','Digitally signed','Con firma digital'),
@@ -121,10 +122,10 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
   <div class="reading"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div><AdSlot {locale} position="case"/>
  </>}
  {pageKey==='product'&&<>
-  <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot('editor')} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot('editor')} width={media.editor[0]} height={media.editor[1]} alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
+  <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot(managerShots.editor)} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot(managerShots.editor)} width={media.editor[0]} height={media.editor[1]} alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
   <aside class="fact-panel"><h2>{t('Plataformas','Platforms','Plataformas')}</h2><p>{releases.length?releases[0].version:isBeforeLaunch?before:unavailable}</p><p>{releases.length?platformNames(releases):"Windows x64 · Microsoft Edge WebView2"}</p><div class="actions"><a class="button primary" href={link('download')}>{t('Disponibilidade','Availability','Disponibilidad')} →</a><a class="button" href={link('releases')}>{headings.releases[0]}</a></div></aside></div>
   <section class="product-work"><h2>{t('Fluxos em desenvolvimento','Workflows in development','Flujos en desarrollo')}</h2><div class="feature-list">{features.map(item=><div><h3>{get(item.title)}</h3><p>{get(item.body)}</p></div>)}</div></section>
-  <figure class="frame secondary-frame"><a href={shot('split')} data-gallery data-caption={captions[1]} aria-label={imageLabel}><img src={shot('split')} width={media.split[0]} height={media.split[1]} alt={captions[1]} loading="lazy" /></a><figcaption>{captions[1]}</figcaption></figure>
+  <figure class="frame secondary-frame"><a href={shot(managerShots.split)} data-gallery data-caption={captions[1]} aria-label={imageLabel}><img src={shot(managerShots.split)} width={media.split[0]} height={media.split[1]} alt={captions[1]} loading="lazy" /></a><figcaption>{captions[1]}</figcaption></figure>
   <div class="reading"><h2>{t('Compatibilidade e limites','Compatibility and limitations','Compatibilidad y límites')}</h2><p>{t('A prévia é uma aproximação de JSON UI. Compare cada tela no jogo, especialmente fontes, bindings, layouts nativos e Ore UI. Alguns fluxos exigem packs de desenvolvimento instrumentados.','The preview approximates JSON UI. Compare each screen in-game, especially fonts, bindings, native layouts and Ore UI. Some workflows require instrumented development packs.','La vista previa aproxima JSON UI. Compara cada pantalla en el juego, en particular fuentes, bindings, diseños nativos y Ore UI. Algunos flujos requieren paquetes de desarrollo instrumentados.')}</p><a href={link('docs')}>{headings.docs[0]} →</a></div>
  </>}
  {(pageKey==='download'||pageKey==='releases'||pageKey==='release')&&<>
@@ -136,12 +137,18 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
     <h2>{pageKey==='release'?t('Arquivos por plataforma','Files by platform','Archivos por plataforma'):<a href={link('release',version)}>{version}</a>}</h2>
     {items[0].channel==='beta'&&<p>{t('Versão de teste. Use cópias dos seus projetos.','Test release. Use copies of your projects.','Versión de prueba. Usa copias de tus proyectos.')}</p>}
     {githubRelease(items[0].url)&&<a href={githubRelease(items[0].url)}>{t('Release oficial no GitHub','Official release on GitHub','Versión oficial en GitHub')} ↗</a>}
-    <div class="release-assets">{items.map(item=><article class="availability">
-     <h3>{platformLabel(item)}</h3>
-     <p>{typeLabels[item.kind]} · {format(item.bytes)}</p><p>{get(item.requirements)}</p><p>{get(item.notes)}</p>
-     {signatures[item.signature]&&<p>{signatures[item.signature]}</p>}
-     <p>SHA-256 <code class="hash">{item.sha256}</code></p>
-     <a class="button primary" href={item.url} data-metrics-download={item.version}>{downloadLabel} {platformLabel(item)}</a>
+    <div class="release-assets platform-list">{items.map(item=><article class="platform-row">
+     <div class="platform-header">
+      <div><h3>{platformLabel(item)}</h3><p>{typeLabels[item.kind]} · {format(item.bytes)}</p></div>
+      <a class="button primary" href={item.url} data-metrics-download={item.version}>{downloadLabel} {platformLabel(item)} <span aria-hidden="true">↓</span></a>
+     </div>
+     <details class="platform-details">
+      <summary>{t('Requisitos e SHA-256','Requirements and SHA-256','Requisitos y SHA-256')}</summary>
+      <p>{get(item.requirements)}</p>
+      {get(item.notes)!==get(item.requirements)&&<p>{get(item.notes)}</p>}
+      {signatures[item.signature]&&<p>{signatures[item.signature]}</p>}
+      <p>SHA-256 <code class="hash">{item.sha256}</code></p>
+     </details>
     </article>)}</div>
    </section>)}
    {pageKey==='download'&&groups.size>1&&<a class="button" href={link('releases')}>{headings.releases[0]} →</a>}
