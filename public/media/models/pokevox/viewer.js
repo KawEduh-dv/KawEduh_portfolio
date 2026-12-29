@@ -26,7 +26,6 @@ const planarUV={
 };
 // Correções locais por peça. Os nomes incluem a forma quando o modelo difere.
 const reversePanelU={
- charizard:/^mega_y_wing_tip/,
  raticate:/^female_eye_/,
  pikachu:/^gmax_(ear_|tail_bolt)/,
  raichu:/^mega_[xy]_tail_/,
