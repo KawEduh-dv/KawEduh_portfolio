@@ -171,7 +171,7 @@ test('project details, searches and sections follow the selected language',async
   await expect(page).toHaveURL(/\/es\/proyectos\/creative-secrets-catalog\/\?ref=qa#main$/);
   await expect(page.getByRole('heading',{name:'El problema'})).toBeVisible();
   const cover=page.getByRole('img',{name:'Creative Secrets Catalog'});
-  await expect.poll(()=>cover.evaluate(img=>img.naturalWidth)).toBe(960);
+  await expect.poll(()=>cover.evaluate(img=>img.naturalWidth)).toBe(1440);
   await expect(page.getByRole('link',{name:/Archivos en CurseForge/})).toHaveAttribute('href','https://www.curseforge.com/minecraft-bedrock/addons/creative-secrets-catalog/files');
   await expect(page.locator('main').getByRole('link',{name:/MCPEDL/})).toHaveAttribute('href','https://mcpedl.com/creative-secrets-catalog/');
   await page.locator('.languages summary').click();

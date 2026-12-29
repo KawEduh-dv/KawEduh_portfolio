@@ -24,7 +24,7 @@ const githubRelease=(url)=>url.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+\/rel
 const date=new Intl.DateTimeFormat(languageTags[indexOf(locale)],{dateStyle:'long',timeZone:'UTC'});
 const launchDate=date.format(new Date(manifest.publicFrom+'T12:00:00Z'));
 const isBeforeLaunch=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date())<manifest.publicFrom;
-const media={editor:[1600,1000],split:[1600,1000],'creative-secrets-catalog':[960,540],'camera-plus':[520,245],'secret-passages':[960,540],'kaweduh-pc':[960,536],'npc-studio-maker':[960,540],'universal-camo-blocks':[960,250]};
+const media={editor:[1600,1000],split:[1600,1000],'creative-secrets-catalog':[1440,810],'camera-plus':[520,245],'secret-passages':[1440,810],'kaweduh-pc':[1440,810],'npc-studio-maker':[1440,810],'universal-camo-blocks':[1440,810]};
 const managerShots={editor:'bedrock-editor-beta11',split:'bedrock-split-beta11'};
 const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
