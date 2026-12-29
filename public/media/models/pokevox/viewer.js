@@ -38,7 +38,7 @@ const reversePanelU={
  seaking:/^(female_)?(caudal_tip|dorsal|pectoral|pelvic)/,
  gyarados:/^mega_(tail_fin|cheek_fin|pelvic|rear_sail|sail|spine)/,
  aerodactyl:/^wing/,
- dragonite:/^(mega_(back_|crown_))?wing/,
+ dragonite:/^(?:mega_back_)?wing/,
  meganium:/^mega_antenna_/
 };
 function adjustMapping(o,c,b,species){
