@@ -1,4 +1,4 @@
-import {pbkdf2Sync,randomBytes} from 'node:crypto';
+import {createHmac,randomBytes} from 'node:crypto';
 import {writeFileSync} from 'node:fs';
 import {resolve,relative,isAbsolute} from 'node:path';
 
@@ -11,6 +11,6 @@ if (!isAbsolute(inside) && !inside.startsWith('..'+(process.platform==='win32'?'
 }
 const password=randomBytes(32).toString('base64url');
 const salt=randomBytes(16);
-const verifier=pbkdf2Sync(password,salt,600000,32,'sha256');
+const verifier=createHmac('sha256',salt).update(password).digest();
 writeFileSync(destination,password+'\n',{flag:'wx',mode:0o600});
 process.stdout.write(salt.toString('hex')+':'+verifier.toString('hex'));
