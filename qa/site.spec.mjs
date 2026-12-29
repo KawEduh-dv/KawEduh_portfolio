@@ -47,12 +47,13 @@ test('catalog, search, filters, localized URLs and menu focus',async({page})=>{
 });
 test('gallery, contrast toggle, free release state and browser-only tools',async({page})=>{
  await page.goto('/bedrock-ui-manager/');
- const launcher=page.getByRole('link',{name:'Ampliar captura'}).first();
+ const captures=page.getByRole('link',{name:'Ampliar captura'});
+ const launcher=captures.first();
  await launcher.focus();await page.keyboard.press('Enter');
  const dialog=page.getByRole('dialog');
  await expect(dialog).toBeVisible();
  await page.keyboard.press('ArrowRight');
- await expect(dialog.locator('img')).toHaveAttribute('src',/split\.webp/);
+ await expect(dialog.locator('img')).toHaveAttribute('src',await captures.nth(1).evaluate(anchor=>anchor.href));
  await page.keyboard.press('Escape');await expect(launcher).toBeFocused();
  await page.getByRole('button',{name:'Tema claro'}).click();
  await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme','light');
