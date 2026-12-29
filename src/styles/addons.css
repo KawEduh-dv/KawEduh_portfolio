@@ -31,6 +31,17 @@
  font-size:.85rem;
 }
 
+.addon-rating {
+ display:flex;
+ align-items:center;
+ gap:6px;
+ font-size:.88rem;
+ margin-bottom:6px;
+}
+.addon-rating span:first-child {color:#ffcb59;font-size:1.15rem;line-height:1}
+.addon-rating:has(span:first-child:not([hidden])) {color:var(--text)}
+:root[data-theme=light] .addon-rating span:first-child {color:#8c5700}
+
 .addon-tile-copy h2 {
  margin:6px 0 8px;
  font-size:clamp(1.35rem,3vw,1.85rem);

@@ -8,6 +8,7 @@ import SkinPacks from './SkinPacks.astro';
 import packs from '../data/skin-packs.json' with {type:'json'};
 import AddonGallery from './AddonGallery.astro';
 import AddonFeedback from './AddonFeedback.astro';
+import AddonRating from './AddonRating.astro';
 import '../styles/addons.css';
 import projects from '../data/projects.json' with { type: 'json' };
 import docs from '../data/docs.json' with { type: 'json' };
@@ -96,6 +97,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
     <div class="addon-tile-copy">
      <p class="addon-category">{item.cats.map(c=>get(categories[c])).join(' · ')}</p>
      <h2><a href={link('project',item.slug)}>{item.name}</a></h2>
+     <AddonRating {locale} slug={item.slug} />
      <p>{get(item.descr)}</p>
     </div>
     <div class="addon-tile-actions">

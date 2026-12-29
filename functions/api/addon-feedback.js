@@ -10,8 +10,20 @@ export async function onRequest({request,env}) {
  const reply = (result,status=200,extra={}) => Response.json(result,{status,headers:{...headers,...extra}});
  const url = new URL(request.url);
  const addon = url.searchParams.get('addon');
- if (!addons.has(addon)) return reply({error:'addon'},404);
  const db = env.COMMUNITY;
+ if (request.method==='GET' && url.searchParams.get('summary')==='ratings') {
+  if (!db) return reply({error:'unavailable'},503);
+  try {
+   const {results}=await db.prepare(
+    'SELECT addon, COUNT(*) AS count, AVG(score) AS average FROM addon_ratings GROUP BY addon'
+   ).all();
+   const ratings=Object.fromEntries(results.filter(row=>addons.has(row.addon)).map(({addon,count,average})=>[addon,{count,average}]));
+   return reply({ratings});
+  } catch {
+   return reply({error:'unavailable'},503);
+  }
+ }
+ if (!addons.has(addon)) return reply({error:'addon'},404);
  if (!db) return reply({error:'unavailable'},503);
  const rawCookie = request.headers.get('Cookie')?.split(';').map(item=>item.trim()).find(item=>item.startsWith(cookieName+'='))?.slice(cookieName.length+1);
  const visitor = visitorPattern.test(rawCookie || '') ? rawCookie : null;

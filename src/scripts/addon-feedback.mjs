@@ -1,4 +1,31 @@
 const root = document.querySelector('[data-addon-feedback]');
+const cards = document.querySelectorAll('[data-addon-rating]');
+const number = new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:1});
+
+function ratingText(rating,labels){
+ if(!rating?.count) return labels.empty;
+ return number.format(rating.average)+'/5 · '+number.format(rating.count)+' '+(rating.count===1?labels.vote:labels.votes);
+}
+
+async function loadCardRatings(){
+ try {
+  const response=await fetch('/api/addon-feedback?summary=ratings',{credentials:'omit'});
+  if(!response.ok) throw new Error();
+  const {ratings}=await response.json();
+  for(const card of cards){
+   const rating=ratings[card.dataset.addonRating];
+   card.firstElementChild.hidden=!rating?.count;
+   card.lastElementChild.textContent=ratingText(rating,{...card.dataset,empty:card.dataset.emptyLabel});
+  }
+ } catch {
+  for(const card of cards) card.lastElementChild.textContent=card.dataset.error;
+ }
+}
+
+if(cards.length){
+ loadCardRatings();
+ window.addEventListener('pageshow',event=>{if(event.persisted) loadCardRatings();});
+}
 
 if (root) {
  const labels = JSON.parse(root.dataset.feedbackLabels);
@@ -8,7 +35,6 @@ if (root) {
  const summary = root.querySelector('[data-feedback-rating]');
  const comments = root.querySelector('[data-feedback-comments]');
  const submit = form.querySelector('button');
- const number = new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:1});
  const date = new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:'medium',timeZone:'UTC'});
 
  function paragraph(text) {
@@ -21,9 +47,7 @@ if (root) {
   const response = await fetch(endpoint);
   if (!response.ok) throw new Error('unavailable');
   const {rating,comments:items} = await response.json();
-  summary.textContent = rating.count
-   ? '★ '+number.format(rating.average)+'/5 · '+number.format(rating.count)+' '+(rating.count===1 ? labels.vote : labels.votes)
-   : labels.empty;
+  summary.textContent = (rating.count?'★ ':'')+ratingText(rating,labels);
   if (rating.own) form.querySelector('[value="'+rating.own+'"]').checked = true;
   const rows = items.map(item=>{
    const card = document.createElement('article');

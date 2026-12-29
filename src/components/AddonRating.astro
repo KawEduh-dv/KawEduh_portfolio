@@ -1,0 +1,13 @@
+---
+import {tr} from '../data/i18n.mjs';
+const {locale,slug}=Astro.props;
+const t=tr(locale);
+---
+<p class="addon-rating" data-addon-rating={slug}
+ data-empty-label={t('Sem avaliações','No ratings yet','Sin valoraciones')}
+ data-vote={t('avaliação','rating','valoración')}
+ data-votes={t('avaliações','ratings','valoraciones')}
+ data-error={t('Nota indisponível','Rating unavailable','Nota no disponible')}>
+ <span aria-hidden="true" hidden>★</span>
+ <span>{t('Carregando avaliações…','Loading ratings…','Cargando valoraciones…')}</span>
+</p>
