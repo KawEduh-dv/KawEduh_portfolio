@@ -2,20 +2,38 @@ import packs from '../../src/data/skin-packs.json' with {type:'json'};
 import models from '../../src/data/model-packs.json' with {type:'json'};
 import {readSubmission,networkKey} from '../feedback-utils.mjs';
 
-const packIds=new Set([...packs,...models].map(({slug})=>slug));
+const skinPackIds=new Set(packs.map(({slug})=>slug));
 const modelIds=new Set(models.map(({slug})=>slug));
 const reply=(data,status,extra={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...extra}});
 const tidy=value=>value.normalize('NFKC').trim().replace(/\s+/gu,' ');
 const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
+async function listUpcoming(db,pack,before){
+ if(!skinPackIds.has(pack))return reply({error:'pack'},404);
+ if(!db)return reply({error:'unavailable'},503);
+ if(before!==null&&(!/^[1-9][0-9]*$/.test(before)||!Number.isSafeInteger(Number(before))))return reply({error:'invalid'},400);
+ const limit=24;
+ try{
+  const {results}=await db.prepare(
+   "SELECT s.id,s.anime,s.character FROM skin_suggestions s JOIN skin_suggestion_progress p ON s.id=p.suggestion_id "+
+   "WHERE s.pack=? AND p.status='accepted' AND s.id<? ORDER BY s.id DESC LIMIT ?"
+  ).bind(pack,before===null?Number.MAX_SAFE_INTEGER:Number(before),limit+1).all();
+  const entries=results.slice(0,limit);
+  return reply({entries,next:results.length>limit?entries.at(-1).id:null},200);
+ }catch{
+  return reply({error:'unavailable'},503);
+ }
+}
+
 export async function onRequest({request,env}){
  const url=new URL(request.url);
- if(request.method!=='POST')return reply({error:'method'},405,{Allow:'POST'});
+ const pack=url.searchParams.get('pack');
+ if(request.method==='GET')return listUpcoming(env.COMMUNITY,pack,url.searchParams.get('before'));
+ if(request.method!=='POST')return reply({error:'method'},405,{Allow:'GET, POST'});
  if(request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0]!=='application/json'){
   return reply({error:'origin'},403);
  }
- const pack=url.searchParams.get('pack');
- if(!packIds.has(pack))return reply({error:'pack'},404);
+ if(!skinPackIds.has(pack)&&!modelIds.has(pack))return reply({error:'pack'},404);
  const db=env.COMMUNITY;
  const secret=env.COMMUNITY_RATE_SECRET;
  if(!db||!secret)return reply({error:'unavailable'},503);

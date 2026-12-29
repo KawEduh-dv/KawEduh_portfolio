@@ -1,11 +1,13 @@
 import projects from '../../../src/data/projects.json' with {type:'json'};
 
+import skinPacks from '../../../src/data/skin-packs.json' with {type:'json'};
 import modelPacks from '../../../src/data/model-packs.json' with {type:'json'};
 
 const encoder = new TextEncoder();
 const cookieName = '__Host-kaweduh-admin';
 const lifetime = 8 * 60 * 60;
 const pageSize = 30;
+const skinPackIds=new Set(skinPacks.map(({slug})=>slug));
 const modelIds=modelPacks.map(({slug})=>slug);
 const suggestionQueues=new Map([['suggestions',['new','seen']],['model-requests',['new','seen']],['future-skins',['accepted']],['ready-skins',['ready']]]);
 const statuses = ['pending','approved','rejected',...suggestionQueues.keys()];
@@ -77,6 +79,9 @@ async function list(db,url) {
   return reply({error:'invalid'},400);
  }
  if(suggestionQueues.has(status)){
+  const pack=url.searchParams.get('pack');
+  if(pack!==null&&(status==='model-requests'||!skinPackIds.has(pack)))return reply({error:'invalid'},400);
+  const packFilter=pack===null?'':' AND s.pack=?';
   const modelFilter=status==='model-requests'?'IN':'NOT IN';
   const placeholders=modelIds.map(()=>'?').join(',');
   const states=suggestionQueues.get(status);
@@ -84,8 +89,8 @@ async function list(db,url) {
   const {results}=await db.prepare(
    "SELECT s.id,s.pack,s.anime,s.character,s.notes,s.created_at AS createdAt,COALESCE(p.status,'new') AS status "+
    'FROM skin_suggestions s LEFT JOIN skin_suggestion_progress p ON p.suggestion_id=s.id WHERE s.pack '+modelFilter+
-   " ("+placeholders+") AND COALESCE(p.status,'new') IN ("+statePlaceholders+") AND s.id<? ORDER BY s.id DESC LIMIT ?"
-  ).bind(...modelIds,...states,before===null?Number.MAX_SAFE_INTEGER:Number(before),pageSize+1).all();
+   " ("+placeholders+") AND COALESCE(p.status,'new') IN ("+statePlaceholders+")"+packFilter+" AND s.id<? ORDER BY s.id DESC LIMIT ?"
+  ).bind(...modelIds,...states,...(pack===null?[]:[pack]),before===null?Number.MAX_SAFE_INTEGER:Number(before),pageSize+1).all();
   const entries=results.slice(0,pageSize);
   return reply({entries,next:results.length>pageSize?entries.at(-1).id:null});
  }

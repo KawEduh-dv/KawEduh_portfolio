@@ -1,4 +1,5 @@
 ---
+import packs from '../../data/skin-packs.json';
 import Brand from '../../components/Brand.astro';
 import '../../styles/site.css';
 import '../../styles/admin.css';
@@ -11,12 +12,12 @@ import '../../styles/admin.css';
   <meta name="robots" content="noindex, nofollow" />
   <title>Moderação | KawEduh</title>
   <link rel="icon" href="/media/kaweduh-logo.png" type="image/png" />
-  <script is:inline src="/admin/moderation.js" defer></script>
+  <script>import "../../scripts/admin-moderation.mjs";</script>
  </head>
  <body>
   <header class="top title-bar"><div class="wrap top-inner"><a class="brand" href="/"><Brand /> KawEduh</a></div></header>
   <main class="wrap admin-main">
-   <h1>Moderação de comentários</h1>
+   <h1>Painel de moderação</h1>
    <p role="status" data-admin-status>Verificando sessão…</p>
    <noscript><p>Ative o JavaScript para entrar no painel.</p></noscript>
    <section class="admin-panel" data-admin-login hidden aria-labelledby="admin-login-title">
@@ -31,7 +32,7 @@ import '../../styles/admin.css';
      <h2 id="admin-dashboard-title">Comentários dos addons</h2>
      <button type="button" class="button" data-admin-logout>Sair</button>
     </div>
-    <div class="admin-filters" role="group" aria-label="Estado dos comentários">
+    <div class="admin-filters" role="group" aria-label="Filas de moderação">
      <button class="button" type="button" data-status-filter="suggestions" aria-pressed="false">Sugestões de skins</button>
      <button class="button" type="button" data-status-filter="model-requests" aria-pressed="false">Pedidos de modelos</button>
      <button class="button" type="button" data-status-filter="future-skins" aria-pressed="false">Futuras skins</button>
@@ -40,6 +41,12 @@ import '../../styles/admin.css';
      <button class="button" type="button" data-status-filter="approved" aria-pressed="false">Aprovados</button>
      <button class="button" type="button" data-status-filter="rejected" aria-pressed="false">Rejeitados</button>
     </div>
+    <label class="admin-pack-filter" data-admin-pack-filter hidden>Pacote de skins
+     <select data-admin-pack>
+      <option value="">Todos os pacotes</option>
+      {packs.map(({slug,name})=><option value={slug}>{name}</option>)}
+     </select>
+    </label>
     <div data-admin-comments></div>
     <button type="button" class="button admin-next" data-admin-next hidden>Carregar mais</button>
    </section>

@@ -6,7 +6,9 @@ const copy={
  sent:t('Sugestão recebida!','Suggestion received!','¡Sugerencia recibida!'),
  duplicate:t('Essa ideia já foi sugerida.','This idea has already been suggested.','Esta idea ya se ha sugerido.'),
  rate:t('Limite de envios atingido. Tente novamente mais tarde.','Submission limit reached. Try again later.','Límite de envíos alcanzado. Inténtalo más tarde.'),
- error:t('Não foi possível enviar agora. Tente de novo.','Could not send your idea. Try again.','No se pudo enviar la idea. Inténtalo de nuevo.')
+ error:t('Não foi possível enviar agora. Tente de novo.','Could not send your idea. Try again.','No se pudo enviar la idea. Inténtalo de nuevo.'),
+ upcomingEmpty:t('Ainda não há skins aprovadas para este pacote.','No skins have been approved for this pack yet.','Todavía no hay skins aprobadas para este paquete.'),
+ upcomingError:t('A lista está indisponível no momento.','The list is currently unavailable.','La lista no está disponible en este momento.')
 };
 ---
 <section id="sugestoes" class="wrap rush-suggestions" aria-labelledby="suggestions-title">
@@ -21,4 +23,10 @@ const copy={
   <button class="primary" type="submit" disabled>{models?'Enviar pedido':t('Enviar sugestão','Send suggestion','Enviar sugerencia')}</button>
   <p role="status"></p>
  </form>
+ {!models&&<div class="rush-upcoming" data-upcoming>
+  <h3>{t('Futuras skins aprovadas','Approved upcoming skins','Próximas skins aprobadas')}</h3>
+  <p role="status">{t('Carregando lista…','Loading list…','Cargando lista…')}</p>
+  <ul hidden></ul>
+  <button class="primary" type="button" hidden>{t('Ver mais','Show more','Ver más')}</button>
+ </div>}
 </section>

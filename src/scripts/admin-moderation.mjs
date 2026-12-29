@@ -3,6 +3,10 @@ const statusLine=document.querySelector('[data-admin-status]');
 const loginPanel=document.querySelector('[data-admin-login]');
 const loginForm=document.querySelector('[data-admin-login-form]');
 const dashboard=document.querySelector('[data-admin-dashboard]');
+const packFilter=document.querySelector('[data-admin-pack-filter]');
+const packSelect=document.querySelector('[data-admin-pack]');
+const skinQueues=new Set(['suggestions','future-skins','ready-skins']);
+let selectedPack='';
 const list=document.querySelector('[data-admin-comments]');
 const filters=[...document.querySelectorAll('[data-status-filter]')];
 const loadMore=document.querySelector('[data-admin-next]');
@@ -54,28 +58,29 @@ function suggestionCard(entry) {
  element.className='admin-comment';
  const created=new Date(entry.createdAt.replace(' ','T')+'Z');
  element.append(textElement('h3',entry.character?entry.anime+' / '+entry.character:entry.anime),
-  textElement('small',entry.pack+' · '+date.format(created)));
+  textElement('small',([...packSelect.options].find(option=>option.value===entry.pack)?.textContent||entry.pack)+' · '+date.format(created)));
  if(entry.notes)element.append(textElement('p',entry.notes));
- const labels={new:'Nova',seen:'Vista',accepted:'Aceita',ready:'Pronta'};
+ const labels={new:'Nova',seen:'Vista',accepted:'Aprovada para o pacote',ready:'Feita'};
  element.append(textElement('p',labels[entry.status]));
  const controls=document.createElement('div');
  controls.className='actions';
  const options={
-  new:[['seen','Marcar como visto'],['accepted','Aceitar para o futuro'],['ready','Marcar como pronto']],
-  seen:[['new','Marcar como não visto'],['accepted','Aceitar para o futuro'],['ready','Marcar como pronto']],
-  accepted:[['seen','Voltar para sugestões'],['ready','Marcar como pronto']],
+  new:[['seen','Marcar como visto'],['accepted','Aprovar para futuras skins'],['ready','Marcar como feita']],
+  seen:[['new','Marcar como não visto'],['accepted','Aprovar para futuras skins'],['ready','Marcar como feita']],
+  accepted:[['seen','Voltar para sugestões'],['ready','Marcar como feita']],
   ready:[['accepted','Voltar para futuras skins'],['seen','Voltar para sugestões']]
  };
  for(const [status,label] of options[entry.status]){
   if(selected==='model-requests'&&status!=='seen'&&status!=='new')continue;
   const button=textElement('button',label);
   button.type='button';
-  button.className='button';
+  button.className=status==='accepted'&&entry.status!=='ready'?'button primary':'button';
   button.addEventListener('click',()=>perform(async ()=>{
    const result=await send(endpoint,{action:'suggestion-progress',id:entry.id,from:entry.status,status});
    if(result.error==='session')return loggedOut('Sua sessão expirou. Entre novamente.',true);
    if(result.ok||result.error==='changed'){
-    if(await refresh())statusLine.textContent=result.ok?'Status atualizado.':errors.changed;
+    const messages={new:'Sugestão marcada como nova.',seen:'Sugestão movida para a fila de vistas.',accepted:'Sugestão adicionada à lista do pacote.',ready:'Skin marcada como feita e arquivada.'};
+    if(await refresh())statusLine.textContent=result.ok?messages[status]:errors.changed;
     requestAnimationFrame(()=>filters.find(filter=>filter.dataset.statusFilter===selected)?.focus());
    }else statusLine.textContent=errors[result.error]||errors.unavailable;
   }));
@@ -120,8 +125,9 @@ function card(entry) {
  return element;
 }
 
-async function refresh(append=false,status=selected) {
+async function refresh(append=false,status=selected,pack=selectedPack) {
  const query=new URLSearchParams({status});
+ if(skinQueues.has(status)&&pack)query.set('pack',pack);
  if(append&&next) query.set('before',next);
  const result=await send(endpoint+'?'+query);
  if(result.error==='session') {
@@ -133,6 +139,9 @@ async function refresh(append=false,status=selected) {
   return false;
  }
  selected=status;
+ selectedPack=pack;
+ packSelect.value=selectedPack;
+ packFilter.hidden=!skinQueues.has(status);
  for(const filter of filters) filter.setAttribute('aria-pressed',String(filter.dataset.statusFilter===selected));
  if(!append) list.replaceChildren();
  const titles={suggestions:'Sugestões de skins','model-requests':'Pedidos de modelos','future-skins':'Futuras skins','ready-skins':'Skins prontas'};
@@ -140,7 +149,7 @@ async function refresh(append=false,status=selected) {
  dashboard.querySelector('h2').textContent=titles[status]||'Comentários dos addons';
  if(result.entries.length) list.append(...result.entries.map(isSuggestion?suggestionCard:card));
  else if(!append){
-  const empty=textElement('p',isSuggestion?'Nenhuma sugestão recebida.':'Nenhum comentário nesta fila.');
+  const empty=textElement('p',isSuggestion?'Nenhuma sugestão nesta fila.':'Nenhum comentário nesta fila.');
   empty.className='admin-empty';
   list.append(empty);
  }
@@ -157,7 +166,9 @@ async function perform(work) {
  busy=true;
  const buttons=[...document.querySelectorAll('main button:not(dialog button)')];
  for(const button of buttons) button.disabled=true;
+ packSelect.disabled=true;
  try { await work(); } finally {
+  packSelect.disabled=false;
   for(const button of buttons) button.disabled=false;
   busy=false;
  }
@@ -180,6 +191,11 @@ loginForm.addEventListener('submit',event=>{
 for(const filter of filters){
  filter.addEventListener('click',()=>perform(()=>refresh(false,filter.dataset.statusFilter)));
 }
+packSelect.addEventListener('change',()=>{
+ const pack=packSelect.value;
+ packSelect.value=selectedPack;
+ perform(()=>refresh(false,selected,pack));
+});
 loadMore.addEventListener('click',()=>perform(()=>refresh(true)));
 logout.addEventListener('click',()=>perform(async ()=>{
  const result=await send(endpoint,{action:'logout'});
