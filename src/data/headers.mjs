@@ -10,5 +10,5 @@ export function cloudflareHeaders(){
  "frame-src https://www.youtube-nocookie.com "+(ad?"https://*.doubleclick.net https://*.googlesyndication.com https://*.cookiebot.com https://*.google.com":""),
  "font-src 'self'"
  ].join('; ');
- return ['/*','  X-Content-Type-Options: nosniff','  X-Frame-Options: DENY','  Referrer-Policy: strict-origin-when-cross-origin','  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()','  Content-Security-Policy: '+csp,'/admin/*','  Cache-Control: private, no-store','  X-Robots-Tag: noindex, nofollow','/ads.txt','  Content-Type: text/plain; charset=utf-8',''].join('\n');
+ return ['/*','  X-Content-Type-Options: nosniff','  X-Frame-Options: DENY','  Referrer-Policy: strict-origin-when-cross-origin','  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()','  Content-Security-Policy: '+csp,'/media/skins/*.mcpack','  Content-Type: application/octet-stream','  Content-Disposition: attachment','/admin/*','  Cache-Control: private, no-store','  X-Robots-Tag: noindex, nofollow','/ads.txt','  Content-Type: text/plain; charset=utf-8',''].join('\n');
 }

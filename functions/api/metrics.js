@@ -3,7 +3,8 @@ import projects from '../../src/data/projects.json' with {type:'json'};
 import { publicReleases } from '../../src/data/config.mjs';
 const heads={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const pages=new Set(allRoutes().map(({path})=>path?'/'+path+'/':'/'));
-const files=new Set([...projects.map(p=>p.slug),...publicReleases().map(r=>r.version)]);
+import packs from '../../src/data/skin-packs.json' with {type:'json'};
+const files=new Set([...packs.map(p=>p.slug),...projects.map(p=>p.slug),...publicReleases().map(r=>r.version)]);
 export function validMetric({kind,id}={}){
  return (kind==='visit'&&id==='site')||(kind==='page'&&pages.has(id))||(kind==='file'&&files.has(id));
 }

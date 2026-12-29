@@ -62,7 +62,8 @@ const locateFilter=()=>{
  const form=document.querySelector('[data-filter]');
  if(!form)return;
  const query=form.elements.q, category=form.elements.category;
- const entries=[...document.querySelectorAll('[data-entry]')].map(element=>({element,text:normalize(element.textContent),groups:element.dataset.categories?.split(' ')||[]}));
+ const entries=[...document.querySelectorAll('[data-entry]')].map(element=>({element,text:normalize(element.dataset.search||element.textContent),groups:element.dataset.categories?.split(' ')||[]}));
+ const count=form.querySelector('output');
  const empty=document.querySelector('[data-empty]');
  const update=(changeUrl)=>{
   const text=normalize(query.value.trim()), group=category?.value||'';
@@ -73,6 +74,10 @@ const locateFilter=()=>{
    if(visible)found++;
   }
   empty.hidden=found>0;
+  if(count){
+   count.textContent=found+(found===1?' skin':' skins');
+   for(const section of document.querySelectorAll('[data-skin-group]')) section.hidden=!section.querySelector('[data-entry]:not([hidden])');
+  }
   if(changeUrl){
    const url=new URL(location.href);
    for(const [key,value] of [['q',query.value.trim()],['category',group]]){
@@ -88,9 +93,11 @@ const locateFilter=()=>{
  update(params.has('q')||params.has('category'));
  form.addEventListener('submit',event=>{event.preventDefault();update(true);});
  form.addEventListener('input',()=>update(true));
- form.addEventListener('reset',event=>{event.preventDefault();query.value='';if(category)category.value='';update(true);});
+ form.addEventListener('reset',event=>{event.preventDefault();query.value='';if(category)category.value='';update(true);query.focus();});
 };
 locateFilter();
+const pack=document.querySelector('[data-skin-pack]');
+if(pack) import('./skin-gallery.mjs').then(({initGallery})=>initGallery(pack));
 
 const gallery=document.querySelector('[data-gallery-dialog]');
 if(gallery){

@@ -1,0 +1,128 @@
+---
+import packs from '../data/skin-packs.json' with {type:'json'};
+import {href,tr} from '../data/i18n.mjs';
+import '../styles/anime-rush.css';
+
+const {locale,pack,title,description}=Astro.props;
+const t=tr(locale);
+const base=pack&&'/media/skins/'+pack.slug+'/';
+const series=pack?[...new Set(pack.skins.map(s=>s.series))]:[];
+const pad=n=>String(n).padStart(2,'0');
+const labels={
+ empty:t('Sem avaliações','No ratings yet','Sin valoraciones'),
+ vote:t('avaliação','rating','valoración'),
+ votes:t('avaliações','ratings','valoraciones'),
+ saved:t('Nota salva.','Rating saved.','Valoración guardada.'),
+ error:t('Avaliações indisponíveis. Tente novamente.','Ratings unavailable. Try again.','Valoraciones no disponibles. Inténtalo de nuevo.'),
+ rate:t('Limite de votos atingido. Tente novamente mais tarde.','Rating limit reached. Try again later.','Límite de votos alcanzado. Inténtalo más tarde.'),
+ loading:t('Carregando avaliações…','Loading ratings…','Cargando valoraciones…')
+};
+const stars=[1,2,3,4,5];
+const ratings=[
+ ['pack',t('Avalie o pacote','Rate the pack','Valora el paquete')],
+ ['skin',t('Avalie esta skin','Rate this skin','Valora esta skin')]
+];
+---
+{!pack ? <>
+ <section class="inner-head"><div class="wrap"><h1>{title}</h1><p class="lead">{description}</p></div></section>
+ <div class="wrap inner-body addon-catalog">
+  {packs.map(item=><article class="addon-tile">
+   <a class="project-image" href={href(locale,'skinPack',item.slug)} aria-label={item.name}>
+    <img src={'/media/skins/'+item.slug+'/cover.webp'} alt="" />
+   </a>
+   <div class="addon-tile-copy">
+    <h2><a href={href(locale,'skinPack',item.slug)}>{item.name}</a></h2>
+    <p>{item.skins.length} skins · {item.model} · Minecraft Bedrock</p>
+   </div>
+   <div class="addon-tile-actions">
+    <a class="button primary" href={href(locale,'skinPack',item.slug)}>{t('Ver galeria','Open gallery','Ver galería')} →</a>
+   </div>
+  </article>)}
+ </div>
+</> : <div class="rush" data-skin-pack={pack.slug} data-labels={JSON.stringify(labels)}>
+ <header>
+  <div class="hero wrap">
+   <div class="intro">
+    <a class="tag" href={href(locale,'skins')}>Minecraft Bedrock · {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
+    <h1>{title.split(' ')[0]} <span>{title.split(' ').slice(1).join(' ')}</span></h1>
+    <div class="info">{pack.skins.length} skins <i></i> {series.length} {t('animes','anime series','animes')} <i></i> {t('Modelo','Model','Modelo')} {pack.model}</div>
+    <a class="primary" href={base+pack.file} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+   </div>
+   <img id="cover" src={base+'banner.webp'} width="1450" height="620" alt="" />
+  </div>
+ </header>
+ <div class="wrap pack-score">
+  <p>{t('Abra o .mcpack no Minecraft Bedrock. No Vestiário, escolha Skins clássicas e procure o pacote.','Open the .mcpack in Minecraft Bedrock. In the Dressing Room, choose Classic Skins and find the pack.','Abre el .mcpack en Minecraft Bedrock. En el Vestidor, elige Skins clásicas y busca el paquete.')}</p>
+  <div data-rating="pack"></div>
+ </div>
+ <form class="actions" data-filter role="search">
+  <div class="wrap">
+   <label class="find">
+    <input type="search" name="q" maxlength="80" autocomplete="off" aria-label={t('Buscar personagem ou anime','Search character or anime','Buscar personaje o anime')} placeholder={t('Buscar personagem ou anime','Search character or anime','Buscar personaje o anime')} />
+   </label>
+   <select name="category" aria-label={t('Filtrar por anime','Filter by anime','Filtrar por anime')}>
+    <option value="">{t('Todos os animes','All anime','Todos los animes')}</option>
+    {series.map(name=><option value={String(pack.skins.find(s=>s.series===name).group)}>{name}</option>)}
+   </select>
+   <output id="count" aria-live="polite">{pack.skins.length} skins</output>
+   <button class="reset" type="reset">{t('Limpar','Clear','Limpiar')}</button>
+  </div>
+ </form>
+ <div class="wrap">
+  <div id="none" data-empty hidden><h2>{t('Nenhuma skin encontrada','No skins found','No se encontraron skins')}</h2></div>
+  <div id="collection">
+   {series.map(name=>{
+    const entries=pack.skins.filter(s=>s.series===name);
+    return <section data-skin-group data-color={entries[0].color}>
+     <div class="label"><span class="badge">{pad(entries[0].group)}</span><h2>{name}</h2></div>
+     <div class="cards">
+      {entries.map(s=><button class="card" type="button" data-entry data-categories={s.group} data-id={s.id} data-file={s.file} data-series={s.series} data-number={pad(s.number)}
+       data-search={[s.name,s.series,s.alias,s.id,s.number,pad(s.number),s.file].join(' ')} aria-haspopup="dialog">
+       <span class="art"><span class="mark">#{pad(s.number)}</span><img src={base+s.id+'.webp'} width="144" height="240" loading="lazy" alt="" /></span>
+       <span class="name">{s.name}</span>
+       <span class="skin-score" data-summary={s.id}></span>
+      </button>)}
+     </div>
+    </section>;
+   })}
+  </div>
+ </div>
+ <div class="rush-footer"><div class="wrap">
+  <a href={href(locale,'skins')}>← {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
+  <a href="#main">{t('Voltar ao topo','Back to top','Volver arriba')} ↑</a>
+ </div></div>
+ <dialog id="viewer" aria-labelledby="focusname">
+  <button id="close" aria-label={t('Fechar','Close','Cerrar')}>×</button>
+  <div class="layout">
+   <div class="stage">
+    <canvas id="large" width="440" height="660" aria-label={t('Arraste para girar a skin','Drag to rotate the skin','Arrastra para girar la skin')}></canvas>
+    <div class="turns">
+     <button id="front">{t('Frente','Front','Frente')}</button>
+     <button id="turn">{t('Girar','Rotate','Girar')} ↻</button>
+     <button id="back">{t('Costas','Back','Espalda')}</button>
+    </div>
+   </div>
+   <div class="side">
+    <div id="anime"></div>
+    <h3 id="focusname" aria-live="polite"></h3>
+    <p>{t('Arraste para girar. Use as setas para trocar de personagem.','Drag to rotate. Use the arrows to switch characters.','Arrastra para girar. Usa las flechas para cambiar de personaje.')}</p>
+    <div data-rating="skin"></div>
+    <a class="primary" id="save" download>↓ {t('Salvar PNG','Save PNG','Guardar PNG')}</a>
+    <div class="nav">
+     <button class="arrow" id="prevSkin" aria-label={t('Skin anterior','Previous skin','Skin anterior')}>←</button>
+     <span id="position"></span>
+     <button class="arrow" id="nextSkin" aria-label={t('Próxima skin','Next skin','Siguiente skin')}>→</button>
+    </div>
+   </div>
+  </div>
+ </dialog>
+ {ratings.map(([key,label])=><template data-rating-template={key}>
+  <fieldset class="rush-rating" disabled>
+   <legend>{label}</legend>
+   <div class="rating-stars">{stars.map(score=><button type="button" data-score={score} aria-pressed="false" aria-label={t(score+' de 5',score+' out of 5',score+' de 5')}>★</button>)}</div>
+   <output aria-live="polite">{labels.loading}</output>
+   <p role="status"></p>
+  </fieldset>
+ </template>)}
+ <noscript>{t('Ative o JavaScript para usar os filtros, a prévia 3D e as avaliações.','Enable JavaScript for filters, 3D previews and ratings.','Activa JavaScript para usar filtros, vistas 3D y valoraciones.')}</noscript>
+</div>}

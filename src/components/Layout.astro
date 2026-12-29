@@ -10,7 +10,7 @@ const language=languageTags[indexOf(locale)];
 const is404=pageKey==='404';
 const product=pageKey==='product'||pageKey==='download'||pageKey==='releases'||pageKey==='release';
 const nav=[
- ['home',t('Início','Home','Inicio')],['projects',t('Addons','Add-ons','Complementos')],['product','Bedrock UI Manager'],['docs',t('Documentação','Docs','Documentación')],
+ ['home',t('Início','Home','Inicio')],['projects',t('Addons','Add-ons','Complementos')],['skins',t('Skins','Skins','Skins')],['product','Bedrock UI Manager'],['docs',t('Documentação','Docs','Documentación')],
  ['tools',t('Ferramentas','Tools','Herramientas')],['about',t('Sobre','About','Acerca de')],['contact',t('Contato','Contact','Contacto')]
 ];
 const footer=[
@@ -61,7 +61,7 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   </div>
  </div></div>
   <nav id="site-nav" class="wrap top-nav" aria-label={t('Navegação principal','Main navigation','Navegación principal')}>
-   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
+   {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='skins'&&pageKey==='skinPack')||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
   </nav>
  </header>
  <main id="main" tabindex="-1"><slot /></main>

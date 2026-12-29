@@ -23,7 +23,7 @@ Connect only the public `KawEduh-dv/KawEduh_portfolio` repository. Select branch
 
 For a Pages project configured for Direct Upload, a local release can use `npx wrangler pages deploy dist --project-name kaweduh-portfolio --branch main` from the repository root after `npm run check`. Cloudflare documents that a project created with Direct Upload cannot later switch to Git integration. Use the Git connection when the owner wants automatic site deployments from `main`.
 
-Cloudflare serves `dist/_headers` as response rules. Pages Functions handle `/api/metrics` and `/api/addon-feedback`. All page routes are static. Cloudflare serves the root `404.html` on unknown routes.
+Cloudflare serves `dist/_headers` as response rules. Pages Functions handle `/api/metrics`, `/api/addon-feedback`, `/api/skin-ratings` and `/api/admin/comments`. All page routes are static. Cloudflare serves the root `404.html` on unknown routes.
 
 ## Maintenance
 
@@ -46,3 +46,9 @@ node scripts/admin-credential.mjs 'C:/caminho-local-fora-do-repositorio/senha-do
 O arquivo local contém a senha. Guarde-a no seu gerenciador de senhas e remova o arquivo quando terminar. Ao trocar o verificador, as sessões anteriores perdem o acesso.
 
 A base usa o esquema de `db/community.sql`. O secret `COMMUNITY_RATE_SECRET` é configurado no Cloudflare Pages e protege os identificadores de rede temporários.
+
+## Pacotes de skins
+
+Cadastre cada pacote em `src/data/skin-packs.json` com um slug exclusivo, nome, arquivo, modelo Slim e lista de skins. Cada skin usa um ID estável, nome, número, série, alias, grupo, cor e arquivo PNG. Reserve o identificador `pack` para a nota geral. Em `public/media/skins/<slug>/`, inclua o .mcpack, os PNGs de 64 × 64, as miniaturas `<id>.webp`, a capa `cover.webp` e o banner `banner.webp`. As rotas e o catálogo são gerados nos três idiomas.
+
+Aplique `db/skin-ratings.sql` à base D1 ligada a `COMMUNITY`. A API usa `COMMUNITY_RATE_SECRET` para assinar o identificador de navegador e limitar envios por rede. A nota é única por navegador, pacote e item. Uma nova escolha substitui a anterior. Cada pacote tem sua própria média, independente das notas individuais.

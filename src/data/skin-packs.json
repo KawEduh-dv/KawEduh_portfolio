@@ -1,0 +1,650 @@
+[
+  {
+    "slug": "anime-rush",
+    "name": "Anime Rush",
+    "file": "Anime_Rush_64.mcpack",
+    "model": "Slim",
+    "skins": [
+      {
+        "id": "goku",
+        "name": "Goku",
+        "number": 1,
+        "series": "Dragon Ball",
+        "alias": "DBZ",
+        "group": 1,
+        "color": "#f69945",
+        "file": "goku_slim.png"
+      },
+      {
+        "id": "vegeta",
+        "name": "Vegeta",
+        "number": 2,
+        "series": "Dragon Ball",
+        "alias": "DBZ",
+        "group": 1,
+        "color": "#f69945",
+        "file": "vegeta_slim.png"
+      },
+      {
+        "id": "gohan",
+        "name": "Gohan",
+        "number": 3,
+        "series": "Dragon Ball",
+        "alias": "DBZ",
+        "group": 1,
+        "color": "#f69945",
+        "file": "gohan_slim.png"
+      },
+      {
+        "id": "freeza",
+        "name": "Freeza",
+        "number": 4,
+        "series": "Dragon Ball",
+        "alias": "DBZ",
+        "group": 1,
+        "color": "#f69945",
+        "file": "freeza_slim.png"
+      },
+      {
+        "id": "naruto",
+        "name": "Naruto Uzumaki",
+        "number": 5,
+        "series": "Naruto",
+        "alias": "Shippuden",
+        "group": 2,
+        "color": "#ef7351",
+        "file": "naruto_slim.png"
+      },
+      {
+        "id": "sasuke",
+        "name": "Sasuke Uchiha",
+        "number": 6,
+        "series": "Naruto",
+        "alias": "Shippuden",
+        "group": 2,
+        "color": "#ef7351",
+        "file": "sasuke_slim.png"
+      },
+      {
+        "id": "itachi",
+        "name": "Itachi Uchiha",
+        "number": 7,
+        "series": "Naruto",
+        "alias": "Shippuden",
+        "group": 2,
+        "color": "#ef7351",
+        "file": "itachi_slim.png"
+      },
+      {
+        "id": "madara",
+        "name": "Madara Uchiha",
+        "number": 8,
+        "series": "Naruto",
+        "alias": "Shippuden",
+        "group": 2,
+        "color": "#ef7351",
+        "file": "madara_slim.png"
+      },
+      {
+        "id": "luffy",
+        "name": "Monkey D. Luffy",
+        "number": 9,
+        "series": "One Piece",
+        "alias": "piratas",
+        "group": 3,
+        "color": "#61bfd7",
+        "file": "luffy_slim.png"
+      },
+      {
+        "id": "zoro",
+        "name": "Roronoa Zoro",
+        "number": 10,
+        "series": "One Piece",
+        "alias": "piratas",
+        "group": 3,
+        "color": "#61bfd7",
+        "file": "zoro_slim.png"
+      },
+      {
+        "id": "sanji",
+        "name": "Sanji",
+        "number": 11,
+        "series": "One Piece",
+        "alias": "piratas",
+        "group": 3,
+        "color": "#61bfd7",
+        "file": "sanji_slim.png"
+      },
+      {
+        "id": "shanks",
+        "name": "Shanks",
+        "number": 12,
+        "series": "One Piece",
+        "alias": "piratas",
+        "group": 3,
+        "color": "#61bfd7",
+        "file": "shanks_slim.png"
+      },
+      {
+        "id": "gojo",
+        "name": "Satoru Gojo",
+        "number": 13,
+        "series": "Jujutsu Kaisen",
+        "alias": "JJK",
+        "group": 4,
+        "color": "#a99dee",
+        "file": "gojo_slim.png"
+      },
+      {
+        "id": "yuji",
+        "name": "Yuji Itadori",
+        "number": 14,
+        "series": "Jujutsu Kaisen",
+        "alias": "JJK",
+        "group": 4,
+        "color": "#a99dee",
+        "file": "yuji_slim.png"
+      },
+      {
+        "id": "sukuna",
+        "name": "Ryomen Sukuna",
+        "number": 15,
+        "series": "Jujutsu Kaisen",
+        "alias": "JJK",
+        "group": 4,
+        "color": "#a99dee",
+        "file": "sukuna_slim.png"
+      },
+      {
+        "id": "toji",
+        "name": "Toji Fushiguro",
+        "number": 16,
+        "series": "Jujutsu Kaisen",
+        "alias": "JJK",
+        "group": 4,
+        "color": "#a99dee",
+        "file": "toji_slim.png"
+      },
+      {
+        "id": "tanjiro",
+        "name": "Tanjiro Kamado",
+        "number": 17,
+        "series": "Demon Slayer",
+        "alias": "Kimetsu no Yaiba",
+        "group": 5,
+        "color": "#7aced0",
+        "file": "tanjiro_slim.png"
+      },
+      {
+        "id": "nezuko",
+        "name": "Nezuko Kamado",
+        "number": 18,
+        "series": "Demon Slayer",
+        "alias": "Kimetsu no Yaiba",
+        "group": 5,
+        "color": "#7aced0",
+        "file": "nezuko_slim.png"
+      },
+      {
+        "id": "zenitsu",
+        "name": "Zenitsu Agatsuma",
+        "number": 19,
+        "series": "Demon Slayer",
+        "alias": "Kimetsu no Yaiba",
+        "group": 5,
+        "color": "#7aced0",
+        "file": "zenitsu_slim.png"
+      },
+      {
+        "id": "rengoku",
+        "name": "Kyojuro Rengoku",
+        "number": 20,
+        "series": "Demon Slayer",
+        "alias": "Kimetsu no Yaiba",
+        "group": 5,
+        "color": "#7aced0",
+        "file": "rengoku_manto.png"
+      },
+      {
+        "id": "jinwoo",
+        "name": "Sung Jinwoo",
+        "number": 21,
+        "series": "Solo Leveling",
+        "alias": "Na Honjaman Level Up",
+        "group": 6,
+        "color": "#809cff",
+        "file": "jinwoo_slim.png"
+      },
+      {
+        "id": "cha",
+        "name": "Cha Hae-In",
+        "number": 22,
+        "series": "Solo Leveling",
+        "alias": "Na Honjaman Level Up",
+        "group": 6,
+        "color": "#809cff",
+        "file": "cha_slim.png"
+      },
+      {
+        "id": "igris",
+        "name": "Igris",
+        "number": 23,
+        "series": "Solo Leveling",
+        "alias": "Na Honjaman Level Up",
+        "group": 6,
+        "color": "#809cff",
+        "file": "igris_red_slim.png"
+      },
+      {
+        "id": "beru",
+        "name": "Beru",
+        "number": 24,
+        "series": "Solo Leveling",
+        "alias": "Na Honjaman Level Up",
+        "group": 6,
+        "color": "#809cff",
+        "file": "beru_slim.png"
+      },
+      {
+        "id": "saitama",
+        "name": "Saitama",
+        "number": 25,
+        "series": "One-Punch Man",
+        "alias": "OPM One Punch Man",
+        "group": 7,
+        "color": "#f1be47",
+        "file": "saitama_slim.png"
+      },
+      {
+        "id": "genos",
+        "name": "Genos",
+        "number": 26,
+        "series": "One-Punch Man",
+        "alias": "OPM One Punch Man",
+        "group": 7,
+        "color": "#f1be47",
+        "file": "genos_slim.png"
+      },
+      {
+        "id": "garou",
+        "name": "Garou",
+        "number": 27,
+        "series": "One-Punch Man",
+        "alias": "OPM One Punch Man",
+        "group": 7,
+        "color": "#f1be47",
+        "file": "garou_slim.png"
+      },
+      {
+        "id": "tatsumaki",
+        "name": "Tatsumaki",
+        "number": 28,
+        "series": "One-Punch Man",
+        "alias": "OPM One Punch Man",
+        "group": 7,
+        "color": "#f1be47",
+        "file": "tatsumaki_slim.png"
+      },
+      {
+        "id": "ichigo",
+        "name": "Ichigo Kurosaki",
+        "number": 29,
+        "series": "Bleach",
+        "alias": "Shinigami",
+        "group": 8,
+        "color": "#e98275",
+        "file": "ichigo_slim.png"
+      },
+      {
+        "id": "rukia",
+        "name": "Rukia Kuchiki",
+        "number": 30,
+        "series": "Bleach",
+        "alias": "Shinigami",
+        "group": 8,
+        "color": "#e98275",
+        "file": "rukia_slim.png"
+      },
+      {
+        "id": "aizen",
+        "name": "Sosuke Aizen",
+        "number": 31,
+        "series": "Bleach",
+        "alias": "Shinigami",
+        "group": 8,
+        "color": "#e98275",
+        "file": "aizen_slim.png"
+      },
+      {
+        "id": "zaraki",
+        "name": "Kenpachi Zaraki",
+        "number": 32,
+        "series": "Bleach",
+        "alias": "Shinigami",
+        "group": 8,
+        "color": "#e98275",
+        "file": "zaraki_slim.png"
+      },
+      {
+        "id": "deku",
+        "name": "Izuku Midoriya (Deku)",
+        "number": 33,
+        "series": "My Hero Academia",
+        "alias": "Boku no Hero Academia BNHA MHA",
+        "group": 9,
+        "color": "#77c49c",
+        "file": "deku_slim.png"
+      },
+      {
+        "id": "bakugo",
+        "name": "Katsuki Bakugo",
+        "number": 34,
+        "series": "My Hero Academia",
+        "alias": "Boku no Hero Academia BNHA MHA",
+        "group": 9,
+        "color": "#77c49c",
+        "file": "bakugo_slim.png"
+      },
+      {
+        "id": "shoto",
+        "name": "Shoto Todoroki",
+        "number": 35,
+        "series": "My Hero Academia",
+        "alias": "Boku no Hero Academia BNHA MHA",
+        "group": 9,
+        "color": "#77c49c",
+        "file": "shoto_slim.png"
+      },
+      {
+        "id": "allmight",
+        "name": "All Might",
+        "number": 36,
+        "series": "My Hero Academia",
+        "alias": "Boku no Hero Academia BNHA MHA",
+        "group": 9,
+        "color": "#77c49c",
+        "file": "allmight_slim.png"
+      },
+      {
+        "id": "eren",
+        "name": "Eren Yeager",
+        "number": 37,
+        "series": "Attack on Titan",
+        "alias": "Shingeki no Kyojin AOT",
+        "group": 10,
+        "color": "#b4bc7b",
+        "file": "eren_slim.png"
+      },
+      {
+        "id": "mikasa",
+        "name": "Mikasa Ackerman",
+        "number": 38,
+        "series": "Attack on Titan",
+        "alias": "Shingeki no Kyojin AOT",
+        "group": 10,
+        "color": "#b4bc7b",
+        "file": "mikasa_slim.png"
+      },
+      {
+        "id": "armin",
+        "name": "Armin Arlert",
+        "number": 39,
+        "series": "Attack on Titan",
+        "alias": "Shingeki no Kyojin AOT",
+        "group": 10,
+        "color": "#b4bc7b",
+        "file": "armin_slim.png"
+      },
+      {
+        "id": "levi",
+        "name": "Levi Ackerman",
+        "number": 40,
+        "series": "Attack on Titan",
+        "alias": "Shingeki no Kyojin AOT",
+        "group": 10,
+        "color": "#b4bc7b",
+        "file": "levi_slim.png"
+      },
+      {
+        "id": "denji",
+        "name": "Denji",
+        "number": 41,
+        "series": "Chainsaw Man",
+        "alias": "CSM",
+        "group": 11,
+        "color": "#ee8860",
+        "file": "pr.png"
+      },
+      {
+        "id": "makima",
+        "name": "Makima",
+        "number": 42,
+        "series": "Chainsaw Man",
+        "alias": "CSM",
+        "group": 11,
+        "color": "#ee8860",
+        "file": "makima_slim.png"
+      },
+      {
+        "id": "power",
+        "name": "Power",
+        "number": 43,
+        "series": "Chainsaw Man",
+        "alias": "CSM",
+        "group": 11,
+        "color": "#ee8860",
+        "file": "power_slim.png"
+      },
+      {
+        "id": "reze",
+        "name": "Reze",
+        "number": 44,
+        "series": "Chainsaw Man",
+        "alias": "CSM",
+        "group": 11,
+        "color": "#ee8860",
+        "file": "reze_slim.png"
+      },
+      {
+        "id": "gon",
+        "name": "Gon Freecss",
+        "number": 45,
+        "series": "Hunter × Hunter",
+        "alias": "hxh hunter x hunter",
+        "group": 12,
+        "color": "#86d6a2",
+        "file": "gon_slim.png"
+      },
+      {
+        "id": "killua",
+        "name": "Killua Zoldyck",
+        "number": 46,
+        "series": "Hunter × Hunter",
+        "alias": "hxh hunter x hunter",
+        "group": 12,
+        "color": "#86d6a2",
+        "file": "killua_slim.png"
+      },
+      {
+        "id": "kurapika",
+        "name": "Kurapika",
+        "number": 47,
+        "series": "Hunter × Hunter",
+        "alias": "hxh hunter x hunter",
+        "group": 12,
+        "color": "#86d6a2",
+        "file": "kurapika_slim.png"
+      },
+      {
+        "id": "hisoka",
+        "name": "Hisoka Morow",
+        "number": 48,
+        "series": "Hunter × Hunter",
+        "alias": "hxh hunter x hunter",
+        "group": 12,
+        "color": "#86d6a2",
+        "file": "hisoka_slim.png"
+      },
+      {
+        "id": "asta",
+        "name": "Asta",
+        "number": 49,
+        "series": "Black Clover",
+        "alias": "BC",
+        "group": 13,
+        "color": "#9badc8",
+        "file": "asta_slim.png"
+      },
+      {
+        "id": "yuno",
+        "name": "Yuno",
+        "number": 50,
+        "series": "Black Clover",
+        "alias": "BC",
+        "group": 13,
+        "color": "#9badc8",
+        "file": "yuno_slim.png"
+      },
+      {
+        "id": "noelle",
+        "name": "Noelle Silva",
+        "number": 51,
+        "series": "Black Clover",
+        "alias": "BC",
+        "group": 13,
+        "color": "#9badc8",
+        "file": "noelle_slim.png"
+      },
+      {
+        "id": "yami",
+        "name": "Yami Sukehiro",
+        "number": 52,
+        "series": "Black Clover",
+        "alias": "BC",
+        "group": 13,
+        "color": "#9badc8",
+        "file": "yami_slim.png"
+      },
+      {
+        "id": "okarun",
+        "name": "Okarun",
+        "number": 53,
+        "series": "Dandadan",
+        "alias": "Dan Da Dan",
+        "group": 14,
+        "color": "#f4829d",
+        "file": "okarun_slim.png"
+      },
+      {
+        "id": "momo",
+        "name": "Momo Ayase",
+        "number": 54,
+        "series": "Dandadan",
+        "alias": "Dan Da Dan",
+        "group": 14,
+        "color": "#f4829d",
+        "file": "momo_slim.png"
+      },
+      {
+        "id": "aira",
+        "name": "Aira Shiratori",
+        "number": 55,
+        "series": "Dandadan",
+        "alias": "Dan Da Dan",
+        "group": 14,
+        "color": "#f4829d",
+        "file": "aira_slim.png"
+      },
+      {
+        "id": "jiji",
+        "name": "Jiji",
+        "number": 56,
+        "series": "Dandadan",
+        "alias": "Dan Da Dan",
+        "group": 14,
+        "color": "#f4829d",
+        "file": "jiji_slim.png"
+      },
+      {
+        "id": "frieren",
+        "name": "Frieren",
+        "number": 57,
+        "series": "Frieren",
+        "alias": "Sousou no Frieren E a Jornada para o Além",
+        "group": 15,
+        "color": "#99cbdf",
+        "file": "frieren_slim.png"
+      },
+      {
+        "id": "fern",
+        "name": "Fern",
+        "number": 58,
+        "series": "Frieren",
+        "alias": "Sousou no Frieren E a Jornada para o Além",
+        "group": 15,
+        "color": "#99cbdf",
+        "file": "fern_slim.png"
+      },
+      {
+        "id": "stark",
+        "name": "Stark",
+        "number": 59,
+        "series": "Frieren",
+        "alias": "Sousou no Frieren E a Jornada para o Além",
+        "group": 15,
+        "color": "#99cbdf",
+        "file": "stark_slim.png"
+      },
+      {
+        "id": "himmel",
+        "name": "Himmel",
+        "number": 60,
+        "series": "Frieren",
+        "alias": "Sousou no Frieren E a Jornada para o Além",
+        "group": 15,
+        "color": "#99cbdf",
+        "file": "himmel_slim.png"
+      },
+      {
+        "id": "jotaro",
+        "name": "Jotaro Kujo",
+        "number": 61,
+        "series": "JoJo’s Bizarre Adventure",
+        "alias": "Jojo jojos JJBA Joestar",
+        "group": 16,
+        "color": "#c795ed",
+        "file": "jotaro_slim.png"
+      },
+      {
+        "id": "dio",
+        "name": "Dio Brando",
+        "number": 62,
+        "series": "JoJo’s Bizarre Adventure",
+        "alias": "Jojo jojos JJBA Joestar",
+        "group": 16,
+        "color": "#c795ed",
+        "file": "dio_slim.png"
+      },
+      {
+        "id": "giorno",
+        "name": "Giorno Giovanna",
+        "number": 63,
+        "series": "JoJo’s Bizarre Adventure",
+        "alias": "Jojo jojos JJBA Joestar",
+        "group": 16,
+        "color": "#c795ed",
+        "file": "giorno_slim.png"
+      },
+      {
+        "id": "joseph",
+        "name": "Joseph Joestar",
+        "number": 64,
+        "series": "JoJo’s Bizarre Adventure",
+        "alias": "Jojo jojos JJBA Joestar",
+        "group": 16,
+        "color": "#c795ed",
+        "file": "joseph_slim.png"
+      }
+    ]
+  }
+]

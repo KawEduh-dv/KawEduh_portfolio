@@ -4,6 +4,8 @@ import Tools from './Tools.astro';
 import Info from './Info.astro';
 import AdSlot from './AdSlot.astro';
 import Home from './Home.astro';
+import SkinPacks from './SkinPacks.astro';
+import packs from '../data/skin-packs.json' with {type:'json'};
 import AddonGallery from './AddonGallery.astro';
 import AddonFeedback from './AddonFeedback.astro';
 import '../styles/addons.css';
@@ -14,6 +16,7 @@ import {site,manifest,publicReleases} from '../data/config.mjs';
 import {tr,pick,href,categories,languageTags,indexOf} from '../data/i18n.mjs';
 const {locale='pt-br',pageKey='404',slug=''}=Astro.props;
 const t=tr(locale), get=(values)=>pick(locale,values), link=(key,rest)=>href(locale,key,rest);
+const pack=packs.find(item=>item.slug===slug);
 const project=projects.find(item=>item.slug===slug);
 const article=docs.find(item=>item.slug===slug);
 const releases=publicReleases();
@@ -32,6 +35,8 @@ const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
 const headings={
  home:['KawEduh — Minecraft Bedrock',t('Portfólio do KawEduh, desenvolvedor brasileiro e criador do Bedrock UI Manager, CameraPlus e Creative Secrets Catalog.','Portfolio of KawEduh, a Brazilian developer and creator of Bedrock UI Manager, CameraPlus and Creative Secrets Catalog.','Portafolio de KawEduh, desarrollador brasileño y creador de Bedrock UI Manager, CameraPlus y Creative Secrets Catalog.')],
+ skins:[t('Pacotes de skins','Skin packs','Paquetes de skins'),t('Skins gratuitas para Minecraft Bedrock.','Free skins for Minecraft Bedrock.','Skins gratuitas para Minecraft Bedrock.')],
+ skinPack:[pack?.name,pack&&t('Explore '+pack.skins.length+' skins em 3D e baixe o pacote para Minecraft Bedrock.','Explore '+pack.skins.length+' skins in 3D and download the Minecraft Bedrock pack.','Explora '+pack.skins.length+' skins en 3D y descarga el paquete para Minecraft Bedrock.')],
  projects:[t('Projetos publicados','Published projects','Proyectos publicados'),t('Addons e ferramentas para criação no Minecraft Bedrock.','Add-ons and tools for Minecraft Bedrock creators.','Complementos y herramientas para crear en Minecraft Bedrock.')],
  project:[project?.name,project&&get(project.descr)], product:['Bedrock UI Manager',productCopy],
  download:[t('Downloads','Downloads','Descargas'),t('Disponibilidade, requisitos e arquivos verificados do Bedrock UI Manager.','Availability, requirements and verified files for Bedrock UI Manager.','Disponibilidad, requisitos y archivos verificados de Bedrock UI Manager.')],
@@ -73,8 +78,8 @@ const addonFiles=t('Arquivos no CurseForge','Files on CurseForge','Archivos en C
 const freeDownload=t('Download gratuito','Free download','Descarga gratuita');
 const isAnalytics=process.env.SITE_ANALYTICS==='true';
 ---
-<Layout {locale} {pageKey} {slug} {title} {description} image={project?shot(project.media):undefined}>
-{pageKey==='home' ? <Home {locale} release={releases[0]} platforms={platformNames(releases).split(' · ').filter(Boolean)} caption={captions[0]}/> : <>
+<Layout {locale} {pageKey} {slug} {title} {description} image={pack?'/media/skins/'+pack.slug+'/cover.webp':project?shot(project.media):undefined}>
+{pageKey==='skins'||pageKey==='skinPack'? <SkinPacks {locale} {pack} {title} {description}/> : pageKey==='home' ? <Home {locale} release={releases[0]} platforms={platformNames(releases).split(' · ').filter(Boolean)} caption={captions[0]}/> : <>
  <section class:list={['inner-head',pageKey==='project'&&'addon-heading']}><div class="wrap">
   {['project','article','download','releases','release'].includes(pageKey)&&<nav class="crumb" aria-label={t('Caminho','Breadcrumb','Ruta')}><a href={link(pageKey==='project'?'projects':pageKey==='article'?'docs':pageKey==='release'?'releases':'product')}>{pageKey==='project'?headings.projects[0]:pageKey==='article'?headings.docs[0]:pageKey==='release'?headings.releases[0]:'Bedrock UI Manager'}</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>}
   <h1>{title}</h1><p class="lead">{description}</p>

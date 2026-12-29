@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/metrics", "/api/addon-feedback", "/api/admin/comments"],
+  "include": ["/api/skin-ratings", "/api/metrics", "/api/addon-feedback", "/api/admin/comments"],
   "exclude": []
 }
