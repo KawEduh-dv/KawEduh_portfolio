@@ -1,10 +1,14 @@
 import projects from '../../../src/data/projects.json' with {type:'json'};
 
+import modelPacks from '../../../src/data/model-packs.json' with {type:'json'};
+
 const encoder = new TextEncoder();
 const cookieName = '__Host-kaweduh-admin';
 const lifetime = 8 * 60 * 60;
 const pageSize = 30;
-const statuses = ['pending','approved','rejected','suggestions'];
+const modelIds=modelPacks.map(({slug})=>slug);
+const suggestionQueues=new Map([['suggestions',['new','seen']],['model-requests',['new','seen']],['future-skins',['accepted']],['ready-skins',['ready']]]);
+const statuses = ['pending','approved','rejected',...suggestionQueues.keys()];
 const changes = new Map([['approve','approved'],['reject','rejected']]);
 const projectNames = new Map(projects.map(({slug,name})=>[slug,name]));
 const cookieOptions = '; Path=/; Secure; HttpOnly; SameSite=Strict';
@@ -72,10 +76,16 @@ async function list(db,url) {
  if (!statuses.includes(status) || (before!==null && (!Number.isSafeInteger(Number(before)) || Number(before)<1))) {
   return reply({error:'invalid'},400);
  }
- if(status==='suggestions'){
+ if(suggestionQueues.has(status)){
+  const modelFilter=status==='model-requests'?'IN':'NOT IN';
+  const placeholders=modelIds.map(()=>'?').join(',');
+  const states=suggestionQueues.get(status);
+  const statePlaceholders=states.map(()=>'?').join(',');
   const {results}=await db.prepare(
-   'SELECT id,pack,anime,character,notes,created_at AS createdAt FROM skin_suggestions WHERE id<? ORDER BY id DESC LIMIT ?'
-  ).bind(before===null?Number.MAX_SAFE_INTEGER:Number(before),pageSize+1).all();
+   "SELECT s.id,s.pack,s.anime,s.character,s.notes,s.created_at AS createdAt,COALESCE(p.status,'new') AS status "+
+   'FROM skin_suggestions s LEFT JOIN skin_suggestion_progress p ON p.suggestion_id=s.id WHERE s.pack '+modelFilter+
+   " ("+placeholders+") AND COALESCE(p.status,'new') IN ("+statePlaceholders+") AND s.id<? ORDER BY s.id DESC LIMIT ?"
+  ).bind(...modelIds,...states,before===null?Number.MAX_SAFE_INTEGER:Number(before),pageSize+1).all();
   const entries=results.slice(0,pageSize);
   return reply({entries,next:results.length>pageSize?entries.at(-1).id:null});
  }
@@ -103,6 +113,22 @@ async function moderate(db,{action,id,version:seen}) {
   : db.prepare('UPDATE addon_comments SET status=?'+match).bind(state,...args);
  const result=await statement.run();
  return result.meta.changes===1?reply({ok:true}):reply({error:'changed'},409);
+}
+
+async function updateSuggestion(db,{id,status,from}){
+ const allowed=new Map([['new',['seen','accepted','ready']],['seen',['new','accepted','ready']],['accepted',['seen','ready']],['ready',['accepted','seen']]]);
+ if(!Number.isSafeInteger(id)||id<1||!allowed.get(from)?.includes(status))return reply({error:'invalid'},400);
+ const row=await db.prepare('SELECT pack FROM skin_suggestions WHERE id=?').bind(id).first();
+ if(!row || modelIds.includes(row.pack)&&!['new','seen'].includes(status))return reply({error:'invalid'},400);
+ const current=db.prepare("SELECT COALESCE((SELECT status FROM skin_suggestion_progress WHERE suggestion_id=?),'new') AS status").bind(id);
+ const change=status==='new'
+  ? db.prepare('DELETE FROM skin_suggestion_progress WHERE suggestion_id=? AND status=?').bind(id,from)
+  : db.prepare(
+   "INSERT INTO skin_suggestion_progress(suggestion_id,status) SELECT ?,? WHERE COALESCE((SELECT status FROM skin_suggestion_progress WHERE suggestion_id=?),'new')=? "+
+   "ON CONFLICT(suggestion_id) DO UPDATE SET status=excluded.status,updated_at=CURRENT_TIMESTAMP"
+  ).bind(id,status,id,from);
+ const [before,result]=await db.batch([current,change]);
+ return before.results[0].status===from&&result.meta.changes===1?reply({ok:true}):reply({error:'changed'},409);
 }
 
 export async function onRequest({request,env}) {
@@ -135,6 +161,7 @@ export async function onRequest({request,env}) {
    await db.prepare('DELETE FROM addon_admin_sessions WHERE token_hash=?').bind(tokenHash).run();
    return reply({ok:true},200,{'Set-Cookie':cookieName+'='+cookieOptions+'; Max-Age=0'});
   }
+  if(payload.action==='suggestion-progress') return await updateSuggestion(db,payload);
   return await moderate(db,payload);
  } catch {
   return reply({error:'unavailable'},503);

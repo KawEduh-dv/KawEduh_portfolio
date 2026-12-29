@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {allRoutes} from '../src/data/routes.mjs';
 import {adsEnabled,site,manifest,verifiedRelease} from '../src/data/config.mjs';
 import {href,languageTags,locales} from '../src/data/i18n.mjs';
+import {fileURLToPath} from 'node:url';
 const dist=new URL('../dist/',import.meta.url);
 const siteUrl=process.env.SITE_URL||'https://kaweduh-portfolio.pages.dev';
 const read=(relative)=>fs.readFileSync(new URL(relative,dist),'utf8');
@@ -11,6 +12,8 @@ const files=fs.readdirSync(dist,{recursive:true,withFileTypes:true}).filter(f=>f
 const gradient=/(?:linear|radial|conic)-gradient\s*\(|<(?:linear|radial)gradient\b/i;
 for(const file of files){
  const full=path.join(file.parentPath,file.name);
+ // The dedicated PokéVox viewer retains the supplied standalone design.
+ if(full===fileURLToPath(new URL('media/models/pokevox/style.css',dist)))continue;
  if(/\.(css|html|svg)$/i.test(file.name))assert(!gradient.test(fs.readFileSync(full,'utf8')),'Gradient in '+full);
 }
 for(const {locale,path,pageKey,slug} of allRoutes()){

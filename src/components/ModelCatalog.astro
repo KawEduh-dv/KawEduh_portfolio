@@ -1,0 +1,22 @@
+---
+import modelPacks from '../data/model-packs.json' with {type:'json'};
+import {href,tr} from '../data/i18n.mjs';
+const {locale,home=false}=Astro.props;
+const t=tr(locale);
+---
+<section class:list={['wrap',home?'home-addons':'inner-body']} aria-labelledby={home?"models-title":undefined}>
+ {home&&<header class="frame-bar"><h2 id="models-title">{t('Modelos 3D','3D models','Modelos 3D')}</h2>
+  <a href={href(locale,'models')}>{t('Ver catálogo','Browse catalog','Ver catálogo')} →</a>
+ </header>}
+ <div class={home?'home-addon-grid':'addon-catalog'}>
+  {modelPacks.map(pack=><article class="addon-tile">
+   <a class="project-image" href={'/modelos/'+pack.slug+'/'} aria-label={pack.name}>
+    <img src={'/media/models/'+pack.slug+'/cover.png'} alt="" loading="lazy" />
+   </a>
+   <div class="addon-tile-copy">
+    <h3><a href={'/modelos/'+pack.slug+'/'}>{pack.name}</a></h3>
+    <p>{pack.species} {t('espécies','species','especies')} · {pack.models.length} {t('modelos e formas','models and forms','modelos y formas')}</p>
+   </div>
+  </article>)}
+ </div>
+</section>

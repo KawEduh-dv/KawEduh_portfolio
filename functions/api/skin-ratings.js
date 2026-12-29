@@ -1,7 +1,9 @@
 import packs from '../../src/data/skin-packs.json' with {type:'json'};
+import models from '../../src/data/model-packs.json' with {type:'json'};
 import {networkKey,readSubmission} from '../feedback-utils.mjs';
 
 const targets=new Map(packs.map(pack=>[pack.slug,new Set(['pack',...pack.skins.map(skin=>skin.id)])]));
+for(const {slug,models:items} of models)targets.set(slug,new Set(['pack',...items]));
 const cookieName='__Host-kaweduh-skins';
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 const reply=(data,status=200,extra={})=>Response.json(data,{status,headers:{...headers,...extra}});

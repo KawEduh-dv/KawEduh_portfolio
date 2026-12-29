@@ -6,7 +6,7 @@ export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36
  const depth=new Float32Array(W*H).fill(-1000);
  const sa=Math.sin(yaw),ca=Math.cos(yaw),sb=Math.sin(pitch),cb=Math.cos(pitch);
  const sub=(a,b)=>a.map((v,i)=>v-b[i]);
- function face(a,b,c,u,v,w,h,shade){
+ function face(a,b,c,u,v,w,h,shade,flipV=false){
    const A=sub(b,a),B=sub(c,a),det=A[0]*B[1]-A[1]*B[0];
    if(det<.0001) return;
    const x0=Math.max(0,Math.floor(a[0]+Math.min(0,A[0])+Math.min(0,B[0]))),
@@ -21,7 +21,8 @@ export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36
        if(i<0||i>=1||j<0||j>=1) continue;
        const p=y*W+x,z=a[2]+i*A[2]+j*B[2];
        if(depth[p]>=z) continue;
-       const q=((v+Math.floor(h*j))*64+u+Math.floor(w*i))*4,opacity=tex[q+3];
+       const row=Math.floor(h*j);
+       const q=((v+(flipV?h-1-row:row))*64+u+Math.floor(w*i))*4,opacity=tex[q+3];
        if(!opacity) continue;
        depth[p]=z;
        const t=p*4,alpha=opacity/255,rem=1-alpha;
@@ -30,7 +31,7 @@ export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36
      }
    }
  }
- function box(x,y,w,h,d,u,v,grow,lean=0,twist=0,spread=0){
+ function box(x,y,w,h,d,u,v,grow,lean=0,twist=0,spread=0,flipBottomV=false){
    const ct=Math.cos(twist),st=Math.sin(twist),cl=Math.cos(lean),sl=Math.sin(lean),
          cs=Math.cos(spread),ss=Math.sin(spread);
    function at(l,r,f){
@@ -48,7 +49,7 @@ export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36
    face(ltb,ltf,lbb,u,v+d,d,h,bright(angle-Math.PI/2)*.93);
    face(rtf,rtb,rbf,u+d+w,v+d,d,h,bright(angle+Math.PI/2)*.93);
    face(ltb,rtb,ltf,u+d,v,w,d,1.08);
-   face(lbf,rbf,lbb,u+d+w,v,w,d,.68);
+   face(lbf,rbf,lbb,u+d+w,v,w,d,.68,flipBottomV);
  }
  for(let layer=0;layer<2;layer++){
    const grow=layer*.25;
@@ -57,7 +58,8 @@ export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36
    box(2,4,4,12,4,16-layer*16,48,grow,-pose);
    box(-5.5,-8,3,12,4,40,16+layer*16,grow,-pose,0,-Math.abs(pose)*.55);
    box(5.5,-8,3,12,4,32+layer*16,48,grow,pose,0,Math.abs(pose)*.55);
-   box(0,-16,8,8,8,layer*32,0,grow*2,0,headTurn);
+   // Both head layers use the same bottom UV orientation.
+   box(0,-16,8,8,8,layer*32,0,grow*2,0,headTurn,0,true);
  }
  ctx.putImageData(im,0,0);
  return canvas;

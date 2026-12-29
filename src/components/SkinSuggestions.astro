@@ -1,6 +1,6 @@
 ---
 import {tr} from '../data/i18n.mjs';
-const {locale,slug}=Astro.props;
+const {locale,slug,models=false}=Astro.props;
 const t=tr(locale);
 const copy={
  sent:t('Sugestão recebida!','Suggestion received!','¡Sugerencia recibida!'),
@@ -10,15 +10,15 @@ const copy={
 };
 ---
 <section id="sugestoes" class="wrap rush-suggestions" aria-labelledby="suggestions-title">
- <h2 id="suggestions-title">{t('Sugestões para a próxima versão','Suggestions for the next release','Sugerencias para la próxima versión')}</h2>
- <p>{t('Qual anime ou personagem você quer ver no pacote? Para sugerir uma série inteira, deixe o personagem em branco.','Which anime or character would you like in the pack? Leave the character blank to suggest a whole series.','¿Qué anime o personaje quieres ver en el paquete? Deja el personaje en blanco para sugerir una serie completa.')}</p>
+ <h2 id="suggestions-title">{models?'Pedidos de modelos':t('Sugestões para a próxima versão','Suggestions for the next release','Sugerencias para la próxima versión')}</h2>
+ <p>{models?'Qual Pokémon ou forma você quer ver no catálogo?':t('Qual anime ou personagem você quer ver no pacote? Para sugerir uma série inteira, deixe o personagem em branco.','Which anime or character would you like in the pack? Leave the character blank to suggest a whole series.','¿Qué anime o personaje quieres ver en el paquete? Deja el personaje en blanco para sugerir una serie completa.')}</p>
  <form method="post" data-skin-suggestion={slug} data-copy={JSON.stringify(copy)}>
   <div class="suggestion-fields">
-   <label>{t('Anime','Anime','Anime')}<input name="anime" maxlength="100" required /></label>
-   <label>{t('Personagem (opcional)','Character (optional)','Personaje (opcional)')}<input name="character" maxlength="100" /></label>
+   {models?<input type="hidden" name="anime" value="Pokémon" />:<label>{t('Anime','Anime','Anime')}<input name="anime" maxlength="100" required /></label>}
+   <label>{models?'Pokémon ou forma':t('Personagem (opcional)','Character (optional)','Personaje (opcional)')}<input name="character" maxlength="100" required={models} /></label>
   </div>
   <label>{t('Detalhes (opcional)','Details (optional)','Detalles (opcional)')}<textarea name="notes" maxlength="350" rows="3" placeholder={t('Ex.: roupa, transformação ou arco','E.g. outfit, transformation or arc','Ej.: atuendo, transformación o arco')}></textarea></label>
-  <button class="primary" type="submit" disabled>{t('Enviar sugestão','Send suggestion','Enviar sugerencia')}</button>
+  <button class="primary" type="submit" disabled>{models?'Enviar pedido':t('Enviar sugestão','Send suggestion','Enviar sugerencia')}</button>
   <p role="status"></p>
  </form>
 </section>

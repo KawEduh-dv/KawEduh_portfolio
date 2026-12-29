@@ -1,4 +1,5 @@
 ---
+import ModelCatalog from './ModelCatalog.astro';
 import SupportLinks from './SupportLinks.astro';
 import AddonRating from './AddonRating.astro';
 import projects from '../data/projects.json' with {type:'json'};
@@ -80,3 +81,5 @@ const featured=projects.filter(project=>['creative-secrets-catalog','camera-plus
   </article>)}
  </div>
 </section>}
+
+<ModelCatalog {locale} home />

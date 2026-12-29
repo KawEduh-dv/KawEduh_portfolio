@@ -1,0 +1,43 @@
+---
+import markup from '../../../components/PokeVoxViewer.html?raw';
+import SkinSuggestions from '../../../components/SkinSuggestions.astro';
+const [gallery,footer]=markup.split('<footer>');
+const labels={
+ empty:'Sem avaliações',vote:'avaliação',votes:'avaliações',saved:'Nota salva.',
+ error:'Avaliações indisponíveis. Tente novamente.',rate:'Limite de votos atingido. Tente novamente mais tarde.'
+};
+const ratings=[['pack','Avalie o PokéVox'],['skin','Avalie esta forma']];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <meta name="description" content="Explore modelos, formas e animações 3D do PokéVox." />
+ <link rel="canonical" href={new URL('/modelos/pokevox/',Astro.site)} />
+ <link rel="stylesheet" href="/media/models/pokevox/style.css" />
+ <title>PokéVox | Pokédex 3D</title>
+</head>
+<body data-skin-pack="pokevox" data-labels={JSON.stringify(labels)}>
+ <Fragment set:html={gallery} />
+ <SkinSuggestions locale="pt-br" slug="pokevox" models />
+ <Fragment set:html={'<footer>'+footer} />
+ {ratings.map(([key,label])=><template data-rating-template={key}>
+  <fieldset disabled>
+   <legend>{label}</legend>
+   <div class="rating-stars">{[1,2,3,4,5].map(score=><button type="button" data-score={score} aria-label={score+' de 5'} aria-pressed="false">★</button>)}</div>
+   <output aria-live="polite">Carregando avaliações…</output>
+   <p role="status"></p>
+  </fieldset>
+ </template>)}
+ <script is:inline src="/media/models/pokevox/viewer.js" defer></script>
+ <script>
+  import {setupRatings} from '../../../scripts/item-ratings.mjs';
+  import {initSuggestions} from '../../../scripts/skin-suggestions.mjs';
+  const viewer=document.querySelector('#viewer');
+  const update=setupRatings(document.body,()=>viewer.dataset.ratingTarget);
+  viewer.addEventListener('model-selection',update);
+  initSuggestions(document.querySelector('[data-skin-suggestion]'));
+ </script>
+</body>
+</html>

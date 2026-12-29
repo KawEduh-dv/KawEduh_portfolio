@@ -4,6 +4,7 @@ import Tools from './Tools.astro';
 import Info from './Info.astro';
 import AdSlot from './AdSlot.astro';
 import Home from './Home.astro';
+import ModelCatalog from './ModelCatalog.astro';
 import SkinPacks from './SkinPacks.astro';
 import packs from '../data/skin-packs.json' with {type:'json'};
 import AddonGallery from './AddonGallery.astro';
@@ -36,6 +37,7 @@ const shot=(key)=>'/media/'+key+'.webp';
 const productCopy=t('Editor visual de JSON UI para criar, inspecionar e pré-visualizar interfaces do Minecraft Bedrock.','A visual JSON UI editor for creating, inspecting and previewing Minecraft Bedrock interfaces.','Editor visual de JSON UI para crear, inspeccionar y previsualizar interfaces de Minecraft Bedrock.');
 const headings={
  home:['KawEduh — Minecraft Bedrock',t('Portfólio do KawEduh, desenvolvedor brasileiro e criador do Bedrock UI Manager, CameraPlus e Creative Secrets Catalog.','Portfolio of KawEduh, a Brazilian developer and creator of Bedrock UI Manager, CameraPlus and Creative Secrets Catalog.','Portafolio de KawEduh, desarrollador brasileño y creador de Bedrock UI Manager, CameraPlus y Creative Secrets Catalog.')],
+ models:[t('Modelos 3D','3D models','Modelos 3D'),t('Explore modelos, variantes e animações.','Explore models, variants and animations.','Explora modelos, variantes y animaciones.')],
  skins:[t('Pacotes de skins','Skin packs','Paquetes de skins'),t('Skins gratuitas para Minecraft Bedrock.','Free skins for Minecraft Bedrock.','Skins gratuitas para Minecraft Bedrock.')],
  skinPack:[pack?.name,pack&&t('Explore '+pack.skins.length+' skins em 3D e baixe o pacote para Minecraft Bedrock.','Explore '+pack.skins.length+' skins in 3D and download the Minecraft Bedrock pack.','Explora '+pack.skins.length+' skins en 3D y descarga el paquete para Minecraft Bedrock.')],
  projects:[t('Projetos publicados','Published projects','Proyectos publicados'),t('Addons e ferramentas para criação no Minecraft Bedrock.','Add-ons and tools for Minecraft Bedrock creators.','Complementos y herramientas para crear en Minecraft Bedrock.')],
@@ -85,6 +87,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
   {['project','article','download','releases','release'].includes(pageKey)&&<nav class="crumb" aria-label={t('Caminho','Breadcrumb','Ruta')}><a href={link(pageKey==='project'?'projects':pageKey==='article'?'docs':pageKey==='release'?'releases':'product')}>{pageKey==='project'?headings.projects[0]:pageKey==='article'?headings.docs[0]:pageKey==='release'?headings.releases[0]:'Bedrock UI Manager'}</a><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>}
   <h1>{title}</h1><p class="lead">{description}</p>
  </div></section>
+ {pageKey==='models'&&<ModelCatalog {locale} />}
  <div class="wrap inner-body">
  {pageKey==='projects'&&<>
   <form class="filter" data-filter role="search"><label>{filters}<input type="search" name="q" placeholder={t('Nome ou especialidade','Name or specialty','Nombre o especialidad')} /></label><label>{t('Categoria','Category','Categoría')}<select name="category"><option value="">{t('Todas','All','Todas')}</option>{Object.entries(categories).map(([key,value])=><option value={key}>{get(value)}</option>)}</select></label><button class="button" type="reset">{labels.clear}</button></form>

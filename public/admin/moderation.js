@@ -12,7 +12,7 @@ const date=new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}
 const errors={
  credentials:'Senha incorreta.',
  rate:'Muitas tentativas. Aguarde e tente novamente.',
- changed:'Este comentário já mudou. A lista foi atualizada.',
+ changed:'Este item já mudou. A lista foi atualizada.',
  unavailable:'O painel está indisponível no momento. Tente novamente.',
  invalid:'Confira os dados e tente novamente.',
 };
@@ -56,6 +56,32 @@ function suggestionCard(entry) {
  element.append(textElement('h3',entry.character?entry.anime+' / '+entry.character:entry.anime),
   textElement('small',entry.pack+' · '+date.format(created)));
  if(entry.notes)element.append(textElement('p',entry.notes));
+ const labels={new:'Nova',seen:'Vista',accepted:'Aceita',ready:'Pronta'};
+ element.append(textElement('p',labels[entry.status]));
+ const controls=document.createElement('div');
+ controls.className='actions';
+ const options={
+  new:[['seen','Marcar como visto'],['accepted','Aceitar para o futuro'],['ready','Marcar como pronto']],
+  seen:[['new','Marcar como não visto'],['accepted','Aceitar para o futuro'],['ready','Marcar como pronto']],
+  accepted:[['seen','Voltar para sugestões'],['ready','Marcar como pronto']],
+  ready:[['accepted','Voltar para futuras skins'],['seen','Voltar para sugestões']]
+ };
+ for(const [status,label] of options[entry.status]){
+  if(selected==='model-requests'&&status!=='seen'&&status!=='new')continue;
+  const button=textElement('button',label);
+  button.type='button';
+  button.className='button';
+  button.addEventListener('click',()=>perform(async ()=>{
+   const result=await send(endpoint,{action:'suggestion-progress',id:entry.id,from:entry.status,status});
+   if(result.error==='session')return loggedOut('Sua sessão expirou. Entre novamente.',true);
+   if(result.ok||result.error==='changed'){
+    if(await refresh())statusLine.textContent=result.ok?'Status atualizado.':errors.changed;
+    requestAnimationFrame(()=>filters.find(filter=>filter.dataset.statusFilter===selected)?.focus());
+   }else statusLine.textContent=errors[result.error]||errors.unavailable;
+  }));
+  controls.append(button);
+ }
+ element.append(controls);
  return element;
 }
 
@@ -109,10 +135,12 @@ async function refresh(append=false,status=selected) {
  selected=status;
  for(const filter of filters) filter.setAttribute('aria-pressed',String(filter.dataset.statusFilter===selected));
  if(!append) list.replaceChildren();
- dashboard.querySelector('h2').textContent=status==='suggestions'?'Sugestões de skins':'Comentários dos addons';
- if(result.entries.length) list.append(...result.entries.map(status==='suggestions'?suggestionCard:card));
+ const titles={suggestions:'Sugestões de skins','model-requests':'Pedidos de modelos','future-skins':'Futuras skins','ready-skins':'Skins prontas'};
+ const isSuggestion=Object.hasOwn(titles,status);
+ dashboard.querySelector('h2').textContent=titles[status]||'Comentários dos addons';
+ if(result.entries.length) list.append(...result.entries.map(isSuggestion?suggestionCard:card));
  else if(!append){
-  const empty=textElement('p',status==='suggestions'?'Nenhuma sugestão recebida.':'Nenhum comentário nesta fila.');
+  const empty=textElement('p',isSuggestion?'Nenhuma sugestão recebida.':'Nenhum comentário nesta fila.');
   empty.className='admin-empty';
   list.append(empty);
  }

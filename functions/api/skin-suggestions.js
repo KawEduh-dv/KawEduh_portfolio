@@ -1,7 +1,9 @@
 import packs from '../../src/data/skin-packs.json' with {type:'json'};
+import models from '../../src/data/model-packs.json' with {type:'json'};
 import {readSubmission,networkKey} from '../feedback-utils.mjs';
 
-const packIds=new Set(packs.map(({slug})=>slug));
+const packIds=new Set([...packs,...models].map(({slug})=>slug));
+const modelIds=new Set(models.map(({slug})=>slug));
 const reply=(data,status,extra={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store',...extra}});
 const tidy=value=>value.normalize('NFKC').trim().replace(/\s+/gu,' ');
 const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -21,8 +23,10 @@ export async function onRequest({request,env}){
  if(!data||typeof data.anime!=='string'||typeof data.character!=='string'||typeof data.notes!=='string'){
   return reply({error:'invalid'},400);
  }
- const anime=tidy(data.anime), character=tidy(data.character), notes=tidy(data.notes);
- if(!anime||anime.length>100||character.length>100||notes.length>350||/[\p{Cc}\p{Cf}]/u.test(anime+character+notes)){
+ const isModelRequest=modelIds.has(pack);
+ const anime=isModelRequest?'Pokémon':tidy(data.anime);
+ const character=tidy(data.character), notes=tidy(data.notes);
+ if(!anime||(isModelRequest&&!character)||anime.length>100||character.length>100||notes.length>350||/[\p{Cc}\p{Cf}]/u.test(anime+character+notes)){
   return reply({error:'invalid'},400);
  }
  try{

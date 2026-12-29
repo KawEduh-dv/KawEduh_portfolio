@@ -3,7 +3,7 @@ import projects from './projects.json' with {type:'json'};
 import docs from './docs.json' with {type:'json'};
 import {publicReleases} from './config.mjs';
 import packs from './skin-packs.json' with {type:'json'};
-const main=['home','skins','projects','product','download','releases','docs','tools','about','services','contact','support','privacy','terms','licenses'];
+const main=['home','skins','models','projects','product','download','releases','docs','tools','about','services','contact','support','privacy','terms','licenses'];
 export function allRoutes(){
  return locales.flatMap(locale=>[
  ...main.map(pageKey=>({locale,pageKey})),

@@ -5,9 +5,9 @@ export const indexOf=(locale)=>locales.indexOf(locale);
 export const pick=(locale,values)=>values[indexOf(locale)];
 export const tr=(locale)=>(...values)=>pick(locale,values);
 export const baseByLang={
- 'pt-br':{skins:'skins',projects:'projetos',product:'bedrock-ui-manager',download:'download',releases:'releases',docs:'docs',tools:'ferramentas',about:'sobre',services:'servicos',contact:'contato',support:'suporte',privacy:'privacidade',terms:'termos',licenses:'licencas'},
- en:{skins:'skin-packs',projects:'projects',product:'bedrock-ui-manager',download:'download',releases:'releases',docs:'docs',tools:'tools',about:'about',services:'services',contact:'contact',support:'support',privacy:'privacy',terms:'terms',licenses:'licenses'},
- es:{skins:'paquetes-de-skins',projects:'proyectos',product:'bedrock-ui-manager',download:'descarga',releases:'versiones',docs:'docs',tools:'herramientas',about:'sobre',services:'servicios',contact:'contacto',support:'soporte',privacy:'privacidad',terms:'terminos',licenses:'licencias'},
+ 'pt-br':{models:'modelos',skins:'skins',projects:'projetos',product:'bedrock-ui-manager',download:'download',releases:'releases',docs:'docs',tools:'ferramentas',about:'sobre',services:'servicos',contact:'contato',support:'suporte',privacy:'privacidade',terms:'termos',licenses:'licencas'},
+ en:{models:'models',skins:'skin-packs',projects:'projects',product:'bedrock-ui-manager',download:'download',releases:'releases',docs:'docs',tools:'tools',about:'about',services:'services',contact:'contact',support:'support',privacy:'privacy',terms:'terms',licenses:'licenses'},
+ es:{models:'modelos',skins:'paquetes-de-skins',projects:'proyectos',product:'bedrock-ui-manager',download:'descarga',releases:'versiones',docs:'docs',tools:'herramientas',about:'sobre',services:'servicios',contact:'contacto',support:'soporte',privacy:'privacidad',terms:'terminos',licenses:'licencias'},
 };
 export function segments(locale,key,slug=''){
  const m=baseByLang[locale];

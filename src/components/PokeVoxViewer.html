@@ -1,0 +1,23 @@
+<header id="top"><div class="wrap bar"><i class="lens"></i><div class="leds"><i></i><i></i><i></i></div><strong>PokéVox</strong><a class="back-site" href="/modelos/">← Modelos</a><span class="slash"></span><b>Pokédex 3D</b><div class="slots"></div></div></header>
+<main class="wrap">
+<div class="device"><div class="screen">
+<div class="intro"><div class="eyebrow" id="code"></div><h1>PokéVox</h1><div id="types"></div><button class="primary" id="inspect">Ver modelo 3D <span>→</span></button></div>
+<div class="holo"><div class="ring"></div><canvas id="cover" width="800" height="592" aria-label="Prévia animada"></canvas></div>
+<div id="starters" aria-label="Iniciais de Kanto"></div>
+</div><div class="chassis"><i></i><b></b><em></em><span></span></div></div>
+<div class="community"><div data-rating="pack"></div><a class="primary" href="#sugestoes">Pedir um modelo ↓</a></div><div class="heading"><i class="ball"></i><h2>Catálogo</h2><output id="count"></output><button id="random"><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-7q2-2 4-2h3m-4-4 4 4-4 4"/></svg>Aleatório</button></div>
+<div class="console"><nav id="modes" aria-label="Formas Pokémon"><button data-mode="">Todas as formas</button><button data-mode="Mega">Mega Evoluções</button><button data-mode="Gigamax">Gigamax</button><div class="vents"></div></nav><div class="actions"><label class="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Buscar Pokémon" id="q" placeholder="Buscar por nome ou número"></label>
+<select id="filter" aria-label="Filtrar espécies"><option value="">Todas as regiões</option><option>Kanto</option><option>Johto</option><option value="female">Com forma fêmea</option></select>
+<select id="kind" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option></select><button class="shiny" aria-pressed="false">✦ Shiny</button></div></div><div id="none" hidden><h2>Nenhum Pokémon encontrado</h2><button class="primary" id="reset">Limpar filtros</button></div><div id="collection"></div></main>
+<footer><div class="wrap"><b>PokéVox</b><a href="#top">Voltar ao topo ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="focusname"><button id="close" aria-label="Fechar">×</button><div class="layout"><div class="stage">
+<canvas id="large" width="600" height="600" aria-label="Arraste para girar o modelo"></canvas>
+<div class="turns"><button id="front">Frente</button><button id="turn">Girar ↻</button><button id="back">Costas</button><button id="fit">Ajustar</button></div>
+<label class="zoom">Zoom <input id="zoom" type="range" min="55" max="240" value="100"></label></div>
+<div class="side"><div id="anime"></div><button id="fx" hidden aria-pressed="true"></button><h3 id="focusname"></h3><div id="detailtypes"></div>
+<label id="formline">Forma<select id="form"></select></label>
+<fieldset><legend>Textura</legend><button id="normal" aria-pressed="true">Normal</button><button id="alt" aria-pressed="false">✦ Shiny</button></fieldset>
+<label>Animação<select id="action"></select></label>
+<div class="row"><button id="play">Pausar</button><input aria-label="Posição da animação" id="time" type="range" value="0" min="0" max="1000"><select aria-label="Velocidade" id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>
+<div class="community" data-rating="skin"></div><button id="save" class="primary">Salvar PNG ↓</button>
+<div class="nav"><button class="arrow" id="prevSkin" aria-label="Anterior">←</button><span id="position"></span><button class="arrow" id="nextSkin" aria-label="Próximo">→</button></div></div></div></dialog>
