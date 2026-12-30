@@ -1,3 +1,9 @@
+@font-face {
+ font-family:'Devil Deception VX';
+ src:url('/media/skins/devil-may-cry/devil-deception/devil-deception-vx.otf') format('opentype');
+ font-weight:400;
+ font-display:swap;
+}
 .dmc {
  --ice:#80d8ff;
  --red:#ff5469;
@@ -13,14 +19,14 @@
  button,input,select,textarea{font:inherit;color:inherit;border:1px solid #4f596b;background:#161c26;box-shadow:none;padding:9px 13px;min-width:0}
  button:hover,a:hover{color:white}
  :focus-visible{outline:3px solid var(--ice);outline-offset:3px}
- h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:bold;letter-spacing:-.045em}
- .dmc-hero{background:#100e16;border-bottom:3px solid #bd203f}
+ h2,h3{font-family:'Devil Deception VX',Georgia,serif;font-weight:400;letter-spacing:.015em;line-height:1.1}
+ .dmc-hero{background:#101115;border-bottom:3px solid #bd203f}
  .dmc-hero .wrap{display:grid;grid-template-columns:41% 59%;align-items:center}
- .intro{padding:30px 0;position:relative;z-index:1}
+ .intro{padding:20px 0;position:relative;z-index:1}
  .tag,.mark,#anime,.badge,#count{font:700 13px/1.4 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
- h1{font-size:clamp(44px,5.05vw,69px);line-height:1.12;margin:18px 0 6px;text-shadow:2px 3px #680e26;white-space:nowrap}
- h1 em{color:var(--red)}
- .intro p{font-weight:600;letter-spacing:.07em;margin-bottom:25px}
+ h1{width:94%;max-width:450px;margin:12px 0 4px}
+ h1 img{width:100%;display:block;height:auto}
+ .intro p{font-weight:600;letter-spacing:.07em;margin-bottom:16px}
  picture img{width:100%;height:auto}
  .primary{display:inline-block;text-decoration:none;background:#b01634;color:white;font-weight:750;padding:13px 24px;border:none;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
  .primary:hover{background:#d11d40}
@@ -81,7 +87,6 @@
  .side h3,.side p,.side .primary{margin:12px 0}
  .side p{font-size:14px}
  @media(max-width:900px){
-  h1{font-size:5.05vw}
   .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
   .pack-score{flex-wrap:wrap}
  }
