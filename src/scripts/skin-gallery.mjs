@@ -11,11 +11,13 @@ export function initGallery(root){
  const cards=[...root.querySelectorAll('[data-entry]')];
  const textures=new Map();
  let active,texture,drag,yaw,pitch;
+ const zoom=root.querySelector('[data-zoom]');
+ if(zoom) zoom.oninput=draw;
  const updateRatings=setupRatings(root,()=>active?.dataset.id);
  for(const group of root.querySelectorAll('[data-skin-group]')) group.style.setProperty('--accent',group.dataset.color);
 
  function draw(){
-  if(texture) model(canvas,texture,yaw,pitch,0);
+  if(texture) model(canvas,texture,yaw,pitch,0,0,36/(zoom?.valueAsNumber||1));
  }
  async function show(card){
   active=card;
@@ -28,6 +30,7 @@ export function initGallery(root){
   root.querySelector('.nav').hidden=visible.length<2;
   save.href='/media/skins/'+root.dataset.skinPack+'/'+file;
   save.download=file;
+  if(zoom)zoom.value=1;
   yaw=.43;
   pitch=.17;
   texture=drag=null;
@@ -40,10 +43,11 @@ export function initGallery(root){
     img.src=save.href;
     await img.decode();
     const buffer=document.createElement('canvas');
-    buffer.width=buffer.height=64;
+    buffer.width=img.naturalWidth;
+    buffer.height=img.naturalHeight;
     const ctx=buffer.getContext('2d');
     ctx.drawImage(img,0,0);
-    textures.set(file,ctx.getImageData(0,0,64,64).data);
+    textures.set(file,ctx.getImageData(0,0,buffer.width,buffer.height).data);
    }
    if(active===card){
     texture=textures.get(file);
@@ -65,6 +69,7 @@ export function initGallery(root){
  root.querySelector('#back').onclick=()=>{yaw=Math.PI;pitch=0;draw();};
  root.querySelector('#turn').onclick=()=>{yaw+=Math.PI/4;draw();};
  viewer.addEventListener('keydown',event=>{
+  if(event.target===zoom)return;
   if(['ArrowLeft','ArrowRight'].includes(event.key)){
    event.preventDefault();
    move(event.key==='ArrowRight'?1:-1);

@@ -646,5 +646,353 @@
         "file": "joseph_slim.png"
       }
     ]
+  },
+  {
+    "slug": "devil-may-cry",
+    "name": "Devil May Cry",
+    "file": "Devil_May_Cry_34.mcpack",
+    "model": "Slim",
+    "skins": [
+      {
+        "id": "dante_dmc5",
+        "name": "Dante",
+        "number": 1,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5 ",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "dante_dmc5_slim.png"
+      },
+      {
+        "id": "dante_dmc5_dt",
+        "name": "Dante · Devil Trigger",
+        "number": 2,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5  dt",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "dante_dmc5_dt_slim.png"
+      },
+      {
+        "id": "lady_dmc5",
+        "name": "Lady",
+        "number": 3,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5 ",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "lady_dmc5_slim.png"
+      },
+      {
+        "id": "nero_dmc5",
+        "name": "Nero",
+        "number": 4,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5 ",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "nero_dmc5_slim.png"
+      },
+      {
+        "id": "nero_dmc5_dt",
+        "name": "Nero · Devil Trigger",
+        "number": 5,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5  dt",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "nero_dmc5_dt_slim.png"
+      },
+      {
+        "id": "trish_dmc5",
+        "name": "Trish",
+        "number": 6,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5 ",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "trish_dmc5_slim.png"
+      },
+      {
+        "id": "v_dmc5_v2",
+        "name": "V",
+        "number": 7,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5  v2",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "v_dmc5_v2_slim.png"
+      },
+      {
+        "id": "vergil_dmc5",
+        "name": "Vergil",
+        "number": 8,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5 ",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "vergil_dmc5_slim.png"
+      },
+      {
+        "id": "vergil_dmc5_dt",
+        "name": "Vergil · Devil Trigger",
+        "number": 9,
+        "series": "Devil May Cry 5",
+        "alias": "dmc5  dt",
+        "group": 1,
+        "color": "#54beeb",
+        "file": "vergil_dmc5_dt_slim.png"
+      },
+      {
+        "id": "dante_dmc4",
+        "name": "Dante",
+        "number": 10,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4 ",
+        "group": 2,
+        "color": "#f44955",
+        "file": "dante_dmc4_slim.png"
+      },
+      {
+        "id": "dante_dmc4_dt",
+        "name": "Dante · Devil Trigger",
+        "number": 11,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4  dt",
+        "group": 2,
+        "color": "#f44955",
+        "file": "dante_dmc4_dt_slim.png"
+      },
+      {
+        "id": "lady_dmc4",
+        "name": "Lady",
+        "number": 12,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4 ",
+        "group": 2,
+        "color": "#f44955",
+        "file": "lady_dmc4_slim.png"
+      },
+      {
+        "id": "lady_dmc4_com_oculos",
+        "name": "Lady · Glasses",
+        "number": 13,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4  com oculos",
+        "group": 2,
+        "color": "#f44955",
+        "file": "lady_dmc4_com_oculos_slim.png"
+      },
+      {
+        "id": "nero_dmc4",
+        "name": "Nero",
+        "number": 14,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4 ",
+        "group": 2,
+        "color": "#f44955",
+        "file": "nero_dmc4_slim.png"
+      },
+      {
+        "id": "trish_dmc4",
+        "name": "Trish",
+        "number": 15,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4 ",
+        "group": 2,
+        "color": "#f44955",
+        "file": "trish_dmc4_slim.png"
+      },
+      {
+        "id": "vergil_dmc4",
+        "name": "Vergil",
+        "number": 16,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4 ",
+        "group": 2,
+        "color": "#f44955",
+        "file": "vergil_dmc4_slim.png"
+      },
+      {
+        "id": "vergil_dmc4_dt",
+        "name": "Vergil · Devil Trigger",
+        "number": 17,
+        "series": "Devil May Cry 4",
+        "alias": "dmc4  dt",
+        "group": 2,
+        "color": "#f44955",
+        "file": "vergil_dmc4_dt_slim.png"
+      },
+      {
+        "id": "dante_dmc3",
+        "name": "Dante",
+        "number": 18,
+        "series": "Devil May Cry 3",
+        "alias": "dmc3 ",
+        "group": 3,
+        "color": "#54beeb",
+        "file": "dante_dmc3_slim.png"
+      },
+      {
+        "id": "dante_dmc3_dt",
+        "name": "Dante · Devil Trigger",
+        "number": 19,
+        "series": "Devil May Cry 3",
+        "alias": "dmc3  dt",
+        "group": 3,
+        "color": "#54beeb",
+        "file": "dante_dmc3_dt_slim.png"
+      },
+      {
+        "id": "lady_dmc3",
+        "name": "Lady",
+        "number": 20,
+        "series": "Devil May Cry 3",
+        "alias": "dmc3 ",
+        "group": 3,
+        "color": "#54beeb",
+        "file": "lady_dmc3_slim.png"
+      },
+      {
+        "id": "vergil_dmc3",
+        "name": "Vergil",
+        "number": 21,
+        "series": "Devil May Cry 3",
+        "alias": "dmc3 ",
+        "group": 3,
+        "color": "#54beeb",
+        "file": "vergil_dmc3_slim.png"
+      },
+      {
+        "id": "vergil_dmc3_dt",
+        "name": "Vergil · Devil Trigger",
+        "number": 22,
+        "series": "Devil May Cry 3",
+        "alias": "dmc3  dt",
+        "group": 3,
+        "color": "#54beeb",
+        "file": "vergil_dmc3_dt_slim.png"
+      },
+      {
+        "id": "dante_dmc2",
+        "name": "Dante",
+        "number": 23,
+        "series": "Devil May Cry 2",
+        "alias": "dmc2 ",
+        "group": 4,
+        "color": "#f44955",
+        "file": "dante_dmc2_slim.png"
+      },
+      {
+        "id": "dante_dmc2_dt",
+        "name": "Dante · Devil Trigger",
+        "number": 24,
+        "series": "Devil May Cry 2",
+        "alias": "dmc2  dt",
+        "group": 4,
+        "color": "#f44955",
+        "file": "dante_dmc2_dt_slim.png"
+      },
+      {
+        "id": "trish_dmc2",
+        "name": "Trish",
+        "number": 25,
+        "series": "Devil May Cry 2",
+        "alias": "dmc2 ",
+        "group": 4,
+        "color": "#f44955",
+        "file": "trish_dmc2_slim.png"
+      },
+      {
+        "id": "dante_dmc1",
+        "name": "Dante",
+        "number": 26,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1 ",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "dante_dmc1_slim.png"
+      },
+      {
+        "id": "dante_dmc1_alastor",
+        "name": "Dante · Alastor",
+        "number": 27,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1  alastor",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "dante_dmc1_alastor_slim.png"
+      },
+      {
+        "id": "dante_dmc1_dt_azul",
+        "name": "Dante · DT Blue",
+        "number": 28,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1  dt azul",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "dante_dmc1_dt_azul_slim.png"
+      },
+      {
+        "id": "dante_dmc1_dt_vermelho",
+        "name": "Dante · DT Red",
+        "number": 29,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1  dt vermelho",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "dante_dmc1_dt_vermelho_slim.png"
+      },
+      {
+        "id": "nelo_angelo_dmc1",
+        "name": "Nelo Angelo",
+        "number": 30,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1 ",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "nelo_angelo_dmc1_slim.png"
+      },
+      {
+        "id": "trish_dmc1",
+        "name": "Trish",
+        "number": 31,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1 ",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "trish_dmc1_slim.png"
+      },
+      {
+        "id": "vergil_dmc1",
+        "name": "Vergil",
+        "number": 32,
+        "series": "Devil May Cry 1",
+        "alias": "dmc1 ",
+        "group": 5,
+        "color": "#54beeb",
+        "file": "vergil_dmc1_slim.png"
+      },
+      {
+        "id": "dante_reboot",
+        "name": "Dante",
+        "number": 33,
+        "series": "DmC: Devil May Cry",
+        "alias": "reboot ",
+        "group": 6,
+        "color": "#f44955",
+        "file": "dante_reboot_slim.png"
+      },
+      {
+        "id": "vergil_reboot",
+        "name": "Vergil",
+        "number": 34,
+        "series": "DmC: Devil May Cry",
+        "alias": "reboot ",
+        "group": 6,
+        "color": "#f44955",
+        "file": "vergil_reboot_slim.png"
+      }
+    ]
   }
 ]

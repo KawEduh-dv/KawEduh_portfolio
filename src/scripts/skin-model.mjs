@@ -3,6 +3,8 @@
 export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36){
  const W=canvas.width,H=canvas.height,V=H/frame,ctx=canvas.getContext('2d');
  const im=ctx.createImageData(W,H),out=im.data;
+ const textureWidth=Math.sqrt(tex.length/4);
+ const scale=textureWidth/64;
  const depth=new Float32Array(W*H).fill(-1000);
  const sa=Math.sin(yaw),ca=Math.cos(yaw),sb=Math.sin(pitch),cb=Math.cos(pitch);
  const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -21,8 +23,10 @@ export function model(canvas,tex,yaw=.43,pitch=.17,pose=.085,headTurn=0,frame=36
        if(i<0||i>=1||j<0||j>=1) continue;
        const p=y*W+x,z=a[2]+i*A[2]+j*B[2];
        if(depth[p]>=z) continue;
-       const row=Math.floor(h*j);
-       const q=((v+(flipV?h-1-row:row))*64+u+Math.floor(w*i))*4,opacity=tex[q+3];
+       const row=Math.floor(h*scale*j);
+       const yTex=v*scale+(flipV?h*scale-1-row:row);
+       const xTex=u*scale+Math.floor(w*scale*i);
+       const q=(yTex*textureWidth+xTex)*4,opacity=tex[q+3];
        if(!opacity) continue;
        depth[p]=z;
        const t=p*4,alpha=opacity/255,rem=1-alpha;

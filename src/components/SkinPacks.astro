@@ -2,10 +2,14 @@
 import packs from '../data/skin-packs.json' with {type:'json'};
 import {href,tr} from '../data/i18n.mjs';
 import '../styles/anime-rush.css';
+import '../styles/devil-may-cry.css';
 import SkinSuggestions from './SkinSuggestions.astro';
 
 const {locale,pack,title,description}=Astro.props;
 const t=tr(locale);
+const dmc=pack?.slug==='devil-may-cry';
+const search=dmc?t('Buscar personagem ou jogo','Search character or game','Buscar personaje o juego'):t('Buscar personagem ou anime','Search character or anime','Buscar personaje o anime');
+const skinName=name=>dmc?name.replace('Blue',t('Azul','Blue','Azul')).replace('Red',t('Vermelho','Red','Rojo')).replace('Glasses',t('Óculos','Glasses','Gafas')):name;
 const base=pack&&'/media/skins/'+pack.slug+'/';
 const series=pack?[...new Set(pack.skins.map(s=>s.series))]:[];
 const pad=n=>String(n).padStart(2,'0');
@@ -40,8 +44,22 @@ const ratings=[
    </div>
   </article>)}
  </div>
-</> : <div class="rush" data-skin-pack={pack.slug} data-labels={JSON.stringify(labels)}>
- <header>
+</> : <div class={dmc?"dmc":"rush"} data-skin-pack={pack.slug} data-labels={JSON.stringify(labels)}>
+ {dmc?<header class="dmc-hero">
+  <div class="wrap">
+   <div class="intro">
+    <a class="tag" href={href(locale,'skins')}>← {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
+    <h1>Devil <em>May</em> Cry</h1>
+    <p>{pack.skins.length} skins · Slim · 128 × 128</p>
+    <a class="primary" href={base+pack.file} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+    <a class="suggestion-jump" href="#sugestoes">{t('Sugerir uma skin','Suggest a skin','Sugerir una skin')} ↘</a>
+   </div>
+   <picture>
+    <source media="(max-width:680px)" srcset={base+'mobile.webp'} />
+    <img src={base+'banner.webp'} width="1700" height="1000" alt="Dante, Nero & Vergil" />
+   </picture>
+  </div>
+ </header>:<header>
   <div class="hero wrap">
    <div class="intro">
     <a class="tag" href={href(locale,'skins')}>Minecraft Bedrock · {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
@@ -52,7 +70,7 @@ const ratings=[
    </div>
    <img id="cover" src={base+'banner.webp'} width="1450" height="620" alt="" />
   </div>
- </header>
+ </header>}
  <div class="wrap pack-score">
   <p>{t('Abra o .mcpack no Minecraft Bedrock. No Vestiário, escolha Skins clássicas e procure o pacote.','Open the .mcpack in Minecraft Bedrock. In the Dressing Room, choose Classic Skins and find the pack.','Abre el .mcpack en Minecraft Bedrock. En el Vestidor, elige Skins clásicas y busca el paquete.')}</p>
   <div data-rating="pack"></div>
@@ -60,10 +78,10 @@ const ratings=[
  <form class="actions" data-filter role="search">
   <div class="wrap">
    <label class="find">
-    <input type="search" name="q" maxlength="80" autocomplete="off" aria-label={t('Buscar personagem ou anime','Search character or anime','Buscar personaje o anime')} placeholder={t('Buscar personagem ou anime','Search character or anime','Buscar personaje o anime')} />
+    <input type="search" name="q" maxlength="80" autocomplete="off" aria-label={search} placeholder={search} />
    </label>
-   <select name="category" aria-label={t('Filtrar por anime','Filter by anime','Filtrar por anime')}>
-    <option value="">{t('Todos os animes','All anime','Todos los animes')}</option>
+   <select name="category" aria-label={dmc?t('Filtrar por jogo','Filter by game','Filtrar por juego'):t('Filtrar por anime','Filter by anime','Filtrar por anime')}>
+    <option value="">{dmc?t('Todos os jogos','All games','Todos los juegos'):t('Todos os animes','All anime','Todos los animes')}</option>
     {series.map(name=><option value={String(pack.skins.find(s=>s.series===name).group)}>{name}</option>)}
    </select>
    <output id="count" aria-live="polite">{pack.skins.length} skins</output>
@@ -79,9 +97,9 @@ const ratings=[
      <div class="label"><span class="badge">{pad(entries[0].group)}</span><h2>{name}</h2></div>
      <div class="cards">
       {entries.map(s=><button class="card" type="button" data-entry data-categories={s.group} data-id={s.id} data-file={s.file} data-series={s.series} data-number={pad(s.number)}
-       data-search={[s.name,s.series,s.alias,s.id,s.number,pad(s.number),s.file].join(' ')} aria-haspopup="dialog">
+       data-search={[skinName(s.name),s.name,s.series,s.alias,s.id,s.number,pad(s.number),s.file].join(' ')} aria-haspopup="dialog">
        <span class="art"><span class="mark">#{pad(s.number)}</span><img src={base+s.id+'.webp'} width="144" height="240" loading="lazy" alt="" /></span>
-       <span class="name">{s.name}</span>
+       <span class="name">{skinName(s.name)}</span>
        <span class="skin-score" data-summary={s.id}></span>
       </button>)}
      </div>
@@ -99,6 +117,7 @@ const ratings=[
   <div class="layout">
    <div class="stage">
     <canvas id="large" width="440" height="660" aria-label={t('Arraste para girar a skin','Drag to rotate the skin','Arrastra para girar la skin')}></canvas>
+    {dmc&&<label class="zoom">Zoom <input type="range" data-zoom min=".75" max="2" step=".05" value="1" /></label>}
     <div class="turns">
      <button id="front">{t('Frente','Front','Frente')}</button>
      <button id="turn">{t('Girar','Rotate','Girar')} ↻</button>
