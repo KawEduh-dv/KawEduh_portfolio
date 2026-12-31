@@ -56,9 +56,15 @@ body{background-color:#edf2f5;background-image:linear-gradient(#5277950a 1px,tra
 .back-site {color:inherit;margin-left:auto}
 .community {margin:14px 0;padding:14px;border:1px solid #a1b6c9;background:#e7f4ff;color:#152c42;border-radius:10px}
 main .community {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.community fieldset {margin:0;padding:0;border:0;min-width:0}
+.community fieldset {display:block;margin:0;padding:0;border:0;min-width:0;width:100%}
+.community [data-rating],main [data-rating="pack"] {min-width:0;max-width:100%}
+.community .rating-stars {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,234px);gap:4px;margin:7px 0}
+main [data-rating="pack"] {flex:0 1 234px}
+#viewer [data-rating="skin"] {padding:10px;margin:4px 0}
+#viewer .file-total {margin:0}
+#viewer #model-zip {width:100%;box-sizing:border-box}
 .community legend {font-weight:700}
-.rating-stars button {min-width:36px;min-height:38px;border:1px solid #64829b;background:white;color:#253b50;margin:3px;border-radius:5px}
+.rating-stars button {min-width:0;min-height:42px;padding:0;font-size:18px;border:1px solid #64829b;background:white;color:#253b50;margin:0;border-radius:5px}
 .rating-stars .filled {background:#ffd458;color:#152c42}
 .community output {display:block;font-size:.88rem;margin-top:4px}
 .community [role=status]:empty {display:none}
