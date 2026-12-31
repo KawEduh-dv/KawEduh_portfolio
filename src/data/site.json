@@ -15,13 +15,13 @@
     "mcpedl": "https://mcpedl.com/user/kaweduh/"
   },
   "ads": {
-    "enabled": false,
+    "enabled": true,
     "approved": true,
     "publisher": "pub-2344862839723549",
     "slots": {
-      "article": "",
-      "case": ""
+      "article": "5734869216",
+      "case": "9945576967"
     },
-    "cmpId": ""
+    "cmp": "google"
   }
 }

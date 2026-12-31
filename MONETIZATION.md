@@ -1,6 +1,6 @@
 # Monetization and privacy
 
-All downloads and browser tools remain free. Ads are disabled in the initial production configuration. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
+All downloads and browser tools remain free. Manual display ads are enabled on individual add-on and documentation pages only. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
 
 ## Policy sources reviewed on 28 November 2026
 
@@ -13,12 +13,13 @@ All downloads and browser tools remain free. Ads are disabled in the initial pro
 | [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines) | Independent branding. Use the author's own project evidence and keep game assets and code outside the site distribution. |
 | [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) and [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) | Minimize stored data, separate optional permissions, honor global privacy signals, provide a privacy notice and withdrawal controls. Confirm the controller's contact, processors, disclosures, retention and applicable legal obligations before activating third parties. This records engineering choices and does not certify legal compliance. |
 
-## Enable AdSense after approval
+## AdSense and consent
 
-1. Verify the production domain in the AdSense portal and check its eligibility. Add the issued `pub-…` ID to `src/data/site.json`. This allows crawlers to verify the exact seller via `/ads.txt` while ad serving remains disabled. Avoid fabricated IDs or seller lines.
-2. Confirm the Google-certified CMP plan and configure Cookiebot to ask for marketing consent on every supported region, with visible reject and withdraw controls and translations. Enable IAB TCF where required, Google Advertising Products vendor permissions, and configure the correct production hostname.
-3. Set `cmpId` to the Cookiebot domain group ID and set the real numeric `article` and `case` slot IDs. Set `approved` and `enabled` only after the domain is approved and the privacy configuration is verified. Auto Ads must remain off in the AdSense dashboard. The site uses manual non-personalized placements and only requests Google resources after affirmative consent. Refusal and GPC/DNT skip ad requests.
-4. On an approved staging context, check consent and withdrawal, ad-blocking and no-fill behavior, console/CSP, responsive placement and layout shifts. Use provider debugging and test modes. Do not click or artificially produce impressions on your own ads. For an immediate rollback set `enabled` to false and redeploy.
+The domain is approved and the seller is authorized. Keep Auto ads off. The two responsive Display IDs in `src/data/site.json` map to KawEduh - Guias (article) and KawEduh - Projetos (case). Set `ads.enabled` to false and rebuild to disable the integration.
+
+The first-party choice (`kaweduh-ad-consent-v1`) is independent of audience measurement. A decline, GPC or DNT skips loading Google. On eligible pages, permission loads the AdSense tag and the published Google Privacy & messaging European message. Only a successful TCF response with GDPR out of scope or the required permissions can request a manual ad. Missing consent data leaves the slot empty. The Google message supports English, Portuguese and Spanish. Revocation is available in privacy preferences, with Google's regional controls on eligible pages.
+
+Run `npm test` and `npx playwright test qa/ads.spec.mjs` after building. Browser tests intercept the Google script to avoid real impressions. Check delivery in AdSense reports. Never generate test clicks on live ads.
 
 ## Optional analytics on Cloudflare D1
 

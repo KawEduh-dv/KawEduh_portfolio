@@ -5,7 +5,8 @@ export const publisherValid=(v)=>/^pub-\d{16}$/.test(v);
 const secure=(value)=>{
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&u.port==='';}catch{return false;}
 };
-export const adsEnabled=(a=site.ads)=>Boolean(a.enabled&&a.approved&&publisherValid(a.publisher)&&/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(a.cmpId));
+export const adsEnabled=(a=site.ads)=>Boolean(a.enabled&&a.approved&&publisherValid(a.publisher)&&a.cmp==='google'&&
+ ['article','case'].every(key=>/^\d{10}$/.test(a.slots?.[key]))&&a.slots.article!==a.slots.case);
 const validDate=(value)=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 const localized=(value)=>Array.isArray(value)&&value.length===3&&value.every(x=>typeof x==='string'&&x.trim());
 const packages={

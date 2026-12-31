@@ -28,11 +28,11 @@ test('release waits for São Paulo date and a valid public artifact',()=>{
  assert.equal(publicReleases(new Date('2026-12-20'),{...manifest,releases:[]}).length,0);
 });
 test('ads require approval, exact configuration, explicit permission and valid TCF',()=>{
- const settings={enabled:true,approved:true,publisher:'pub-1234567890123456',cmpId:'0d93be28-a688-44a5-bd5b-acb0b694dcff'};
+ const settings={enabled:true,approved:true,publisher:'pub-1234567890123456',cmp:'google',slots:{article:'1234567890',case:'1234567891'}};
  assert.equal(adsEnabled(settings),true);
  assert.equal(adsEnabled({...settings,approved:false}),false);
- assert.equal(adsEnabled({...settings,cmpId:''}),false);
- const good={gdprApplies:true,tcString:'tc',cmpId:134,cmpStatus:'loaded',eventStatus:'tcloaded',vendor:{consents:{755:true}},purpose:{consents:{1:true,2:true,7:true,9:true,10:true}}};
+ assert.equal(adsEnabled({...settings,cmp:''}),false);
+ const good={gdprApplies:true,tcString:'tc',cmpStatus:'loaded',eventStatus:'tcloaded',vendor:{consents:{755:true}},purpose:{consents:{1:true,2:true,7:true,9:true,10:true}}};
  assert.equal(adConsent(good,true),true);
  assert.equal(adConsent(good,false),false);
  assert.equal(adConsent({...good,vendor:{consents:{}}},true),false);

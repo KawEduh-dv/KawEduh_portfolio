@@ -22,7 +22,7 @@ const canonical=absolute(href(locale,pageKey,slug));
 const person={'@context':'https://schema.org','@type':'Person',name:'KawEduh',url:absolute(href(locale)),sameAs:[site.github,site.curseforge]};
 const structured=product?{'@context':'https://schema.org','@type':'SoftwareApplication',name:'Bedrock UI Manager',operatingSystem:[...new Set(publicReleases().map(({os})=>os).filter(os=>os!=='Multiple'))].join(', ')||'Windows',applicationCategory:'DeveloperApplication',url:absolute(href(locale,'product')),author:{'@type':'Person',name:'KawEduh'}}:person;
 const analytics=process.env.SITE_ANALYTICS==='true'&&!is404;
-const adActive=adsEnabled();
+const adActive=adsEnabled()&&!is404;
 const languageCode=locale==='pt-br'?'PT':locale.toUpperCase();
 const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lançamento','Release','Lanzamiento');
 ---
@@ -44,7 +44,6 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   <link rel="icon" href="/media/kaweduh-logo.png" type="image/png" />
   <link rel="preload" href="/fonts/minecraft-ten-v2.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/minecraft-seven-v2.woff" as="font" type="font/woff" crossorigin />
-  {adActive&&<script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={site.ads.cmpId} data-framework="TCF" data-culture={locale.slice(0,2)} async></script>}
   {!is404&&<script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')}></script>}
  </head>
  <body>
@@ -80,7 +79,14 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   <h2 id="privacy-heading">{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</h2>
   {analytics&&<><p>{t('A medição opcional registra páginas e cliques em arquivos. Você pode alterar a escolha a qualquer momento.','Optional analytics counts pages and file clicks. You can change your choice at any time.','La medición opcional registra páginas y clics en archivos. Puedes cambiar tu elección en cualquier momento.')}</p>
   <div class="actions"><button type="button" class="button" data-measure="no">{t('Recusar medição','Decline analytics','Rechazar medición')}</button><button type="button" class="button" data-measure="yes">{t('Permitir medição','Allow analytics','Permitir medición')}</button></div></>}
-  {adActive&&<button type="button" class="button" data-cmp-open>{t('Preferências de anúncios','Ad preferences','Preferencias publicitarias')}</button>}
+  {adActive&&<section data-ad-prefs>
+   <h3>{t('Publicidade opcional','Optional advertising','Publicidad opcional')}</h3>
+   <p>{t('Permitir que o Google AdSense use cookies e dados do dispositivo para exibir e medir anúncios não personalizados? Os downloads continuam gratuitos.','Allow Google AdSense to use cookies and device data to show and measure non-personalized ads? Downloads stay free.','¿Permitir que Google AdSense use cookies y datos del dispositivo para mostrar y medir anuncios no personalizados? Las descargas siguen siendo gratuitas.')}</p>
+   <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t('Como o Google usa os dados','How Google uses data','Cómo usa Google los datos')} ↗</a></p>
+   <div class="actions">
+    <button type="button" class="button" data-ad-choice="no">{t('Recusar anúncios','Decline ads','Rechazar anuncios')}</button>
+    <button type="button" class="button" data-ad-choice="yes">{t('Permitir anúncios','Allow ads','Permitir anuncios')}</button>
+    <button type="button" class="button" hidden data-cmp-open>{t('Preferências de anúncios','Ad preferences','Preferencias publicitarias')}</button></div></section>}
   <p><a href={href(locale,'privacy')}>{t('Política de privacidade','Privacy notice','Aviso de privacidad')}</a></p>
   <form method="dialog"><button class="button">{t('Fechar','Close','Cerrar')}</button></form>
  </dialog>}
