@@ -32,11 +32,17 @@ const ratings=[['pack','Avalie o PokéVox'],['skin','Avalie esta forma']];
  </template>)}
  <script is:inline src="/media/models/pokevox/viewer.js" defer></script>
  <script>
+  import '../../../scripts/download-counts.mjs';
   import {setupRatings} from '../../../scripts/item-ratings.mjs';
   import {initSuggestions} from '../../../scripts/skin-suggestions.mjs';
   const viewer=document.querySelector('#viewer');
   const update=setupRatings(document.body,()=>viewer.dataset.ratingTarget);
-  viewer.addEventListener('model-selection',update);
+  viewer.addEventListener('model-selection',()=>{
+   const id='pokevox/'+viewer.dataset.ratingTarget;
+   viewer.querySelector('#model-zip').href='/api/downloads?file='+encodeURIComponent(id);
+   viewer.querySelector('[data-download-count]').dataset.downloadCount=id;
+   update();
+  });
   initSuggestions(document.querySelector('[data-skin-suggestion]'));
  </script>
 </body>

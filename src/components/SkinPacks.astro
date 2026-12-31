@@ -1,4 +1,5 @@
 ---
+import Downloads from './Downloads.astro';
 import packs from '../data/skin-packs.json' with {type:'json'};
 import {href,tr} from '../data/i18n.mjs';
 import '../styles/anime-rush.css';
@@ -38,6 +39,7 @@ const ratings=[
    <div class="addon-tile-copy">
     <h2><a href={href(locale,'skinPack',item.slug)}>{item.name}</a></h2>
     <p>{item.skins.length} skins · {item.model} · Minecraft Bedrock</p>
+    <Downloads {locale} id={item.slug} button />
    </div>
    <div class="addon-tile-actions">
     <a class="button primary" href={href(locale,'skinPack',item.slug)}>{t('Ver galeria','Open gallery','Ver galería')} →</a>
@@ -51,7 +53,8 @@ const ratings=[
     <a class="tag" href={href(locale,'skins')}>← {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
     <h1><img src={base+'lettering.png'} width="800" height="420" alt="Devil May Cry" /></h1>
     <p>{pack.skins.length} skins · Slim · 128 × 128</p>
-    <a class="primary" href={base+pack.file} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+    <a class="primary" href={base+pack.file} data-pack-file={pack.slug} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+    <Downloads {locale} id={pack.slug} />
     <a class="suggestion-jump" href="#sugestoes">{t('Sugerir uma skin','Suggest a skin','Sugerir una skin')} ↘</a>
    </div>
    <picture>
@@ -65,7 +68,8 @@ const ratings=[
     <a class="tag" href={href(locale,'skins')}>Minecraft Bedrock · {t('Pacotes de skins','Skin packs','Paquetes de skins')}</a>
     <h1>{title.split(' ')[0]} <span>{title.split(' ').slice(1).join(' ')}</span></h1>
     <div class="info">{pack.skins.length} skins <i></i> {series.length} {t('animes','anime series','animes')} <i></i> {t('Modelo','Model','Modelo')} {pack.model}</div>
-    <a class="primary" href={base+pack.file} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+    <a class="primary" href={base+pack.file} data-pack-file={pack.slug} download={pack.file} data-metrics-download={pack.slug}>↓ {t('Baixar pacote','Download pack','Descargar paquete')} .mcpack</a>
+    <Downloads {locale} id={pack.slug} />
     <a class="suggestion-jump" href="#sugestoes">{t("Sugerir para a próxima versão","Suggest for the next release","Sugerir para la próxima versión")} ↓</a>
    </div>
    <img id="cover" src={base+'banner.webp'} width="1450" height="620" alt="" />
@@ -129,6 +133,7 @@ const ratings=[
     <h3 id="focusname" aria-live="polite"></h3>
     <p>{t('Arraste para girar. Use as setas para trocar de personagem.','Drag to rotate. Use the arrows to switch characters.','Arrastra para girar. Usa las flechas para cambiar de personaje.')}</p>
     <div data-rating="skin"></div>
+    <small class="file-total" data-download-count=""></small>
     <a class="primary" id="save" download>↓ {t('Salvar PNG','Save PNG','Guardar PNG')}</a>
     <div class="nav">
      <button class="arrow" id="prevSkin" aria-label={t('Skin anterior','Previous skin','Skin anterior')}>←</button>

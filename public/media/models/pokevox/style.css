@@ -112,3 +112,6 @@ main .community {display:flex;flex-wrap:wrap;align-items:center;justify-content:
 .pokevox-upcoming [role=status]:empty {display:none}
 .model-request-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
 .model-upcoming-link {color:#135771;text-underline-offset:3px;font-weight:700}
+.file-total{display:block;margin:8px 0;font-size:.9rem;font-weight:700}
+.community a[download],#model-zip{display:block;width:fit-content;max-width:100%;text-decoration:none;padding:10px 14px;text-align:center;white-space:normal;background:#145689;color:white;border-radius:8px;font-weight:700}
+.community a[download]:hover,#model-zip:hover{background:#103b60}

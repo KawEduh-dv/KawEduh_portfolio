@@ -28,7 +28,13 @@ export function initGallery(root){
   root.querySelector('#focusname').textContent=card.querySelector('.name').textContent;
   root.querySelector('#position').textContent=(visible.indexOf(card)+1)+' / '+visible.length;
   root.querySelector('.nav').hidden=visible.length<2;
-  save.href='/media/skins/'+root.dataset.skinPack+'/'+file;
+  const path='/media/skins/'+root.dataset.skinPack+'/'+file;
+  const counter=viewer.querySelector('[data-download-count]');
+  save.href=path;
+  if(counter){
+   counter.dataset.downloadCount=root.dataset.skinPack+'/'+card.dataset.id;
+   save.href='/api/downloads?file='+encodeURIComponent(counter.dataset.downloadCount);
+  }
   save.download=file;
   if(zoom)zoom.value=1;
   yaw=.43;
@@ -40,7 +46,7 @@ export function initGallery(root){
   try{
    if(!textures.has(file)){
     const img=new Image();
-    img.src=save.href;
+    img.src=path;
     await img.decode();
     const buffer=document.createElement('canvas');
     buffer.width=img.naturalWidth;

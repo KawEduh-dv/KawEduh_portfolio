@@ -1,4 +1,5 @@
 ---
+import Downloads from './Downloads.astro';
 import Layout from './Layout.astro';
 import Tools from './Tools.astro';
 import Info from './Info.astro';
@@ -102,6 +103,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
      <h2><a href={link('project',item.slug)}>{item.name}</a></h2>
      <AddonRating {locale} slug={item.slug} />
      <p>{get(item.descr)}</p>
+     <Downloads {locale} id={item.slug} addon />
     </div>
     <div class="addon-tile-actions">
      <a class="button" href={link('project',item.slug)}>{cursor}<span class="sr-only"> {item.name}</span></a>
@@ -121,6 +123,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
    <aside class="addon-download">
     <h2 class="frame-bar">{freeDownload}</h2>
     <div class="addon-download-body">
+     <Downloads {locale} id={project.slug} addon />
      <p class="addon-category">{project.cats.map(c=>get(categories[c])).join(' · ')} · Minecraft Bedrock</p>
      <a class="button primary" href={cf(project)+'/files'} data-metrics-download={project.slug}>{addonFiles}<span aria-hidden="true">↗</span></a>
      <p>{t('Confira a versão do jogo e as instruções na página da publicação antes de importar o addon.','Check game version and instructions on the publication page before importing the add-on.','Comprueba la versión del juego y las instrucciones de publicación antes de importar el complemento.')}</p>

@@ -16,7 +16,7 @@
   },
   "ads": {
     "enabled": false,
-    "approved": false,
+    "approved": true,
     "publisher": "pub-2344862839723549",
     "slots": {
       "article": "",

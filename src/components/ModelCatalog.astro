@@ -1,4 +1,5 @@
 ---
+import Downloads from './Downloads.astro';
 import modelPacks from '../data/model-packs.json' with {type:'json'};
 import {href,tr} from '../data/i18n.mjs';
 const {locale,home=false}=Astro.props;
@@ -16,6 +17,7 @@ const t=tr(locale);
    <div class="addon-tile-copy">
     <h3><a href={'/modelos/'+pack.slug+'/'}>{pack.name}</a></h3>
     <p>{pack.species} {t('espécies','species','especies')} · {pack.models.length} {t('modelos e formas','models and forms','modelos y formas')}</p>
+    <Downloads {locale} id={pack.slug} button format="ZIP" />
    </div>
    <div class="addon-tile-actions">
     <a class="button primary" href={'/modelos/'+pack.slug+'/'}>{t('Abrir galeria','Open gallery','Abrir galería')} <span aria-hidden="true">→</span></a>

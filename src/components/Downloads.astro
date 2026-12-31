@@ -1,0 +1,22 @@
+---
+import {tr} from '../data/i18n.mjs';
+const {locale,id,addon=false,button=false,format='.mcpack'}=Astro.props;
+const t=tr(locale);
+const totals={'creative-secrets-catalog':'1.4K','camera-plus':'108','secret-passages':'245','kaweduh-pc':'4.3K','npc-studio-maker':'1.9K','universal-camo-blocks':'7.5K'};
+const total=totals[id];
+const label=t('Baixar','Download','Descargar');
+---
+{addon ? <>
+ {total&&<small class="file-total">↓ {locale==='en'?total:total.replace('.',',').replace('K',' mil')} {t('downloads','downloads','descargas')} · CurseForge · {locale==='en'?'2026-12-31':'31/12/2026'}</small>}
+ {button&&<a class="button" href={'https://www.curseforge.com/minecraft-bedrock/addons/'+id+'/files'} data-metrics-download={id}>{label} · CurseForge ↗</a>}
+</> : <>
+ <small class="file-total" data-download-count={id}></small>
+ {button&&<a class="button" href={'/api/downloads?file='+id} download data-metrics-download={id}>↓ {label} {format}</a>}
+</>}
+<style is:global>
+ .file-total{display:block;min-height:1.4em;font:600 .84rem/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;margin:.5rem 0;color:inherit}
+ .file-total + .button{max-width:100%;margin-bottom:.45rem}
+</style>
+<script>
+ import '../scripts/download-counts.mjs';
+</script>
