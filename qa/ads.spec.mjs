@@ -53,7 +53,7 @@ test('legacy declines, privacy signals and unavailable regions skip Google',asyn
  let requests=0;
  await page.route('https://pagead2.googlesyndication.com/**',route=>{requests++;return route.abort();});
  await page.route('**/api/ad-availability',route=>route.fulfill({json:{available:false}}));
- await page.goto('/');
+ await Promise.all([page.waitForResponse('**/api/ad-availability'),page.goto('/')]);
  await expect(page.locator('[data-ad-unit]')).toBeHidden();
  await page.unroute('**/api/ad-availability');
  await page.route('**/api/ad-availability',route=>route.fulfill({json:{available:true}}));
@@ -78,4 +78,41 @@ test('public content and standalone galleries have a manual slot away from contr
   await page.goto(path);
   await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
  }
+});
+
+test('Brazil uses one inline notice, persists refusal and supports withdrawal',async({page})=>{
+ let requests=0;
+ await page.route('**/api/ad-availability',route=>route.fulfill({json:{available:true,requiresLocalConsent:true}}));
+ await page.route('https://pagead2.googlesyndication.com/**',route=>{
+  requests++;
+  return route.fulfill({contentType:'application/javascript',body:'/* Google tag loaded without a regional consent callback */'});
+ });
+ const notice=page.locator('[data-br-ad-privacy]');
+ const details=notice.locator('details');
+ const reject=notice.locator('[data-br-ad-choice=no]');
+ const allow=notice.locator('[data-br-ad-choice=yes]');
+ await page.goto('/');
+ await expect(notice).toHaveCount(1);
+ await expect(notice).toBeVisible();
+ await expect(reject).toBeVisible();
+ await expect(page.locator('dialog[open], [data-ad-unit] button')).toHaveCount(0);
+ expect(requests).toBe(0);
+ await reject.click();
+ await page.goto('/modelos/pokevox/');
+ await expect(notice).toBeVisible();
+ await expect(details).not.toHaveAttribute('open');
+ expect(requests).toBe(0);
+ await details.locator('summary').click();
+ await expect(reject).toHaveAttribute('aria-pressed','true');
+ await allow.click();
+ await expect(page.locator('[data-ad-unit] ins')).toBeVisible();
+ expect(requests).toBe(1);
+ await page.goto('/bedrock-ui-manager/download/');
+ await expect(page.locator('[data-ad-unit] ins')).toBeVisible();
+ expect(requests).toBe(2);
+ await details.locator('summary').click();
+ await expect(allow).toHaveAttribute('aria-pressed','true');
+ await Promise.all([page.waitForEvent('load'),reject.click()]);
+ await expect(page.locator('[data-ad-unit]')).toBeHidden();
+ expect(requests).toBe(2);
 });

@@ -66,11 +66,11 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
   </nav>
  </header>
  <main id="main" tabindex="-1"><slot />{adActive&&<AdSlot {locale} position={pageKey==='download'?'download':'home'} />}</main>
+ {adActive&&<AdPreferences {locale} />}
  <footer class="footer"><div class="wrap">
   <div class="footer-grid">
    <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span></span></a>
    <nav aria-label={t('Rodapé','Footer','Pie de página')}>{footer.map(([key,label])=><a href={href(locale,key)}>{label}</a>)}
-    {adActive&&<AdPreferences {locale} />}
     <a href="/admin/">{t('Administração','Admin access','Administración')}</a>
     {analytics&&<button type="button" class="text-button" data-privacy-open>{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</button>}
    </nav>

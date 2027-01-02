@@ -17,7 +17,7 @@ All downloads and browser tools remain free. One manual display ad can appear at
 
 The domain is approved and the seller is authorized. Keep Auto ads off. The `home` slot in `src/data/site.json` uses the existing responsive display unit 5734869216. The `download` slot uses 9945576967. Set `ads.enabled` to false and rebuild to disable the integration.
 
-The site uses Google's published regional consent message. An edge endpoint excludes Brazil and unknown locations. Brazil stays excluded while there is no configured local advertising consent flow. Previous site refusals, GPC and DNT skip the Google tag. Ad slots are filled only after the Google API returns permitted TCF data or confirms that advertising consent does not apply. The footer can reopen the regional Google message. Audience measurement remains an independent opt-in in the footer.
+The site uses Google's published regional consent message. An edge endpoint identifies Brazil and excludes unknown locations. In Brazil, a single inline footer notice stores the local advertising decision and supports withdrawal. The Google tag loads only after opt-in in Brazil. Previous site refusals, GPC and DNT skip the Google tag. Ad slots are filled only after the Google API returns permitted TCF data or confirms that advertising consent does not apply. The footer can reopen the regional Google message. Audience measurement remains an independent opt-in in the footer.
 
 Run `npm test` and `npx playwright test qa/ads.spec.mjs` after building. Browser tests intercept the Google script to avoid real impressions. Check delivery in AdSense reports. Never generate test clicks on live ads.
 

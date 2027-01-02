@@ -1,3 +1,5 @@
+import skinPacks from '../data/skin-packs.json' with {type:'json'};
+
 const endpoint='/api/admin/comments';
 const statusLine=document.querySelector('[data-admin-status]');
 const loginPanel=document.querySelector('[data-admin-login]');
@@ -131,7 +133,52 @@ function card(entry) {
  return element;
 }
 
+async function refreshSkinDownloads(pack){
+ let counts;
+ try{
+  const response=await fetch('/api/downloads',{credentials:'omit',cache:'no-store'});
+  if(!response.ok)throw new Error('Counts unavailable');
+  counts=await response.json();
+ }catch{
+  statusLine.textContent='Não foi possível carregar a contagem de downloads.';
+  return false;
+ }
+ selected='skin-downloads';
+ selectedPack=pack;
+ packSelect.value=pack;
+ packFilter.hidden=false;
+ for(const filter of filters)filter.setAttribute('aria-pressed',String(filter.dataset.statusFilter===selected));
+ dashboard.querySelector('h2').textContent='Downloads de skins';
+ const quantity=new Intl.NumberFormat('pt-BR');
+ const countFor=id=>Number.isSafeInteger(counts?.[id])&&counts[id]>0?counts[id]:0;
+ const sections=skinPacks.filter(item=>!pack||item.slug===pack).map(item=>{
+  const section=document.createElement('section');
+  section.className='admin-comment';
+  const rows=item.skins.map(skin=>({...skin,total:countFor(item.slug+'/'+skin.id)}))
+   .filter(skin=>skin.total>0)
+   .sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name,'pt-BR'));
+  section.append(
+   textElement('h3',item.name),
+   textElement('p','Pacote completo (.mcpack) · '+quantity.format(countFor(item.slug))),
+   textElement('p','Downloads de PNGs individuais · '+quantity.format(rows.reduce((sum,skin)=>sum+skin.total,0)))
+  );
+  if(!rows.length)section.append(textElement('p','Nenhuma skin individual recebeu download registrado.'));
+  else{
+   const entries=document.createElement('ul');
+   for(const skin of rows)entries.append(textElement('li',skin.name+' · '+skin.series+' · '+quantity.format(skin.total)));
+   section.append(entries);
+  }
+  return section;
+ });
+ list.replaceChildren(...sections);
+ loadMore.hidden=true;
+ next=null;
+ statusLine.textContent='';
+ return true;
+}
+
 async function refresh(append=false,status=selected,pack=selectedPack) {
+ if(status==='skin-downloads')return refreshSkinDownloads(pack);
  const query=new URLSearchParams({status});
  if(skinQueues.has(status)&&pack)query.set('pack',pack);
  if(append&&next) query.set('before',next);
