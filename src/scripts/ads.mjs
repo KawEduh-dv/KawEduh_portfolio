@@ -20,11 +20,19 @@ export function initAds(html){
   return;
  }
  let choice,loaded=false,permission=false;
+ let consentCallbackQueued=false;
+ let hasRegionalResponse=false;
+ function updatePermission(next){
+  const previous=permission;
+  permission=next&&choice==='yes';
+  if(permission)slots.forEach(fill);
+  else if(previous)location.reload();
+ }
  try{choice=localStorage.getItem(key);}catch{}
  const activated=new WeakSet();
  function fill(slot){
   const unit=slot.querySelector('ins');
-  if(!permission||activated.has(slot)||!unit?.offsetWidth)return;
+  if(choice!=='yes'||!permission||activated.has(slot)||!unit?.offsetWidth)return;
   activated.add(slot);
   slot.classList.add('ad-visible');
   unit.classList.add('adsbygoogle');
@@ -34,22 +42,37 @@ export function initAds(html){
  function load(){
   if(loaded||!slots.length||choice!=='yes')return;
   loaded=true;
-  const fc=window.googlefc??={};
-  fc.callbackQueue??=[];
-  fc.callbackQueue.push({CONSENT_API_READY:()=>{
-   window.__tcfapi?.('addEventListener',0,(tc,ok)=>{
-    if(renew)renew.hidden=!(ok&&tc?.gdprApplies===true);
-    const was=permission;
-    permission=adConsent(tc,ok&&choice==='yes');
-    if(permission)slots.forEach(fill);
-    else if(was)location.reload();
-   });
-  }});
+  if(!consentCallbackQueued){
+   consentCallbackQueued=true;
+   const fc=window.googlefc??={};
+   fc.callbackQueue??=[];
+   fc.callbackQueue.push({CONSENT_API_READY:()=>{
+    window.__tcfapi?.('addEventListener',0,(tc,ok)=>{
+     if(renew)renew.hidden=!(ok&&tc?.gdprApplies===true);
+     hasRegionalResponse=true;
+     updatePermission(adConsent(tc,ok));
+    });
+   }});
+   fc.callbackQueue.push({CONSENT_MODE_DATA_READY:()=>{
+    // Some regions complete Funding Choices without a TCF response.
+    if(hasRegionalResponse)return;
+    const status=fc.getGoogleConsentModeValues?.();
+    const notApplicable=fc.ConsentModePurposeStatusEnum?.CONSENT_MODE_PURPOSE_STATUS_NOT_APPLICABLE;
+    updatePermission(notApplicable!==undefined&&
+     status?.adStoragePurposeConsentStatus===notApplicable&&
+     status?.adUserDataPurposeConsentStatus===notApplicable);
+   }});
+  }
   for(const slot of slots)resize.observe(slot);
   (window.adsbygoogle??=[]).requestNonPersonalizedAds=1;
   const tag=document.createElement('script');
   tag.async=true;tag.crossOrigin='anonymous';
   tag.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-'+html.dataset.ads;
+  tag.addEventListener('error',()=>{
+   // Permit another explicit choice to retry a script that failed to load.
+   loaded=false;
+   tag.remove();
+  },{once:true});
   document.head.append(tag);
  }
  function render(){

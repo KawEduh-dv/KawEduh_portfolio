@@ -180,8 +180,9 @@ textarea{font: .88rem/1.5 var(--mono);resize:vertical}
 .gallery-dialog img{max-height:64vh;margin-inline:auto;object-fit:contain}
 .gallery-dialog figcaption{padding:8px 0;color:var(--muted)}
 .ad-slot{container-type:inline-size;max-width:850px;margin:32px auto 0;text-align:center;border-top:1px solid var(--border);padding-top:8px;color:var(--muted);font-size:.8rem}
-.ad-slot .ad-banner{display:block;width:300px;height:100px;margin:5px auto 0}
-@container (max-width:299px){.ad-slot .ad-banner{display:none}}
+.ad-slot .ad-banner{display:block;width:250px;height:100px;margin:5px auto 0}
+@container (width < 250px){.ad-slot .ad-banner{display:none}}
+@container (min-width:300px){.ad-slot .ad-banner{width:300px}}
 @container (min-width:468px){.ad-slot .ad-banner{width:468px;height:60px}}
 @container (min-width:728px){.ad-slot .ad-banner{width:728px;height:90px}}
 @media(max-width:960px){
