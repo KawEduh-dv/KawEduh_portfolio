@@ -6,7 +6,7 @@ const secure=(value)=>{
  try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&u.port==='';}catch{return false;}
 };
 export const adsEnabled=(a=site.ads)=>Boolean(a.enabled&&a.approved&&publisherValid(a.publisher)&&a.cmp==='google'&&
- /^\d{10}$/.test(a.slots?.home));
+ ['home','download'].every(key=>/^\d{10}$/.test(a.slots?.[key]))&&a.slots.home!==a.slots.download);
 const validDate=(value)=>/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 const localized=(value)=>Array.isArray(value)&&value.length===3&&value.every(x=>typeof x==='string'&&x.trim());
 const packages={

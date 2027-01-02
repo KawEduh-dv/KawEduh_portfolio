@@ -4,6 +4,7 @@ import Layout from './Layout.astro';
 import Tools from './Tools.astro';
 import Info from './Info.astro';
 import Home from './Home.astro';
+import AdSlot from './AdSlot.astro';
 import ModelCatalog from './ModelCatalog.astro';
 import SkinPacks from './SkinPacks.astro';
 import packs from '../data/skin-packs.json' with {type:'json'};
@@ -174,6 +175,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
    {pageKey==='download'&&groups.size>1&&<a class="button" href={link('releases')}>{headings.releases[0]} →</a>}
   </>}
   <div class="reading"><h2>{t('Antes de instalar','Before installing','Antes de instalar')}</h2><p>{t('Os downloads são gratuitos. Confira o SHA-256 e os requisitos da versão antes de abrir o arquivo.','Downloads are free. Check the SHA-256 and release requirements before opening the file.','Las descargas son gratuitas. Comprueba el SHA-256 y los requisitos de la versión antes de abrir el archivo.')}</p><a href={link('article','windows')}>{get(docs[1].title)} →</a></div>
+  {pageKey==='download'&&<AdSlot {locale} position="download" />}
  </>}
  {pageKey==='docs'&&<>
   <form class="filter" data-filter role="search"><label>{searchDocs}<input name="q" type="search" /></label><button type="reset" class="button">{labels.clear}</button></form><p data-empty role="status" hidden>{labels.none}</p>

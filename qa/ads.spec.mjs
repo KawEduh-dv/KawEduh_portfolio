@@ -48,7 +48,11 @@ test('blocked ads leave downloads usable',async({page})=>{
  await expect(page.locator('a[href*="curseforge.com/minecraft-bedrock/"][href$="/files"]')).toBeVisible();
  await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
  await page.goto('/bedrock-ui-manager/download/');
- await expect(page.locator('[data-ad-unit],script[src*="googlesyndication"]')).toHaveCount(0);
+ await expect(page.locator('[data-ad-unit]')).toHaveAttribute('data-ad-unit','9945576967');
+ await expect(page.locator('.release-assets a[data-metrics-download]').first()).toBeVisible();
+ expect(await page.locator('.release-assets').first().evaluate(el=>
+  Boolean(el.compareDocumentPosition(document.querySelector('[data-ad-unit]'))&Node.DOCUMENT_POSITION_FOLLOWING)
+ )).toBe(true);
 });
 
 test('a blocked script can be retried by choosing Allow again',async({page})=>{
@@ -101,7 +105,7 @@ test('one manual slot at the end of each localized home',async({page})=>{
   await expect(page.locator('[data-ad-unit]')).toHaveCount(1);
   await expect(page.locator('main > [data-ad-unit]:nth-last-child(1 of :not(dialog))')).toHaveCount(1);
  }
- for(const path of ['/docs/quick-start/','/projetos/camera-plus/','/skins/devil-may-cry/','/bedrock-ui-manager/download/']){
+ for(const path of ['/docs/quick-start/','/projetos/camera-plus/','/skins/devil-may-cry/']){
   await page.goto(path);
   await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
  }

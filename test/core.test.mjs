@@ -28,7 +28,7 @@ test('release waits for São Paulo date and a valid public artifact',()=>{
  assert.equal(publicReleases(new Date('2026-12-20'),{...manifest,releases:[]}).length,0);
 });
 test('ads require approval, exact configuration, explicit permission and valid TCF',()=>{
- const settings={enabled:true,approved:true,publisher:'pub-1234567890123456',cmp:'google',slots:{home:'1234567890'}};
+ const settings={enabled:true,approved:true,publisher:'pub-1234567890123456',cmp:'google',slots:{home:'1234567890',download:'1234567891'}};
  assert.equal(adsEnabled(settings),true);
  assert.equal(adsEnabled({...settings,approved:false}),false);
  assert.equal(adsEnabled({...settings,cmp:''}),false);

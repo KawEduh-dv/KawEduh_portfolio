@@ -1,6 +1,6 @@
 # Monetization and privacy
 
-All downloads and browser tools remain free. A single manual display ad can appear at the end of the home page in each locale. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
+All downloads and browser tools remain free. One manual display ad can appear at the end of the home page and another at the end of the Bedrock UI Manager download page in each locale. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
 
 ## Policy sources reviewed on 28 November 2026
 
@@ -15,7 +15,7 @@ All downloads and browser tools remain free. A single manual display ad can appe
 
 ## AdSense and consent
 
-The domain is approved and the seller is authorized. Keep Auto ads off. The `home` slot in `src/data/site.json` uses the existing responsive display unit 5734869216. Set `ads.enabled` to false and rebuild to disable the integration.
+The domain is approved and the seller is authorized. Keep Auto ads off. The `home` slot in `src/data/site.json` uses the existing responsive display unit 5734869216. The `download` slot uses 9945576967. Set `ads.enabled` to false and rebuild to disable the integration.
 
 The first-party choice (`kaweduh-ad-consent-v1`) is independent of audience measurement. A decline, GPC or DNT skips loading Google. On eligible pages, permission loads the AdSense tag and the published Google Privacy & messaging European message. Only a successful TCF response with GDPR out of scope or the required permissions can request a manual ad. Missing consent data leaves the slot empty. The Google message supports English, Portuguese and Spanish. Revocation is available in privacy preferences, with Google's regional controls on eligible pages.
 
