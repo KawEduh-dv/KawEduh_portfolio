@@ -1,6 +1,6 @@
 # Monetization and privacy
 
-All downloads and browser tools remain free. Manual display ads are enabled on individual add-on and documentation pages only. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
+All downloads and browser tools remain free. A single manual display ad can appear at the end of the home page in each locale. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
 
 ## Policy sources reviewed on 28 November 2026
 
@@ -15,7 +15,7 @@ All downloads and browser tools remain free. Manual display ads are enabled on i
 
 ## AdSense and consent
 
-The domain is approved and the seller is authorized. Keep Auto ads off. The two responsive Display IDs in `src/data/site.json` map to KawEduh - Guias (article) and KawEduh - Projetos (case). Set `ads.enabled` to false and rebuild to disable the integration.
+The domain is approved and the seller is authorized. Keep Auto ads off. The `home` slot in `src/data/site.json` uses the existing responsive display unit 5734869216. Set `ads.enabled` to false and rebuild to disable the integration.
 
 The first-party choice (`kaweduh-ad-consent-v1`) is independent of audience measurement. A decline, GPC or DNT skips loading Google. On eligible pages, permission loads the AdSense tag and the published Google Privacy & messaging European message. Only a successful TCF response with GDPR out of scope or the required permissions can request a manual ad. Missing consent data leaves the slot empty. The Google message supports English, Portuguese and Spanish. Revocation is available in privacy preferences, with Google's regional controls on eligible pages.
 

@@ -9,9 +9,9 @@ for(const width of [320,360,1280])test('manual ads only after opt-in '+width,asy
    window.googlefc.callbackQueue[0].CONSENT_API_READY();
   `});
  });
- await page.goto('/projetos/camera-plus/');
+ await page.goto('/');
  const ad=page.locator('[data-ad-unit]');
- await expect(ad).toHaveAttribute('data-ad-unit','9945576967');
+ await expect(ad).toHaveAttribute('data-ad-unit','5734869216');
  await page.locator('[data-ad-options]').click();
  await page.locator('[data-ad-choice=no]').click();
  await expect(page.locator('[data-ad-options]')).toBeHidden();
@@ -29,7 +29,7 @@ for(const width of [320,360,1280])test('manual ads only after opt-in '+width,asy
  await expect(ad.locator('ins')).toBeVisible();
  expect((await ad.boundingBox()).y).toBe(top);
  expect(await page.evaluate(()=>window.adsbygoogle.length)).toBe(1);
- await page.goto('/docs/quick-start/');
+ await page.goto('/en/');
  await expect(ad).toHaveAttribute('data-ad-unit','5734869216');
  await page.waitForFunction(()=>window.signal);
  await page.evaluate(()=>window.signal({gdprApplies:false},true));
@@ -41,10 +41,12 @@ for(const width of [320,360,1280])test('manual ads only after opt-in '+width,asy
 });
 test('blocked ads leave downloads usable',async({page})=>{
  await page.route('https://pagead2.googlesyndication.com/**',r=>r.abort());
- await page.goto('/projetos/camera-plus/');
+ await page.goto('/');
  await page.locator('[data-ad-options]').click();
  await page.locator('[data-ad-choice=yes]').click();
+ await page.goto('/projetos/camera-plus/');
  await expect(page.locator('a[href*="curseforge.com/minecraft-bedrock/"][href$="/files"]')).toBeVisible();
+ await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
  await page.goto('/bedrock-ui-manager/download/');
  await expect(page.locator('[data-ad-unit],script[src*="googlesyndication"]')).toHaveCount(0);
 });
@@ -55,7 +57,7 @@ test('a blocked script can be retried by choosing Allow again',async({page})=>{
   attempts++;
   return route.abort();
  });
- await page.goto('/projetos/camera-plus/');
+ await page.goto('/');
  await page.locator('[data-ad-options]').click();
  await page.locator('[data-ad-choice=yes]').click();
  await expect.poll(()=>attempts).toBe(1);
@@ -79,7 +81,7 @@ test('explicit non-applicability enables a manual ad without a TCF response',asy
    };
   `});
  });
- await page.goto('/projetos/camera-plus/');
+ await page.goto('/');
  expect(requests).toBe(0);
  await page.locator('[data-ad-options]').click();
  await page.locator('[data-ad-choice=yes]').click();
@@ -91,4 +93,16 @@ test('explicit non-applicability enables a manual ad without a TCF response',asy
  await page.evaluate(()=>window.signalRegional(3,3));
  await expect(page.locator('[data-ad-unit] ins')).toBeVisible();
  expect(await page.evaluate(()=>window.adsbygoogle.length)).toBe(1);
+});
+
+test('one manual slot at the end of each localized home',async({page})=>{
+ for(const path of ['/','/en/','/es/']){
+  await page.goto(path);
+  await expect(page.locator('[data-ad-unit]')).toHaveCount(1);
+  await expect(page.locator('main > [data-ad-unit]:nth-last-child(1 of :not(dialog))')).toHaveCount(1);
+ }
+ for(const path of ['/docs/quick-start/','/projetos/camera-plus/','/skins/devil-may-cry/','/bedrock-ui-manager/download/']){
+  await page.goto(path);
+  await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
+ }
 });

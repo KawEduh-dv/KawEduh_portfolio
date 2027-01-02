@@ -6,7 +6,7 @@ const data=site.ads.slots[position];
 const slot=typeof data==='string'&&/^\d{5,20}$/.test(data)?data:'';
 const t=tr(locale);
 ---
-{adsEnabled()&&slot&&<aside class="ad-slot" aria-label={t('Publicidade','Advertisement','Publicidad')} data-ad-unit={slot}>
+{adsEnabled()&&slot&&<aside class="wrap ad-slot" aria-label={t('Publicidade','Advertisement','Publicidad')} data-ad-unit={slot}>
  <div class="ad-options" hidden>
   <button type="button" class="button" data-ad-options>{t('Configurar publicidade opcional','Manage optional advertising','Configurar publicidad opcional')}</button>
  </div>

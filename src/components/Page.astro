@@ -3,7 +3,6 @@ import Downloads from './Downloads.astro';
 import Layout from './Layout.astro';
 import Tools from './Tools.astro';
 import Info from './Info.astro';
-import AdSlot from './AdSlot.astro';
 import Home from './Home.astro';
 import ModelCatalog from './ModelCatalog.astro';
 import SkinPacks from './SkinPacks.astro';
@@ -141,7 +140,6 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
   <AddonGallery {locale} {project} publication={cf(project)} />
   <div class="reading addon-details"><h2>{t('O problema','The problem','El problema')}</h2><p>{get(project.problem)}</p><h2>{t('O que desenvolvi','What I built','Qué desarrollé')}</h2><p>{get(project.work)}</p><h2>{t('Como verificar','How to verify','Cómo comprobarlo')}</h2><p>{t('Veja a descrição, as imagens e as versões publicadas. Teste a versão compatível em uma cópia de um mundo antes de ativá-la no seu projeto.','Read the description, review the images and check published versions. Test a compatible build on a world copy before enabling it in your project.','Lee la descripción, revisa las imágenes y comprueba las versiones publicadas. Prueba una versión compatible en una copia del mundo antes de activarla en tu proyecto.')}</p><a href={cf(project)}>CurseForge ↗</a></div>
   <AddonFeedback {locale} slug={project.slug} />
-  <AdSlot {locale} position="case"/>
  </>}
  {pageKey==='product'&&<>
   <div class="case-grid product-grid"><figure class="frame"><div class="frame-bar">Bedrock UI Manager<span class="frame-right">JSON UI</span></div><a href={shot(managerShots.editor)} data-gallery data-caption={captions[0]} aria-label={imageLabel}><img src={shot(managerShots.editor)} width={media.editor[0]} height={media.editor[1]} alt={captions[0]} /></a><figcaption>{captions[0]}</figcaption></figure>
@@ -182,7 +180,7 @@ const isAnalytics=process.env.SITE_ANALYTICS==='true';
   <div class="doc-index">{docs.map(item=><article data-entry><h2><a href={link('article',item.slug)}>{get(item.title)} <span aria-hidden="true">→</span></a></h2><p>{get(item.desc)}</p></article>)}</div>
  </>}
  {pageKey==='article'&&article&&<>
-  <div class="article-layout"><nav class="article-nav" aria-label={headings.docs[0]}>{docs.map(item=><a href={link('article',item.slug)} aria-current={item.slug===slug?'page':undefined}>{get(item.title)}</a>)}</nav><article class="reading">{article.sections.map(([heading,body])=><section><h2>{get(heading)}</h2><p>{get(body)}</p></section>)}<p><a href={link(slug==='json-ui-layout'?'tools':'support')}>{slug==='json-ui-layout'?headings.tools[0]:headings.support[0]} →</a></p></article></div><AdSlot {locale} position="article"/>
+  <div class="article-layout"><nav class="article-nav" aria-label={headings.docs[0]}>{docs.map(item=><a href={link('article',item.slug)} aria-current={item.slug===slug?'page':undefined}>{get(item.title)}</a>)}</nav><article class="reading">{article.sections.map(([heading,body])=><section><h2>{get(heading)}</h2><p>{get(body)}</p></section>)}<p><a href={link(slug==='json-ui-layout'?'tools':'support')}>{slug==='json-ui-layout'?headings.tools[0]:headings.support[0]} →</a></p></article></div>
  </>}
  {pageKey==='tools'&&<Tools {locale}/>}
  {['about','services','contact','support','privacy','terms','licenses','404'].includes(pageKey)&&<Info {locale} {pageKey} />}
