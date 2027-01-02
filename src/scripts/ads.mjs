@@ -84,12 +84,9 @@ export function initAds(html){
  for(const button of choices)button.addEventListener('click',()=>{
   choice=button.dataset.adChoice;
   try{localStorage.setItem(key,choice);}catch{}
-  document.querySelector('[data-privacy]')?.close();
+  button.closest('[data-privacy]')?.close();
   render();
  });
- for(const button of document.querySelectorAll('[data-ad-options]')){
-  button.addEventListener('click',()=>document.querySelector('[data-privacy-open]')?.click());
- }
  renew?.addEventListener('click',()=>{
   document.querySelector('[data-privacy]')?.close();
   window.googlefc?.showRevocationMessage?.();

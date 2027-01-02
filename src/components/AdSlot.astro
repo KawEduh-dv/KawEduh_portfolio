@@ -8,7 +8,11 @@ const t=tr(locale);
 ---
 {adsEnabled()&&slot&&<aside class="wrap ad-slot" aria-label={t('Publicidade','Advertisement','Publicidad')} data-ad-unit={slot}>
  <div class="ad-options" hidden>
-  <button type="button" class="button" data-ad-options>{t('Configurar publicidade opcional','Manage optional advertising','Configurar publicidad opcional')}</button>
+  <p>{t('Permitir cookies do Google para anúncios não personalizados?', 'Allow Google cookies for non-personalized ads?', '¿Permitir cookies de Google para anuncios no personalizados?')}</p>
+  <div class="ad-choice-buttons">
+   <button type="button" class="button" data-ad-choice="no">{t('Recusar', 'Decline', 'Rechazar')}</button>
+   <button type="button" class="button" data-ad-choice="yes">{t('Permitir anúncios', 'Allow ads', 'Permitir anuncios')}</button>
+  </div>
  </div>
  <span>{t('Publicidade','Advertisement','Publicidad')}</span>
  <ins class="ad-banner" data-ad-client={'ca-'+site.ads.publisher} data-ad-slot={slot}></ins>

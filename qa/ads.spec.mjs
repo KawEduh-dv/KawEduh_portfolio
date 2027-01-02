@@ -12,12 +12,13 @@ for(const width of [320,360,1280])test('manual ads only after opt-in '+width,asy
  await page.goto('/');
  const ad=page.locator('[data-ad-unit]');
  await expect(ad).toHaveAttribute('data-ad-unit','5734869216');
- await page.locator('[data-ad-options]').click();
- await page.locator('[data-ad-choice=no]').click();
- await expect(page.locator('[data-ad-options]')).toBeHidden();
+ await expect(page.locator('[data-privacy]')).toBeHidden();
+ await page.locator('.ad-options [data-ad-choice=no]').click();
+ await expect(page.locator('.ad-options')).toBeHidden();
+ await expect(page.locator('[data-privacy]')).toBeHidden();
  expect(requests).toBe(0);
  await page.locator('[data-privacy-open]').click();
- await page.locator('[data-ad-choice=yes]').click();
+ await page.locator('[data-privacy] [data-ad-choice=yes]').click();
  await page.waitForFunction(()=>window.signal);
  await page.evaluate(()=>window.signal({gdprApplies:true,cmpStatus:'loaded',eventStatus:'useractioncomplete',tcString:'test'},true));
  await expect(ad.locator('ins')).toBeHidden();
@@ -35,15 +36,15 @@ for(const width of [320,360,1280])test('manual ads only after opt-in '+width,asy
  await page.evaluate(()=>window.signal({gdprApplies:false},true));
  await expect(ad.locator('ins')).toBeVisible();
  await page.locator('[data-privacy-open]').click();
- await Promise.all([page.waitForEvent('load'),page.locator('[data-ad-choice=no]').click()]);
+ await Promise.all([page.waitForEvent('load'),page.locator('[data-privacy] [data-ad-choice=no]').click()]);
  await expect(ad.locator('ins')).toBeHidden();
  expect(requests).toBe(2);
 });
 test('blocked ads leave downloads usable',async({page})=>{
  await page.route('https://pagead2.googlesyndication.com/**',r=>r.abort());
  await page.goto('/');
- await page.locator('[data-ad-options]').click();
- await page.locator('[data-ad-choice=yes]').click();
+ await page.locator('.ad-options [data-ad-choice=yes]').click();
+ await expect(page.locator('[data-privacy]')).toBeHidden();
  await page.goto('/projetos/camera-plus/');
  await expect(page.locator('a[href*="curseforge.com/minecraft-bedrock/"][href$="/files"]')).toBeVisible();
  await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
@@ -62,11 +63,11 @@ test('a blocked script can be retried by choosing Allow again',async({page})=>{
   return route.abort();
  });
  await page.goto('/');
- await page.locator('[data-ad-options]').click();
- await page.locator('[data-ad-choice=yes]').click();
+ await page.locator('.ad-options [data-ad-choice=yes]').click();
+ await expect(page.locator('[data-privacy]')).toBeHidden();
  await expect.poll(()=>attempts).toBe(1);
  await page.locator('[data-privacy-open]').click();
- await page.locator('[data-ad-choice=yes]').click();
+ await page.locator('[data-privacy] [data-ad-choice=yes]').click();
  await expect.poll(()=>attempts).toBe(2);
 });
 
@@ -87,8 +88,8 @@ test('explicit non-applicability enables a manual ad without a TCF response',asy
  });
  await page.goto('/');
  expect(requests).toBe(0);
- await page.locator('[data-ad-options]').click();
- await page.locator('[data-ad-choice=yes]').click();
+ await page.locator('.ad-options [data-ad-choice=yes]').click();
+ await expect(page.locator('[data-privacy]')).toBeHidden();
  await page.waitForFunction(()=>window.signalRegional);
  for(const status of [[undefined,undefined],[3,2],[4,4]]){
   await page.evaluate(([storage,userData])=>window.signalRegional(storage,userData),status);
