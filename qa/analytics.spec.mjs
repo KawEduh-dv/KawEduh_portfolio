@@ -8,7 +8,7 @@ test('analytics waits for permission, counts a tab once and honors withdrawal',a
  });
  await page.goto('/projetos/camera-plus/');
  expect(posted).toHaveLength(0);
- await page.getByRole('button',{name:'Fazer escolha'}).click();
+ await page.getByRole('button',{name:'Preferências de privacidade'}).click();
  await page.getByRole('button',{name:'Recusar medição'}).click();
  expect(posted).toHaveLength(0);
  await page.getByRole('button',{name:'Preferências de privacidade'}).click();

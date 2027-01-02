@@ -6,14 +6,16 @@ const data=site.ads.slots[position];
 const slot=typeof data==='string'&&/^\d{5,20}$/.test(data)?data:'';
 const t=tr(locale);
 ---
-{adsEnabled()&&slot&&<aside class="wrap ad-slot" aria-label={t('Publicidade','Advertisement','Publicidad')} data-ad-unit={slot}>
- <div class="ad-options" hidden>
-  <p>{t('Permitir cookies do Google para anúncios não personalizados?', 'Allow Google cookies for non-personalized ads?', '¿Permitir cookies de Google para anuncios no personalizados?')}</p>
-  <div class="ad-choice-buttons">
-   <button type="button" class="button" data-ad-choice="no">{t('Recusar', 'Decline', 'Rechazar')}</button>
-   <button type="button" class="button" data-ad-choice="yes">{t('Permitir anúncios', 'Allow ads', 'Permitir anuncios')}</button>
-  </div>
- </div>
+{adsEnabled()&&slot&&<aside class="ad-slot" hidden aria-label={t('Publicidade','Advertisement','Publicidad')} data-ad-unit={slot}>
  <span>{t('Publicidade','Advertisement','Publicidad')}</span>
  <ins class="ad-banner" data-ad-client={'ca-'+site.ads.publisher} data-ad-slot={slot}></ins>
-</aside>}
+</aside>}<style is:global>
+ .ad-slot{box-sizing:border-box;container-type:inline-size;width:min(calc(100% - 32px),850px);margin:32px auto;text-align:center;border-top:1px solid var(--border,#737373);padding-top:12px;color:inherit;font:inherit;font-size:.8rem}
+ .ad-slot[hidden]{display:none}
+ .ad-slot .ad-banner{display:block;width:250px;height:100px;margin:5px auto 0}
+ @container (width < 250px){.ad-slot .ad-banner{display:none}}
+ @container (min-width:300px){.ad-slot .ad-banner{width:300px}}
+ @container (min-width:468px){.ad-slot .ad-banner{width:468px;height:60px}}
+ @container (min-width:728px){.ad-slot .ad-banner{width:728px;height:90px}}
+ .ad-slot:not(.ad-visible)>:is(span,ins),.ad-slot.ad-visible:has(ins[data-ad-status="unfilled"]){visibility:hidden}
+</style>

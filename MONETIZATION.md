@@ -1,6 +1,6 @@
 # Monetization and privacy
 
-All downloads and browser tools remain free. One manual display ad can appear at the end of the home page and another at the end of the Bedrock UI Manager download page in each locale. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
+All downloads and browser tools remain free. One manual display ad can appear at the end of public content pages, including the standalone PokéVox gallery. An ad blocker, denial or withdrawal of consent, a missing ad response, and network errors leave the main flows available.
 
 ## Policy sources reviewed on 28 November 2026
 
@@ -17,7 +17,7 @@ All downloads and browser tools remain free. One manual display ad can appear at
 
 The domain is approved and the seller is authorized. Keep Auto ads off. The `home` slot in `src/data/site.json` uses the existing responsive display unit 5734869216. The `download` slot uses 9945576967. Set `ads.enabled` to false and rebuild to disable the integration.
 
-The first-party choice (`kaweduh-ad-consent-v1`) is independent of audience measurement. A decline, GPC or DNT skips loading Google. On eligible pages, permission loads the AdSense tag and the published Google Privacy & messaging European message. Only a successful TCF response with GDPR out of scope or the required permissions can request a manual ad. Missing consent data leaves the slot empty. The Google message supports English, Portuguese and Spanish. Revocation is available in privacy preferences, with Google's regional controls on eligible pages.
+The site uses Google's published regional consent message. An edge endpoint excludes Brazil and unknown locations. Brazil stays excluded while there is no configured local advertising consent flow. Previous site refusals, GPC and DNT skip the Google tag. Ad slots are filled only after the Google API returns permitted TCF data or confirms that advertising consent does not apply. The footer can reopen the regional Google message. Audience measurement remains an independent opt-in in the footer.
 
 Run `npm test` and `npx playwright test qa/ads.spec.mjs` after building. Browser tests intercept the Google script to avoid real impressions. Check delivery in AdSense reports. Never generate test clicks on live ads.
 

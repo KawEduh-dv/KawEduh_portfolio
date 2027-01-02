@@ -182,13 +182,6 @@ privacy?.addEventListener('close',()=>privacyOpener?.focus());
 for(const button of document.querySelectorAll('[data-measure]')){
  button.addEventListener('click',()=>{write(consentKey,button.dataset.measure);privacy.close();view();});
 }
-if(analytics&&!read(consentKey)&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'){
- const consentBar=document.querySelector('[data-consent-bar]');
- if(consentBar)consentBar.hidden=false;
- consentBar?.querySelector('[data-consent-manage]')?.addEventListener('click',openPrivacy);
- privacy?.addEventListener('close',()=>{if(read(consentKey)&&consentBar)consentBar.hidden=true;});
-}
-
 if(html.dataset.ads){
  import('./ads.mjs').then(({initAds})=>initAds(html)).catch(()=>{});
 }

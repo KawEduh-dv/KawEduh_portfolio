@@ -69,7 +69,7 @@ test('gallery, contrast toggle, free release state and browser-only tools',async
  await page.getByRole('link',{name:'Histórico de versões',exact:false}).last().click();
  await page.getByRole('link',{name:'0.8.3-beta.2',exact:true}).click();
  await expect(page.locator('[data-metrics-download]')).toHaveCount(4);
- await expect(page.locator('[data-ad-unit]')).toHaveCount(0);
+ await expect(page.locator('[data-ad-unit]')).toHaveCount(1);
  await page.goto('/ferramentas/');
  const input=page.getByLabel('Conteúdo JSON');
  await input.fill('{"a": { "b": 1}}');await page.getByRole('button',{name:'Formatar'}).click();

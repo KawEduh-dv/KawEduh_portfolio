@@ -1,4 +1,7 @@
 ---
+import AdSlot from '../../../components/AdSlot.astro';
+import AdPreferences from '../../../components/AdPreferences.astro';
+import {adsEnabled,site} from '../../../data/config.mjs';
 import markup from '../../../components/PokeVoxViewer.html?raw';
 import SkinSuggestions from '../../../components/SkinSuggestions.astro';
 const [gallery,footer]=markup.split('<footer>');
@@ -9,7 +12,7 @@ const labels={
 const ratings=[['pack','Avalie o PokéVox'],['skin','Avalie esta forma']];
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-ads={adsEnabled()?site.ads.publisher:undefined}>
 <head>
  <meta charset="utf-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,6 +24,8 @@ const ratings=[['pack','Avalie o PokéVox'],['skin','Avalie esta forma']];
 <body data-skin-pack="pokevox" data-labels={JSON.stringify(labels)}>
  <Fragment set:html={gallery} />
  <SkinSuggestions locale="pt-br" slug="pokevox" models />
+ <AdSlot locale="pt-br" position="home" />
+ {adsEnabled()&&<AdPreferences locale="pt-br" />}
  <Fragment set:html={'<footer>'+footer} />
  {ratings.map(([key,label])=><template data-rating-template={key}>
   <fieldset disabled>
@@ -33,6 +38,8 @@ const ratings=[['pack','Avalie o PokéVox'],['skin','Avalie esta forma']];
  <script is:inline src="/media/models/pokevox/viewer.js" defer></script>
  <script>
   import '../../../scripts/download-counts.mjs';
+  import {initAds} from '../../../scripts/ads.mjs';
+  if(document.documentElement.dataset.ads)initAds(document.documentElement);
   import {setupRatings} from '../../../scripts/item-ratings.mjs';
   import {initSuggestions} from '../../../scripts/skin-suggestions.mjs';
   const viewer=document.querySelector('#viewer');

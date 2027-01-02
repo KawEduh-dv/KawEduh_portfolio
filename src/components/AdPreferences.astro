@@ -1,0 +1,9 @@
+---
+import {tr} from '../data/i18n.mjs';
+const t=tr(Astro.props.locale);
+---
+<button type="button" class="ad-preferences" hidden data-cmp-open>{t('Preferências de anúncios','Ad preferences','Preferencias publicitarias')}</button>
+<style>
+ .ad-preferences{display:block;margin-inline:auto;background:transparent;color:inherit;font:inherit;border:0;text-decoration:underline;cursor:pointer}
+ .ad-preferences[hidden]{display:none}
+</style>

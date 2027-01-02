@@ -1,5 +1,7 @@
 ---
 import Brand from './Brand.astro';
+import AdSlot from './AdSlot.astro';
+import AdPreferences from './AdPreferences.astro';
 import SocialLinks from './SocialLinks.astro';
 import {href,locales,languageNames,languageTags,indexOf,tr} from '../data/i18n.mjs';
 import {site,adsEnabled,publicReleases} from '../data/config.mjs';
@@ -22,7 +24,7 @@ const canonical=absolute(href(locale,pageKey,slug));
 const person={'@context':'https://schema.org','@type':'Person',name:'KawEduh',url:absolute(href(locale)),sameAs:[site.github,site.curseforge]};
 const structured=product?{'@context':'https://schema.org','@type':'SoftwareApplication',name:'Bedrock UI Manager',operatingSystem:[...new Set(publicReleases().map(({os})=>os).filter(os=>os!=='Multiple'))].join(', ')||'Windows',applicationCategory:'DeveloperApplication',url:absolute(href(locale,'product')),author:{'@type':'Person',name:'KawEduh'}}:person;
 const analytics=process.env.SITE_ANALYTICS==='true'&&!is404;
-const adActive=adsEnabled()&&!is404;
+const adActive=adsEnabled()&&!['404','privacy','terms','licenses','contact'].includes(pageKey);
 const languageCode=locale==='pt-br'?'PT':locale.toUpperCase();
 const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lançamento','Release','Lanzamiento');
 ---
@@ -63,34 +65,26 @@ const cta=publicReleases().length>0?t('Baixar','Download','Descargar'):t('Lança
    {nav.map(([key,label])=><a class:list={[key===pageKey||(key==='product'&&product)||(key==='skins'&&pageKey==='skinPack')||(key==='projects'&&pageKey==='project')||(key==='docs'&&pageKey==='article')?'current':'']} aria-current={key===pageKey?'page':undefined} href={href(locale,key)}>{label}</a>)}
   </nav>
  </header>
- <main id="main" tabindex="-1"><slot /></main>
+ <main id="main" tabindex="-1"><slot />{adActive&&<AdSlot {locale} position={pageKey==='download'?'download':'home'} />}</main>
  <footer class="footer"><div class="wrap">
   <div class="footer-grid">
    <a class="brand" href={href(locale)}><Brand/><span>Kaw<span>Eduh</span></span></a>
    <nav aria-label={t('Rodapé','Footer','Pie de página')}>{footer.map(([key,label])=><a href={href(locale,key)}>{label}</a>)}
+    {adActive&&<AdPreferences {locale} />}
     <a href="/admin/">{t('Administração','Admin access','Administración')}</a>
-    {(analytics||adActive)&&<button type="button" class="text-button" data-privacy-open>{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</button>}
+    {analytics&&<button type="button" class="text-button" data-privacy-open>{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</button>}
    </nav>
    <SocialLinks {locale} />
   </div>
   <p>{t('Projeto independente. Sem afiliação com Mojang Studios ou Microsoft.','Independent project. Unaffiliated with Mojang Studios or Microsoft.','Proyecto independiente. Sin afiliación con Mojang Studios ni Microsoft.')}</p>
  </div></footer>
- {(analytics||adActive)&&<dialog class="dialog" data-privacy aria-labelledby="privacy-heading">
+ {analytics&&<dialog class="dialog" data-privacy aria-labelledby="privacy-heading">
   <h2 id="privacy-heading">{t('Preferências de privacidade','Privacy preferences','Preferencias de privacidad')}</h2>
   {analytics&&<><p>{t('A medição opcional registra páginas e cliques em arquivos. Você pode alterar a escolha a qualquer momento.','Optional analytics counts pages and file clicks. You can change your choice at any time.','La medición opcional registra páginas y clics en archivos. Puedes cambiar tu elección en cualquier momento.')}</p>
   <div class="actions"><button type="button" class="button" data-measure="no">{t('Recusar medição','Decline analytics','Rechazar medición')}</button><button type="button" class="button" data-measure="yes">{t('Permitir medição','Allow analytics','Permitir medición')}</button></div></>}
-  {adActive&&<section data-ad-prefs>
-   <h3>{t('Publicidade opcional','Optional advertising','Publicidad opcional')}</h3>
-   <p>{t('Permitir que o Google AdSense use cookies e dados do dispositivo para exibir e medir anúncios não personalizados? Os downloads continuam gratuitos.','Allow Google AdSense to use cookies and device data to show and measure non-personalized ads? Downloads stay free.','¿Permitir que Google AdSense use cookies y datos del dispositivo para mostrar y medir anuncios no personalizados? Las descargas siguen siendo gratuitas.')}</p>
-   <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t('Como o Google usa os dados','How Google uses data','Cómo usa Google los datos')} ↗</a></p>
-   <div class="actions">
-    <button type="button" class="button" data-ad-choice="no">{t('Recusar anúncios','Decline ads','Rechazar anuncios')}</button>
-    <button type="button" class="button" data-ad-choice="yes">{t('Permitir anúncios','Allow ads','Permitir anuncios')}</button>
-    <button type="button" class="button" hidden data-cmp-open>{t('Preferências de anúncios','Ad preferences','Preferencias publicitarias')}</button></div></section>}
   <p><a href={href(locale,'privacy')}>{t('Política de privacidade','Privacy notice','Aviso de privacidad')}</a></p>
   <form method="dialog"><button class="button">{t('Fechar','Close','Cerrar')}</button></form>
  </dialog>}
- {analytics&&<div class="consent-bar" data-consent-bar hidden><div class="wrap consent-inner"><p>{t('Medição opcional de audiência','Optional audience measurement','Medición opcional de audiencia')}</p><button type="button" class="button" data-consent-manage>{t('Fazer escolha','Choose preferences','Elegir preferencias')}</button></div></div>}
  <script>import '../scripts/site.mjs';</script>
  </body>
 </html>
